@@ -1,0 +1,4 @@
+/* 百签谱：共用样式在 app.wxss，此处补充列表按压态 */
+.idx-hover {
+  background: #f6efdd;
+}

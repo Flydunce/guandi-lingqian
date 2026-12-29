@@ -1,0 +1,9 @@
+{
+  "name": "guandi-lingqian-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "关帝灵签 · 求签解签（泉州通淮关岳庙一百签）微信小程序",
+  "dependencies": {
+    "@tencent-ai/workbuddy-analytics": "latest"
+  }
+}

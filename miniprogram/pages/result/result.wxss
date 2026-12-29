@@ -1,0 +1,4 @@
+/* 签票解签页：样式主要复用 app.wxss */
+.t-stamp {
+  flex-direction: column;
+}

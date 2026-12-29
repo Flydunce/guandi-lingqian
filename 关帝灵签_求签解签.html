@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>关帝灵签 · 求签解签｜泉州通淮关岳庙一百签</title>
+<meta name="description" content="泉州通淮关岳庙关帝灵签一百签：起心、掷筊问允、摇签、圣杯钦定、签票解签。单文件离线可用。">
+<style>
+:root{
+  --paper:#f3ead6; --card:#fbf6e8; --ink:#29261f; --ink-2:#5d5546; --ink-3:#8a7f6a;
+  --cinnabar:#a8392a; --cinnabar-d:#872a1e; --gold:#a5875a; --line:#d9caa8; --line-2:#c9b790;
+  --shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 10px 24px -18px rgba(60,40,15,.45);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --kai:"Kaiti SC","STKaiti","KaiTi","BiauKai","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.75;min-height:100vh;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 500px at 50% -120px, rgba(255,250,235,.9), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(120,90,40,.035) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(120,90,40,.03) 0 1px, transparent 1px 5px);
+  background-attachment:fixed;}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit;color:inherit}
+[hidden]{display:none !important}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(243,234,214,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left}
+.brand-seal{width:36px;height:36px;border-radius:3px;background:var(--cinnabar);color:#fdf3e0;display:grid;place-items:center;font-family:var(--kai);font-size:22px;line-height:1;flex:0 0 auto;box-shadow:inset 0 0 0 1.5px rgba(255,240,220,.55)}
+.brand-name{display:block;font-size:17px;letter-spacing:.18em;font-weight:700;line-height:1.25}
+.brand-sub{display:block;font-size:11px;letter-spacing:.1em;color:var(--ink-3);line-height:1.4}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{border:0;background:none;padding:8px 10px;font-size:14px;letter-spacing:.12em;color:var(--ink-2);white-space:nowrap;border-radius:3px;position:relative}
+.nav button.active{color:var(--cinnabar)}
+.nav button.active::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;background:var(--cinnabar);border-radius:2px}
+.nav button:focus-visible,.brand:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+
+main{max-width:860px;margin:0 auto;padding:22px 16px 76px}
+.view{display:none}
+.view.active{display:block;animation:viewIn .45s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 封面 */
+.hero{text-align:center;padding:24px 8px 20px}
+.hero-mark{display:inline-grid;place-items:center;width:52px;height:52px;background:var(--cinnabar);color:#fdf3e0;font-family:var(--kai);font-size:19px;line-height:1.1;border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,240,220,.45);writing-mode:vertical-rl}
+.hero h1{font-family:var(--kai);font-size:clamp(30px,7vw,42px);letter-spacing:.24em;text-indent:.24em;margin:16px 0 4px;font-weight:600}
+.hero-sub{margin:0;color:var(--ink-2);letter-spacing:.3em;text-indent:.3em;font-size:13px}
+.hero-lede{margin:14px auto 0;max-width:31em;color:var(--ink-2);font-size:14.5px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);padding:22px 20px}
+.step-title{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.12em;margin:0 0 6px;font-weight:700}
+.step-no{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);font-size:13px;display:grid;place-items:center;font-weight:400;flex:0 0 auto}
+.hint{margin:6px 0 12px;color:var(--ink-2);font-size:14px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.chip{border:1px solid var(--line-2);background:rgba(255,252,242,.6);padding:8px 13px;border-radius:3px;font-size:14.5px;letter-spacing:.06em;color:var(--ink-2);transition:background .18s,border-color .18s,color .18s}
+.chip:hover{border-color:var(--gold);color:var(--ink)}
+.chip.on{background:var(--cinnabar);border-color:var(--cinnabar);color:#fdf3e0;box-shadow:0 6px 14px -10px rgba(140,40,25,.8)}
+.chips.small .chip{padding:5px 10px;font-size:13px}
+.chip:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+
+.field{display:block;margin-top:14px}
+.field span{display:block;font-size:13px;color:var(--ink-3);letter-spacing:.1em;margin-bottom:5px}
+.field input{width:100%;padding:10px 12px;border:1px solid var(--line-2);background:rgba(255,253,246,.8);border-radius:3px;outline:none}
+.field input:focus{border-color:var(--cinnabar);box-shadow:0 0 0 3px rgba(168,57,42,.12)}
+.rule-note{margin-top:16px;padding:10px 12px;border-left:3px solid var(--gold);background:rgba(165,135,90,.08);font-size:13px;color:var(--ink-2);line-height:1.75}
+.today-hint{margin-top:14px;font-size:13.5px;color:var(--cinnabar-d);background:rgba(168,57,42,.07);border:1px dashed rgba(168,57,42,.35);padding:9px 12px;border-radius:3px;line-height:1.7}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.btn{appearance:none;border:1px solid var(--ink-2);background:transparent;color:var(--ink);padding:11px 24px;border-radius:3px;font-size:15.5px;letter-spacing:.16em;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{background:rgba(41,38,31,.06)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--cinnabar);border-color:var(--cinnabar);color:#fdf3e0;box-shadow:0 10px 20px -14px rgba(120,30,18,.9)}
+.btn.primary:hover{background:var(--cinnabar-d);border-color:var(--cinnabar-d)}
+.btn.ghost{border-color:var(--line-2);color:var(--ink-2);padding:9px 16px;font-size:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+
+/* 小节标题 */
+.crumb{font-size:12.5px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:6px}
+.view-head{text-align:center;margin:4px 0 15px}
+.view-head h2{font-family:var(--kai);font-weight:600;font-size:clamp(24px,5.4vw,30px);letter-spacing:.2em;text-indent:.2em;margin:0}
+.view-head p{max-width:32em;margin:8px auto 0;color:var(--ink-2);font-size:14px}
+.view-head p b{color:var(--cinnabar-d);font-weight:700}
+
+/* 筊杯 */
+.cup-stage{display:flex;justify-content:center;gap:30px;padding:24px 0 4px;min-height:172px;align-items:flex-end}
+.cup{width:104px;height:74px;position:relative;color:var(--cinnabar);transform-origin:50% 92%}
+.cup.yang{color:#a8392a}
+.cup.yin{color:#8a3324}
+.cup svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 6px rgba(70,35,10,.22))}
+.cup .cup-tag{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-size:13px;letter-spacing:.2em;color:var(--ink-2);font-family:var(--kai)}
+.cup.tossing{animation:cupToss .84s cubic-bezier(.3,.7,.4,1) both}
+.cup-stage .cup:nth-child(2).tossing{animation-name:cupToss2}
+@keyframes cupToss{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-62px) rotate(220deg)}75%{transform:translateY(2px) rotate(340deg)}100%{transform:translateY(0) rotate(360deg)}}
+@keyframes cupToss2{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-76px) rotate(-240deg)}75%{transform:translateY(2px) rotate(-350deg)}100%{transform:translateY(0) rotate(-360deg)}}
+.cup-legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3);margin:26px 0 0;letter-spacing:.04em}
+.cup-stage.mini{padding:8px 0 2px;min-height:124px;margin-top:6px}
+.cup-stage.mini .cup{width:78px;height:56px}
+.cup-stage.mini .cup-stage-holder{display:contents}
+
+.status{text-align:center;min-height:56px;margin-top:12px;font-size:15px;line-height:1.7}
+.status .big{display:block;font-family:var(--kai);font-size:21px;letter-spacing:.14em;color:var(--cinnabar-d);margin-bottom:2px;font-weight:600}
+.status .sub{font-size:13.5px;color:var(--ink-2)}
+
+/* 签筒 */
+.tube-stage{position:relative;height:352px;margin:4px auto 0;width:290px;max-width:100%}
+.tube{position:absolute;left:50%;bottom:8px;width:190px;height:300px;margin-left:-95px}
+.tube.shaking{animation:tubeShake .3s ease-in-out infinite}
+@keyframes tubeShake{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-2.8deg) translateY(-2px)}75%{transform:rotate(2.8deg) translateY(-2px)}}
+.tube-sticks{position:absolute;left:50%;bottom:146px;width:160px;height:196px;margin-left:-80px;z-index:1}
+.stick{position:absolute;bottom:0;width:9px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#efd7a4,#cba660 70%,#a57f43);box-shadow:inset -1px 0 0 rgba(90,55,15,.25);transform-origin:50% 100%}
+.stick::before{content:"";position:absolute;left:2px;right:2px;top:8px;height:6px;background:rgba(140,40,25,.5);border-radius:1px}
+.tube.shaking .stick{animation:stickJig .28s linear infinite}
+.tube.shaking .stick:nth-child(3n){animation-delay:.06s}
+.tube.shaking .stick:nth-child(3n+1){animation-delay:-.05s}
+@keyframes stickJig{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 5deg)) translateY(-3px)}}
+.tube .stick.jumper{position:absolute;left:50%;bottom:146px;width:15px;height:150px;margin-left:-7.5px;z-index:2;background:linear-gradient(180deg,#fff4d8,#ecd08f 60%,#c49a55);box-shadow:0 0 0 1px rgba(120,80,25,.28),0 8px 12px -8px rgba(0,0,0,.4);opacity:0;transform:translateY(36px);transition:transform .9s cubic-bezier(.18,.75,.25,1),opacity .3s}
+.tube.popped .stick.jumper{opacity:1;transform:translateY(-28px)}
+.stick.jumper .jnum{position:absolute;left:50%;top:9px;transform:translateX(-50%);writing-mode:vertical-rl;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#7d2417;white-space:nowrap;font-family:var(--kai)}
+.tube-body{position:absolute;left:50%;bottom:0;width:176px;height:156px;margin-left:-88px;z-index:3;border-radius:8px 8px 16px 16px / 8px 8px 34px 34px;
+  background:
+    repeating-linear-gradient(180deg, rgba(70,35,10,.16) 0 2px, transparent 2px 46px),
+    linear-gradient(90deg,#7b4d22 0%,#b47b3d 18%,#e0b172 42%,#d09b58 55%,#a66c31 78%,#6f431c 100%);
+  box-shadow:0 18px 26px -14px rgba(60,30,5,.55), inset 0 2px 0 rgba(255,230,190,.35)}
+.tube-body::before{content:"";position:absolute;left:-7px;right:-7px;top:-9px;height:20px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%, #4a2a0f 0 55%, #6d431e 60%, #8f5c2a 100%);box-shadow:0 2px 0 rgba(255,220,170,.3)}
+.tube-body::after{content:"關聖靈籤";position:absolute;left:50%;top:22px;transform:translateX(-50%);writing-mode:vertical-rl;font-family:var(--kai);font-size:20px;letter-spacing:.22em;color:#4c1c0c;opacity:.82;text-shadow:0 1px 0 rgba(255,220,170,.35)}
+
+/* 签票 */
+.ticket{position:relative;max-width:460px;margin:6px auto 0;padding:20px 20px 14px;border-radius:2px;
+  background:linear-gradient(180deg,#fbf5e3,#f6ecd2);border:1px solid var(--gold);
+  box-shadow:0 0 0 4px #f8f0dc, 0 0 0 5px var(--line-2), 0 22px 34px -22px rgba(70,40,10,.5)}
+.ticket::before{content:"";position:absolute;inset:6px;border:1px solid rgba(165,135,90,.5);pointer-events:none}
+.ticket-top{display:flex;align-items:center;gap:10px;justify-content:center;letter-spacing:.14em;position:relative;z-index:1}
+.t-no{font-family:var(--kai);font-size:23px;font-weight:700;letter-spacing:.1em}
+.t-gz{font-size:14px;color:var(--ink-2);border:1px solid var(--line-2);padding:0 7px;border-radius:2px;background:rgba(255,252,240,.6);letter-spacing:.14em}
+.seal{display:inline-block;background:var(--cinnabar);color:#fdf1dd;font-family:var(--kai);font-size:15px;letter-spacing:.12em;padding:3px 7px 3px 9px;border-radius:2px;line-height:1.25;box-shadow:inset 0 0 0 1px rgba(255,235,210,.5);white-space:nowrap}
+.seal.l-top,.seal.l-great{background:#a8392a}
+.seal.l-mid{background:#b2532f}
+.seal.l-flat{background:#8b7351}
+.seal.l-low,.seal.l-bad{background:#5e584f}
+.t-poem{display:flex;justify-content:center;padding:14px 0 8px;min-height:292px}
+.t-poem-in{writing-mode:vertical-rl;text-orientation:upright;display:block}
+.t-poem-in p{margin:0 0 0 .58em;padding:0;font-family:var(--kai);font-size:clamp(23px,6vw,30px);letter-spacing:.14em;line-height:1.5;color:#221f19}
+.t-poem-in p:last-child{margin-left:0}
+.t-name{text-align:center;font-size:13.5px;color:var(--ink-3);letter-spacing:.14em;margin:0 0 10px}
+.t-name b{font-family:var(--kai);font-size:17px;color:var(--ink);letter-spacing:.14em;font-weight:600;margin-left:4px}
+.t-foot{text-align:center;font-size:11px;letter-spacing:.28em;color:var(--ink-3);border-top:1px dotted var(--line-2);padding:9px 44px 0 0;margin-top:0;padding-left:44px}
+.t-sealstamp{position:absolute;right:18px;bottom:12px;width:34px;height:34px;border:2px solid rgba(168,57,42,.7);color:rgba(168,57,42,.85);font-family:var(--kai);font-size:10px;line-height:1.2;display:grid;place-items:center;text-align:center;transform:rotate(-6deg);border-radius:3px;padding:2px;letter-spacing:0}
+
+.ask-cats{margin:22px 0 2px;text-align:center}
+.ask-cats .cap{font-size:12.5px;letter-spacing:.22em;color:var(--ink-3);margin-bottom:8px}
+.ask-cats .chips{justify-content:center}
+.verdict{margin-top:14px}
+.v-luck{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+.v-luck .seal{flex:0 0 auto;margin-top:2px}
+.v-luck .txt{font-size:15.5px}
+.v-ask{margin:0 0 8px;font-size:15px}
+.v-ask b,.v-phrase b{color:var(--cinnabar-d)}
+.v-ask .q{color:var(--ink-2)}
+.v-phrase{margin:0;font-size:15px}
+.v-legend{margin:10px 0 0;font-size:12.5px;color:var(--ink-3);line-height:1.7}
+
+.acc{margin-top:12px;border:1px solid var(--line);border-radius:4px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;font-size:16px;letter-spacing:.16em;font-weight:700;user-select:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::before{content:"";width:8px;height:8px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(-45deg);transition:transform .25s;flex:0 0 auto;margin-right:2px}
+.acc[open] summary::before{transform:rotate(45deg)}
+.acc summary .en{margin-left:auto;font-size:11px;letter-spacing:.16em;color:var(--ink-3);font-weight:400}
+.acc summary:focus-visible{outline:2px solid var(--cinnabar);outline-offset:-2px}
+.acc-body{padding:14px 18px 18px;border-top:1px solid var(--line);font-size:15px;line-height:1.95;color:#332f27}
+.acc-body p{margin:0 0 8px}
+.acc-body p:last-child{margin-bottom:0}
+.acc-body .mini-note{margin:8px 0 0;font-size:12.5px;color:var(--ink-3)}
+.sy-list{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px;padding:0;list-style:none}
+.sy{font-size:14.5px;padding:5px 11px;border:1px solid var(--line-2);border-radius:2px;background:rgba(255,253,245,.7);letter-spacing:.08em;color:var(--ink-2)}
+.sy.hit{background:rgba(168,57,42,.1);border-color:var(--cinnabar);color:var(--cinnabar-d);font-weight:700}
+.sy.hit::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cinnabar);margin-right:6px;vertical-align:1.5px}
+.acc-body .sign{font-family:var(--kai);font-size:20px;letter-spacing:.14em;color:var(--ink)}
+.two-col b{font-weight:400;color:var(--ink-2);letter-spacing:.14em;margin-right:6px;font-size:13.5px}
+.verse{font-family:var(--kai);font-size:16.5px;line-height:2.05;letter-spacing:.05em}
+.verse-block{margin:0 0 14px}
+.verse-block:last-child{margin-bottom:0}
+.verse-block b{display:block;font-weight:700;color:var(--cinnabar-d);letter-spacing:.16em;font-size:13.5px;margin-bottom:2px}
+.verse .vline{display:block}
+.story-note{margin:0 0 8px;padding:8px 11px;border-left:3px solid var(--gold);background:rgba(165,135,90,.1);font-size:13.5px;color:var(--ink-2);line-height:1.75}
+
+/* 百签谱 */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 10px}
+.search{flex:1 1 220px;position:relative;display:block}
+.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line-2);border-radius:3px;background:rgba(255,253,246,.85);outline:none}
+.search::before{content:"查";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--ink-3);font-family:var(--kai);pointer-events:none}
+.search input:focus{border-color:var(--cinnabar);box-shadow:0 0 0 3px rgba(168,57,42,.12)}
+.chips.filter{margin:2px 0 14px}
+.chips.filter .chip{padding:5px 11px;font-size:13px}
+.chips.filter .chip em{font-style:normal;font-size:11px;opacity:.75;margin-left:4px}
+.idx-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.idx-item{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 14px;box-shadow:var(--shadow);transition:border-color .18s,transform .18s}
+.idx-item:hover{border-color:var(--gold);transform:translateY(-1px)}
+.idx-item:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+.idx-no{font-family:var(--kai);font-size:16.5px;letter-spacing:.06em;min-width:4.3em}
+.idx-gz{font-size:12px;color:var(--ink-3);letter-spacing:.1em}
+.idx-main{min-width:0;display:block}
+.idx-name{display:block;font-size:15px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idx-poem{display:block;font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idx-item .seal{font-size:12.5px;padding:1px 7px 1px 8px}
+
+/* 签录 */
+.hs-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.hs-item{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.hs-main{background:none;border:0;padding:0;text-align:left;min-width:0}
+.hs-main:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+.hs-t{display:block;font-size:14.5px;letter-spacing:.04em}
+.hs-t b{font-family:var(--kai);font-size:16.5px;letter-spacing:.06em}
+.hs-meta{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px;overflow-wrap:anywhere}
+.hs-ops{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.hs-exp{border:1px solid var(--line-2);background:rgba(255,252,242,.65);color:var(--ink-2);font-size:12.5px;letter-spacing:.08em;padding:3px 10px;border-radius:3px;line-height:1.6}
+.hs-exp:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.hs-exp:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+.empty{text-align:center;color:var(--ink-3);padding:40px 0;letter-spacing:.1em;margin:0}
+
+/* 凡例 */
+.about h3{font-size:16.5px;letter-spacing:.14em;margin:24px 0 8px;display:flex;align-items:center;gap:9px}
+.about h3:first-child{margin-top:2px}
+.about h3::before{content:"";width:6px;height:6px;background:var(--cinnabar);transform:rotate(45deg);flex:0 0 auto}
+.about p,.about li{font-size:14.5px;color:#39352c;line-height:1.95}
+.about p{margin:0 0 8px}
+.about ol,.about ul{margin:4px 0 8px;padding-left:1.35em}
+.about li{margin:2px 0}
+.about .fine{font-size:12.5px;color:var(--ink-3);margin-top:22px;border-top:1px dotted var(--line-2);padding-top:12px}
+
+.foot{text-align:center;color:var(--ink-3);font-size:12px;letter-spacing:.08em;padding:24px 16px 30px;border-top:1px solid var(--line);margin-top:30px;line-height:1.9}
+
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:rgba(41,38,31,.92);color:#fbf3e0;padding:10px 20px;border-radius:4px;font-size:14px;letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:60;max-width:86vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.shake-x{animation:shakeX .36s ease}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+@media (max-width:600px){
+  .brand-sub{display:none}
+  .brand-name{font-size:16px}
+  .card{padding:18px 15px}
+  main{padding:16px 12px 64px}
+  .cup{width:90px;height:64px}
+  .cup-stage{gap:22px}
+  .idx-poem{display:none}
+  .idx-no{min-width:4em;font-size:15.5px}
+  .idx-item{gap:8px;padding:10px 12px}
+  .tube{width:172px;margin-left:-86px}
+  .tube-body{width:158px;margin-left:-79px}
+  .acc summary{padding:13px 15px;font-size:15.5px;letter-spacing:.12em}
+  .acc-body{padding:13px 15px 16px}
+  .t-foot{padding-left:36px;padding-right:36px;letter-spacing:.18em}
+  .t-sealstamp{right:10px;bottom:10px;width:30px;height:30px;font-size:9px}
+  .poem-space{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .view.active{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="cup-yang" viewBox="0 0 120 80">
+      <path d="M10 52 C14 20 106 20 110 52 C84 34 36 34 10 52 Z" fill="currentColor"/>
+      <path d="M30 40 C48 28 72 28 90 40" fill="none" stroke="rgba(255,238,215,.5)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cup-yin" viewBox="0 0 120 80">
+      <path d="M10 26 C36 60 84 60 110 26 C88 40 32 40 10 26 Z" fill="currentColor"/>
+      <path d="M36 36 C50 44 70 44 84 36" fill="none" stroke="rgba(255,238,215,.4)" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="brand" id="brandHome" type="button" aria-label="回到起心页">
+      <span class="brand-seal" aria-hidden="true">籤</span>
+      <span><span class="brand-name">關帝靈簽</span><span class="brand-sub">泉州通淮關岳廟 · 一百籤</span></span>
+    </button>
+    <nav class="nav" aria-label="主导航">
+      <button type="button" data-nav="home">求签</button>
+      <button type="button" data-nav="index">百签谱</button>
+      <button type="button" data-nav="history">签录</button>
+      <button type="button" data-nav="about">凡例</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- 起心 -->
+  <section class="view active" id="view-home" aria-label="起心">
+    <div class="hero">
+      <div class="hero-mark" aria-hidden="true">靈籤</div>
+      <h1>關聖夫子靈籤</h1>
+      <p class="hero-sub">泉州通淮關岳廟 · 一百籤</p>
+      <p class="hero-lede">诚则灵，敬则通。先静心，再问事；一事一签，一日一签。</p>
+    </div>
+    <div class="card">
+      <h2 class="step-title"><span class="step-no">一</span>起心 · 你要问何事</h2>
+      <p class="hint">把心里那一件事想清楚，再点选一类。问得越具体，解签时越有所依。</p>
+      <div class="chips" id="homeCats" role="group" aria-label="所问之事"></div>
+      <label class="field"><span>一句话自述（可不填）</span><input id="qInput" maxlength="40" placeholder="例如：明年换工作能成吗" autocomplete="off"></label>
+      <label class="field"><span>如何称呼（可不填）</span><input id="nInput" maxlength="12" placeholder="例如：阿泉" autocomplete="off"></label>
+      <div class="rule-note">一事一签 · 一日一签 · 不疑不诘。身病问医，讼事问律，心结问可信之人；签是提醒，不是定数。</div>
+      <div class="actions"><button class="btn primary" id="btnStart" type="button">净手 · 往问允</button></div>
+      <div class="today-hint" id="todayHint" hidden></div>
+    </div>
+  </section>
+
+  <!-- 问允 -->
+  <section class="view" id="view-ask" aria-label="问允">
+    <div class="view-head">
+      <div class="crumb">第一礼 · 问允</div>
+      <h2>掷筊问允</h2>
+      <p>先合手默念：弟子某某，住何处，所问何事。念毕掷杯——<b>一阴一阳为圣杯</b>，便是帝爷公允你抽签。</p>
+    </div>
+    <div class="cup-stage" id="askStage">
+      <div class="cup" data-cup><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#cup-yang"/></svg><span class="cup-tag"></span></div>
+      <div class="cup" data-cup><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#cup-yang"/></svg><span class="cup-tag"></span></div>
+    </div>
+    <p class="cup-legend"><span>圣杯 · 一阴一阳 · 允</span><span>笑杯 · 两阳 · 未明</span><span>阴杯 · 两阴 · 未允</span></p>
+    <div class="status" id="askStatus" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button class="btn primary" id="btnTossAsk" type="button">掷杯</button>
+      <button class="btn primary" id="btnToDraw" type="button" hidden>去摇签筒</button>
+    </div>
+  </section>
+
+  <!-- 摇签 -->
+  <section class="view" id="view-draw" aria-label="摇签">
+    <div class="view-head">
+      <div class="crumb">第二礼 · 摇签</div>
+      <h2>摇签筒 · 取一支</h2>
+      <p>心中只念所问那一件事，摇动签筒，直到一支签跳出。签上干支号码，便是签号。</p>
+    </div>
+    <div class="tube-stage" aria-hidden="true">
+      <div class="tube" id="tube">
+        <div class="tube-sticks" id="sticks"></div>
+        <div class="stick jumper" id="jumper"><span class="jnum" id="jumperNum"></span></div>
+        <div class="tube-body"></div>
+      </div>
+    </div>
+    <div class="cup-stage mini" id="confirmStage" hidden>
+      <div class="cup" data-cup><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#cup-yang"/></svg><span class="cup-tag"></span></div>
+      <div class="cup" data-cup><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#cup-yang"/></svg><span class="cup-tag"></span></div>
+    </div>
+    <div class="status" id="drawStatus" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button class="btn primary" id="btnShake" type="button">摇签</button>
+      <button class="btn primary" id="btnConfirm" type="button" hidden>再掷一杯 · 请帝爷公钦定</button>
+      <button class="btn primary" id="btnRead" type="button" hidden>取签诗 · 看解签</button>
+    </div>
+  </section>
+
+  <!-- 签票解签 -->
+  <section class="view" id="view-result" aria-label="签票与解签">
+    <div class="view-head">
+      <div class="crumb">第三礼 · 取签诗</div>
+      <h2>签票与解签</h2>
+    </div>
+    <article class="ticket" id="ticket" aria-label="签票">
+      <div class="ticket-top"><span class="t-no" id="tNo"></span><span class="t-gz" id="tGz"></span><span class="seal" id="tLuck"></span></div>
+      <div class="t-poem"><div class="t-poem-in" id="tPoem"></div></div>
+      <p class="t-name">签题<b id="tName"></b></p>
+      <div class="t-foot">泉州通淮关岳庙 · 关圣夫子灵签 · 一百签</div>
+      <span class="t-sealstamp" aria-hidden="true">關帝<br>靈籤</span>
+    </article>
+    <div class="ask-cats">
+      <div class="cap">换一种问法 · 同一支签</div>
+      <div class="chips small" id="resCats" role="group" aria-label="所问之事"></div>
+    </div>
+    <div class="card verdict" id="verdict"></div>
+    <details class="acc" open><summary>圣意<span class="en">分项断语</span></summary><div class="acc-body" id="accShengyi"></div></details>
+    <details class="acc" open><summary>解曰<span class="en">总断</span></summary><div class="acc-body" id="accJieyue"></div></details>
+    <details class="acc" open><summary>占验<span class="en">前人占例</span></summary><div class="acc-body" id="accZhanyan"></div></details>
+    <details class="acc" open><summary>签题故事<span class="en">典故本事</span></summary><div class="acc-body" id="accStory"></div></details>
+    <details class="acc"><summary>释义<span class="en">逐句疏解</span></summary><div class="acc-body" id="accShiyi"></div></details>
+    <details class="acc"><summary>东坡解 · 碧仙注<span class="en">两首韵语参解</span></summary><div class="acc-body" id="accVerse"></div></details>
+    <div class="actions">
+      <button class="btn primary" id="btnAgain" type="button">再求一签</button>
+      <button class="btn ghost" id="btnExport" type="button">导出签</button>
+      <button class="btn ghost" id="btnCopy" type="button">复制签文</button>
+      <button class="btn ghost" id="btnToIndex" type="button">百签谱</button>
+    </div>
+  </section>
+
+  <!-- 百签谱 -->
+  <section class="view" id="view-index" aria-label="百签谱">
+    <div class="view-head">
+      <div class="crumb">签谱</div>
+      <h2>百签谱</h2>
+      <p>一百支签，按号以备。可按吉格筛选，或输入签号、签题、干支、诗句中的字来查。</p>
+    </div>
+    <div class="tools">
+      <label class="search"><input id="idxSearch" type="search" placeholder="搜签号 / 签题 / 干支 / 诗句 / 典故" autocomplete="off" aria-label="搜索签"></label>
+    </div>
+    <div class="chips filter" id="idxFilter" role="group" aria-label="按吉格筛选"></div>
+    <ul class="idx-list" id="idxList"></ul>
+  </section>
+
+  <!-- 签录 -->
+  <section class="view" id="view-history" aria-label="我的签录">
+    <div class="view-head">
+      <div class="crumb">签录</div>
+      <h2>我的签录</h2>
+      <p>只存在这台设备的浏览器里，不会上传。旧签可回看，也可导出为签图；事过再读，常有所悟。</p>
+    </div>
+    <div id="hsWrap"></div>
+    <div class="actions" id="hsActions" hidden><button class="btn ghost" id="btnClear" type="button">清空签录</button></div>
+  </section>
+
+  <!-- 凡例 -->
+  <section class="view" id="view-about" aria-label="凡例">
+    <div class="view-head">
+      <div class="crumb">凡例</div>
+      <h2>求签与读签之法</h2>
+    </div>
+    <div class="card about">
+      <h3>一、求签规矩（庙内旧例）</h3>
+      <ol>
+        <li><b>禀明</b>：点烛上香，三拜九叩，向帝爷公报姓名、生辰、住所与所求之事。一事一签，不可一签多问。</li>
+        <li><b>掷杯问允</b>：掷筊，一正一反为“圣杯”，表示允准抽签；若非圣杯，则重新掷。</li>
+        <li><b>抽签</b>：晃动签筒，抽取签头较高或跳出的一支，签上刻干支号码。</li>
+        <li><b>再掷筊钦定</b>：抽出后再掷一次，得圣杯才是“神佛钦定”；否则放回签筒重抽，多次不成则重新跪禀从头来。</li>
+        <li><b>取签诗、请人解签</b>：凭干支号取对应签诗，庙内旧有解签之人。</li>
+        <li><b>签纸处置</b>：吉签谢神后可带回；凶签拜谢，念“签已拜读，纸则璧还”，将签纸放回原处（或包银钱投入功德箱），不带凶签回家。</li>
+      </ol>
+      <p>另有旧例：一日只问一签，同一事不重复问；不疑不诘，不为戏事试签。</p>
+
+      <h3>二、读签次第（解签之法）</h3>
+      <ol>
+        <li><b>看吉格定基调</b>，却不以吉凶一锤定音。如第七签大吉，解曰却言“若占病……否则凶”，释义又说“若贫贱之人……亦恐不久”，未可全以吉断。</li>
+        <li><b>读签诗四句</b>：看意象、转折与落点。</li>
+        <li><b>查圣意，对号入座</b>：圣意八句（每句三字）即分项断语——问功名看“功名”句，问婚看“婚”句，问病看“病”句，最是直接。</li>
+        <li><b>看解曰</b>：一签总断与条件（宜守旧、宜修省、宜待时……）。</li>
+        <li><b>看占验</b>：前人占此签的应验记录，看它落在哪一句上，可佐证签意。占验是旧例，不必尽信，取其印证之意。</li>
+        <li><b>看释义</b>：逐句疏解、字词训释与用典（如“缩地”用壶公费长房典）。</li>
+        <li><b>参东坡解、碧仙注</b>：两首韵语，是古人对同一支签的另一种说法。</li>
+        <li><b>读签题故事</b>：借古人处境映照今事，取其心法，不拘细节。</li>
+      </ol>
+      <p>要诀：上吉签也读戒语，下下签也找转机（如第四签“好把瓣香告神佛”、第九十二签“一阳复后始安全”）。应期常藏在签文里：或言春秋，或言子丑、冬至、月日，用时自验。</p>
+
+      <h3>三、底本与异文</h3>
+      <p>本谱收《关帝灵签》一百签（泉州通淮关岳庙《关圣灵签》百签本），底本用新近校订的百签全本，十一体俱全：每签含干支、签题、吉格、签诗（七言绝句）、圣意、东坡解、碧仙注、解曰、释义、占验、故事。</p>
+      <p>历史上全国关帝灵签另有清代编成的 101 签本，较少人用；通淮关岳庙所行是百签本。此本与别本互有异文：签题如第一签，此本作“汉高祖入关”（别本或作“十八学士登瀛洲”）；第三签此本作“贾谊遇汉文帝”（别本或作“张公艺九世同居”）；吉格、签诗、碧仙注亦各有出入。本谱一以新校百签全本为准，不与他本混用；坊间翻印本另有小异，以庙内签纸为准。</p>
+      <p>原书缺载：第六十七、七十四、八十、八十八、九十五签底本故事原缺（第七十九签原缺，仅存后人按语），页面已注明，不妄补。</p>
+      <p>吉格统计：大吉 3、上上 10、上吉 14、中吉 8、中平 38、下下 27。</p>
+
+      <h3>四、诚告</h3>
+      <p>抽签用浏览器真随机（crypto）在 1–100 中等概率取号，不设吉凶权重，不因“再抽一次”而偏向好签——神明面前，机锋在诚，不在算法。</p>
+      <p>本程序是民俗文化体验，签文与解说不构成医疗、法律、投资、心理等专业建议。身病问医，讼事问律，心结与可信之人谈。所有签录只保存在你本机浏览器，不上传、不联网。</p>
+      <p class="fine">来源说明：签文底本系清光绪年间泉州通淮关岳庙刊《关帝灵签》一系，据泉州历史网所录泉州通淮关岳庙《关圣灵签》一百签文字新近校订本（参校台湾通行本；底本夹注异文不录，讹字径改）；庙内至今存有《关圣灵签》木刻版，若求“庙内官本”，以庙中签纸为准。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  关帝灵签 · 一百签　|　民俗文化体验，非医疗、法律、投资或心理建议　|　单文件离线可用，签录仅存本机
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var SIGNS = [{"id":1,"ganzhi":"甲甲","luck":"大吉","name":"汉高祖入关","poem":"巍巍独步向云间，玉殿千官第一班，富贵荣华天付汝，福如东海寿如山。","shengyi":"功名遂，福禄全。讼得理，病即痊。桑麻熟，婚姻联。孕生子，行人还。","jieyue":"此签谋望通达，无不遂意，但各有所主：官员占兹，有超越之喜；士人有功名之望；庶人不吉。若谋望求财者，有名无实，为语多空虚也。","shiyi":"上两句显仕者之进身，出玉殿千官之上。寿山福海皆天所付，不可易得，故不应占。\n得此者势如骑虎，降得者吉，降不得者反被所伤。","dongpo":"云间独步，拔萃超群。名登甲第，谈笑功勋。\n终身光显，皆天所相。禄厚寿高，意称谋望。","bixian":"月里攀丹桂\n成名步玉畿\n求谋皆称意\n万事定无疑","zhanyan":"一士人问功名，占此，自谓非会，即状久而始第。会试、殿试两科，通榜序齿，皆第一授官山东，由知县历州、府、司、道以至抚台，皆不离山东，应在末句。","gushi":"汉高祖，姓刘名邦，字季，沛人也。其时秦法苛暴，天下皆叛。楚人项羽起义，立怀王孙心，高祖率沛中子弟以从。诸侯兵皆西乡回攻秦，约以先入关者王之。独高祖先入秦关，除苛法，与父老约法三章，秦民大悦，秦王子婴素车白马出轵道以降。\n十八学士登瀛洲李世民于秦王府开设文学馆，招揽儒士，立十八学士。后文学馆升格翰林院，又开科取仕，一片升平景象。瀛洲指仙山，登瀛洲即上仙山。十八学士登瀛洲，指山鸡变凤凰。"},{"id":2,"ganzhi":"甲乙","luck":"上吉","name":"张子房游赤松","poem":"盈虚消息总天时，自此君当百事宜，若问前程归缩地，更须方寸好修为。","shengyi":"讼宜和，病宜祷。功名有，迟莫躁。求财平，问婚好。若妄为，身莫保。","jieyue":"此签谋望虚，事不宜速进，且须待时方可成就。婚则合，讼宜和，求财有，行人至，孕生女，病宜祷。\n大概以正心修德为要。","shiyi":"盈满也，虚空也，消穷也，息涣也，四者皆用天命，卜者当顺受，不可妄为。“前程归缩地”，言目下功名，期望远大，必藉修为。乃得病，不可保，讼不可。\n终其曰“君当百事宜”，若盖勉人修为。心地至于缩地，乃缩千里于目前，半步可至，此壶公授费长房之术也。","dongpo":"万事乘除，随时而处。否极泰来，事无龃龉。\n能保则吉，更当修为。切莫妄动，万福来宜。","bixian":"祸福从天降\n心仁万事宜\n若还无妄作\n灾散祸消除","zhanyan":"一少年患弱病，占此。殒殁，竟弃人间，应在“前程归缩地”一句。又一人问行人，占此。不数日，其人兼程而至，亦“缩地”之应也。又一人问执业，占此。奔走四方，靡有生涯。后遇一选课者传授心法，乃遁迹浔江，自开择日馆，研究趋吉避凶之术颇精。上二句甚验。","gushi":"子房名良，韩国公子。博浪沙事后，匿下邳。游圯上，遇衣褐老夫堕履命取，良跪进之。老父曰：“孺子可教。”越五日，授以太公兵法，谓“后十三年，济北谷城山下黄石即我也。”后良佐高祖定天下，封留侯，因感鸟尽弓藏，谢病归。入白云山，师事黄石，号赤松子。"},{"id":3,"ganzhi":"甲丙","luck":"中吉","name":"贾谊遇汉文帝","poem":"衣食自然生处有，劝君不用苦劳心，但能孝悌存忠信，福禄来成祸不侵。","shengyi":"问名利，自有时。讼和吉，病瘥迟。求财平，婚未宜。宜谨守，免忧疑。","jieyue":"此签只宜守旧，不可贪求。但存中直，却得两平。\n谋事迟，求财阻，婚姻可，风水更。孕将生，宜早保，免忧惊。","shiyi":"“生处有”者，戒人凡事依本分，不可贪得。处家孝悌，则内无怨；处人忠信，则外无怨，毒害消矣。交财未稳，婚姻主迟。\n是非口舌，主散为宜。修身待时，不可徒劳心力。","dongpo":"富贵前定，何须强求。徒劳心力，反致伤忧。\n事亲待人，动合循理。天必佑之，有泰无否。","bixian":"随缘安分\n直道而行\n心中无愧\n自然和平","zhanyan":"一生赴考遗才，占此，得收录。应在“衣食自然生处有”一句，盖宗师正科举之生处也。又道光间，一人自恃有财，图谋官爵，已捐同知矣。一日忽欲指浙江候补，故到庙占此。人劝其作富家翁，不听。旋赴该省候委，百计营求，始有差事。因延缓多日尚未动身，大宪责其怠慢，截留改委。劳碌数年金尽，求裘敝体，殁于旅寓，不得回家。上二句之应也。","gushi":"汉·贾谊，洛阳人。文帝时河南守吴荐之，后为博士。年二十余超迁，岁中至大中大夫。请改正朔，兴礼乐，上《治安策》。绛、灌等毁之，出为长沙王太傅。谊既谪去，渡湘水作赋，吊屈原。论者谓：贾生，王佐才，遇汉文明主，终不大用，卒悲伤而死，岂非天乎？"},{"id":4,"ganzhi":"甲丁","luck":"下下","name":"小秦王三跳涧","poem":"去年百事颇相宜，若较今年时运衰，好把瓣香告神佛，莫教福谢悔无追。","shengyi":"功名无，财禄轻。讼宜息，婚未成。病难愈，行阻程。若求吉，祷神明。","jieyue":"此签吉事已去，凶将渐来。祈祷神明，以保平安。\n官事临身，是非自见。凡事谋望主不成，求财交易不就，所为皆不利也。","shiyi":"此言名利之机、祸福之由也，尤当预图，免致噬脐，悔之晚矣。“今年时运衰”，言谋事不利，眷属不宁，但当侧身祈祷，则变灾为福。\n凡事先凶后吉。","dongpo":"先吉后凶，时运将否。谋事无成，顿非前比。\n秉诚祷神，以求福祉。若无远虑，悔无及已。","bixian":"好事连绵过\n时衰祸渐来\n顶天并拜地\n庶可保无灾","zhanyan":"一人平日许下香愿，后患病，占此。辄以未酬香愿，为疑不及祷而死。“瓣香告神佛”，“福谢悔无追”，二语灵甚。","gushi":"小秦王即唐太宗李世民。伐刘武周时，被其部将尉迟恭所迫，三跳涧而逃，几乎不免，幸遇秦叔宝救之。"},{"id":5,"ganzhi":"甲戊","luck":"中平","name":"吕蒙正守困","poem":"子有三般不自由，门庭萧索冷如秋，若逢牛鼠交承日，万事回春不用忧。","shengyi":"财禄耗，功名迟。讼终吉，病可医。婚宜审，行人归。待时至，百事宜。","jieyue":"此签先忧后喜。“三般”者，心、口、意。\n十二时中却得衣食，官员主有迁移之兆。应在子丑，凶者渐吉，事皆可望也。","shiyi":"“由”者，如意之谓。牛属十二月，鼠属十一月也，“牛鼠交承”，春气将回之属。夏正建寅，万物之生机寓焉。\n言人生寿富贵一般，得之不得，皆由天命，非可强求。子虽有于将来，而不能如意于此际，譬如秋景萧条，庭户冷落，转盻间而秋去春回，门第生色矣。人能顺受天命，坐以待时，则当子丑交承之日，春风鼓荡之际，不独名利显荣，衣食充足，即万事亦无不遂意，又何足忧之有哉。","dongpo":"荣枯有时，不由人力。泰运将亨，终于否极。\n月日子丑，凡事皆吉。如木遇春，转见荣益。","bixian":"事有不如意\n当存忍耐心\n时来皆顺受\n福至祸无侵","zhanyan":"一生岁试占此，居三等，验在“三般不自由”一句。若值子丑寅月日，又不当以此断之。\n又有一生科试占此，县、府、院三处皆取，应“子有三般”；临场丁母忧，应“门庭萧索”。\n又一生，院试前占此。放榜之日，竟取进，应“子有”两字也。","gushi":"宋·吕蒙正，字圣初，河南人。父龟图与母不合，并蒙正皆逐之。时贫甚，投迹龙门寺僧，凿山岩为龛，禁足不出，守困数年。太宗时，举廷试第一，三历相府，以直道自持，拜太师，致仕归，累封许国公。卒谥文穆。"},{"id":6,"ganzhi":"甲己","luck":"下下","name":"相如完璧归赵","poem":"何劳鼓瑟更吹笙，寸步如登万里程，彼此怀疑不相信，休将私意忆浓情。","shengyi":"功名无，财禄散。病难痊，防产难。婚不成，讼未判。行人迟，休嗟叹。","jieyue":"此签谓人类不齐，有阳为君子，阴为小人者，须防其面是实非之心。讼只可和，主有离开。\n凡事谨慎周密，庶不误败。","shiyi":"占此者，名利难进易退，谋为多困。彼此私情，互相离间，空劳无成。\n“休将”者，戒其去心地之疑，示人以信，则谋事自和矣。“鼓瑟吹笙”，《小雅篇》也。","dongpo":"凡事劳心，有退无进。谋望不成，怀疑不信。\n求合未合，将圆未圆。只宜守己，不宜变迁。","bixian":"两下心平\n中间却好\n先义后利\n庶几可保","zhanyan":"此占凡事皆不遂意，科名亦然。惟福建泉州府一曾生占此，中副车，盖应在“寸步如登”之句也。","gushi":"战国·蔺相如，赵人也。时赵有良璧，秦请易以十五城。相如奉璧入秦，而秦负约。相如将璧先使舍人怀归，以理折服秦王，完璧归赵。相如在赵，秦终不能胜赵。"},{"id":7,"ganzhi":"甲庚","luck":"大吉","name":"吕洞宾炼丹","poem":"仙风道骨本天生，又遇仙宗为主盟，指日丹成谢岩谷，一朝引领向天行。","shengyi":"图名遂，求财丰。讼得理，病不凶。行人至，梦飞熊。阴地吉，婚姻同。","jieyue":"此签，贵人占之，有荐投之喜；士人占之，有不虞之誉；庶人占之，有百倍之利。若占病，当有仙医扶佑，在三七日内有效，否则凶。","shiyi":"吕洞宾，唐末避兵，多游湘湖，梁魏间称回道人，亦称守谷客人，皆自寓之。凡富贵者占此，事必遂意。谚云：“有钱十万可通仙”。\n若贫贱之人，势力不胜，不应此签，遇人扶持，事方亨泰，亦恐不久。病有仙游之约，如过一月，保可无虞。","dongpo":"天生富贵，况得神助。凡骨成仙，升腾云路。\n庶人遇贵，财物皆聚。百事大吉，何必疑虑。","bixian":"问病三日内\n须逢好手扶\n若还求富贵\n云路是亨途","zhanyan":"世宗时，羽士陶仲文占得此签后，以方技遭际，历官礼部尚书，封恭安伯。","gushi":"唐·吕岩，字洞宾，天宝十四年四月十四日巳时生，自号纯阳子，由进士授江州德化县令。私行庐山，遇钟离真人，授天仙剑法，得九九数。学金丹之术，居深山中炼丹。丹成，长生不老。多往来湘鄂间，滕守宗谅尝遇诸岳阳楼，自称华州道人。"},{"id":8,"ganzhi":"甲辛","luck":"上上","name":"大舜耕历山","poem":"年来耕稼苦无收，今岁田畴定有秋，况遇太平无事日，士农工贾百无忧。","shengyi":"士领荐，人获财。讼即解，病无灾。问行人，即便回。谋望吉，喜庆来。","jieyue":"此签宜改图谋利，凡百事实践之人皆有望。问病占讼，先忧后喜；问孕生男，风水吉利。\n子孙亨嘉也。","shiyi":"酉戌亥月日，美中不足，主田士之累，或病疾之忧。占者多事而过，太平反处无事。\n“耕稼无收”，年来之否也；“定有秋”，目下之泰也。占此先凶后吉，讼与功名，秋期捷胜。","dongpo":"凡事求谋，昔否今泰。时运将亨，有喜无害。\n士农工商，悉逢嘉会。财物倍收，普均内外。","bixian":"时否今逢泰\n尤当要守成\n不论贫与富\n自此尽通亨","zhanyan":"一生岁考占此，案居三等，应“太平无事”四字，盖三等乃平过地位也。\n又一生类考占此，案居一等，因起复候廪，应“定有秋”二句。","gushi":"帝舜有虞氏，瞽瞍之子。父顽母严，弟象傲。舜事亲尽孝，小杖则受，大杖则走，恐陷亲不义也。其耕于历山，有象为之耕，有鸟为之耘。后受帝尧禅位。"},{"id":9,"ganzhi":"甲壬","luck":"大吉","name":"宋太祖陈桥即位","poem":"望渠消息向长安，常把菱花仔细看，见说文书将入境，今朝喜色上眉端。","shengyi":"名与利，必至头。讼必胜，病即瘳。孕生男，婚可求。行人至，百无忧。","jieyue":"此签谋事尚远，自己心急，他人不知。若问远行，只在百日之内。\n婚姻有期合，病者宜请祷。大概空虚无的实也。","shiyi":"“望”，待也。“长安”，帝畿也。\n“文书入境”，有喜信也。若代人问名利，主日下帝畿内有佳音来报；本身自占，名利则是虚喜。","dongpo":"谋望已久，忽得好音。音书到手，喜在目今。\n利有攸往，财获千金。所谋遂意，凡事称心。","bixian":"行人若久望\n只在三日至\n自去自回归\n不出百日内","zhanyan":"“消息”、“菱花”与“见说”、“喜色”，无一字著实，凡百谋望，皆空指望，占者详之。\n又一女子占夫之信，得此签，果有家报至。","gushi":"宋太祖赵匡胤，仕周为检点。世宗崩，子恭帝立，仅数岁。奉命往伐河东，兵至陈桥，部下将士以主幼政乱，劝太祖即位。初不许，后乘太祖醉卧，以黄袍加体，乃引兵回京，受周恭帝禅位。"},{"id":10,"ganzhi":"甲癸","luck":"下下","name":"冉伯牛染病","poem":"病患时时命蹇衰，何须打瓦共钻龟，直教重见一阳复，始可求神仗佛持。","shengyi":"名难图，财禄失。行人迟，讼未息。病留连，求神佑。莫贪求，宜守旧。","jieyue":"此签大意，晓然欲恶人知悔过。若问病讼，十月方可，不然莫解。\n若作非为，祸患立至。主家神不安也。","shiyi":"一阳复生，即有喜之义，泰来之兆也。交生诞冬节候，名利渐享，谋为遂意，只当避害向善，慎勿妄动。\n君子占之，当式微之运，傍刚正人为援，则立身行己，不为小人排陷；小人占此，亦宜敛退，不可进凌君子。病讼过前月，无事为幸。","dongpo":"命运多蹇，疾病连绵。但宜修省，托庇苍天。\n直须冬至，祷神方痊。凡百谋望，作事必全。","bixian":"旡妄过凶灾\n阴人口舌来\n一亦生日后\n渐渐福缘开","zhanyan":"一生考遗才，占此不取，应在“何须打瓦”一句。\n又一士伤后，占此，中二十二名。恭十一月冬至，乃一阳末复之候，而车见者，恰符二十二也。此第三句之验。","gushi":"周·冉耕，字伯牛，鲁人，孔门弟子，以德行称。有奇疾将死，孔子甚惜之，曰：“斯人也，而有斯疾也。”后世追封郓公。"},{"id":11,"ganzhi":"乙甲","luck":"下下","name":"韩信功劳不久","poem":"今年好事一番新，富贵荣华萃汝身，谁道机关难料处，到头独立转伤神。","shengyi":"莫贪求，名未遂。财禄平，讼不利。病者凶，事不济。问行人，多阻滞。","jieyue":"此签宜更改方得财禄，要知足。不可与人其事，恐机事不密，反成祸败。\n官有旌麾之喜，孕生男；士有超拔之喜，讼者胜。婚不吉。","shiyi":"此签却要知道吾人处世，当见机而作。今年命运，虽吉未吉，似亨未亨。欲问孕生男，终难长养。\n底于有成，“难料处”，言事有变幻。凡事占之，徒劳心力；若强为，到底无益。","dongpo":"命运难亨，亦不如意。吉中有凶，事实无济。\n切莫贪求，出外不利。如或妄动，福消祸至。","bixian":"作事须宜慎\n人心隔肚皮\n用心防算险\n百事自合宜","zhanyan":"一生到省考遗才，占此，不录。至返家时，乏骑步行，应“转伤神”也。\n又两商人同往茶山采茶，多年蚀本，欲收场未决，故托人占此。或劝再做，一信之，一不听，遂析股。其一人将资本携归，中途得病，到岁杪，尚在旅寓独宿，末句验甚。一人再整，适茶叶失收，但人心太寒无敢买，彼独广购，果大有获；改因转贩洋船，乃败。全诗俱应。末句“到头独立”灵极，“转伤神”三字尤妙。","gushi":"汉·韩信，淮阴人。佐汉高帝定天下，虏魏，破赵，降燕，下齐，灭楚，建十大功勋，初封楚王。高祖深忌其能，后伪游云梦，执归，降封淮阴侯。乃不自损抑，务伐己功，致有杀身赤族之祸，亡年仅三十二岁。虽有功劳，不久于世。\n孙膑遇庞涓战国·孙膑齐人，庞涓魏人，同师事鬼谷子，孙膑之学优于庞涓。涓为魏将，与膑斗智，输而忌之，乃以计刖其足。后孙膑假作颠狂，得脱归。齐威王以为师，将兵伐魏，用减灶添兵之法，赚庞涓，追至马陵道，伏弩射死。"},{"id":12,"ganzhi":"乙乙","luck":"中平","name":"苏武牧羊","poem":"营为期望在春前，谁料秋来又不然，直遇清江贵公子，一生活计始安全。","shengyi":"求名迟，财未至。病改医，讼最忌。行人归，孕生贵。显宦遇，方吉利。","jieyue":"此签先忧继疑，最后始定。谋事须托傍人扶持，或官场，或绅士，方能有成。\n讼宜休，病择医，直到秋散后，始获安全。慎勿误听谗言、信任非人，可也。","shiyi":"营为在春间，主多遂意，交至秋分则否，大抵始吉终凶。清江贵人，谓远方贵显之人也。遇之扶持，则百事遂意。\n舍此他求，徒劳心力财货。至秋必主清废，讼有变，主贵人和解。","dongpo":"作事迟疑，求财未遂。临江贵人，望之如意。\n万一他求，徒劳心志。且谨践修，以俟时至。","bixian":"凡事苦难成\n好处反伤情\n好人为主宰\n谋望尽皆亨","zhanyan":"一士人问终身，得此签，久而不遇。至晚年，适有淮安宦家聘为西宾，大有所得。其家居在清江，甫方悟签语之灵验。\n又一人自泉渡台收帐，去时与妻约，两三月便可回来。后经年不归，妻遣人占此。及至回家时，计其外出之月，恰与牧羊之年数适相符，合签意之巧如此。\n又光绪庚辰岁试，林生与友三人合占此。依序猜榜发，惟林取进。盖生年最长，故签言一生是始者。","gushi":"汉·苏武，字子卿，杜陵人。天汉初，以中郎将使匈奴，被留，吃雪咽毡，杖节牧羊，居海上十九年。得还，拜典属国。宣帝立，赐爵关内侯，图形麒麟阁。"},{"id":13,"ganzhi":"乙丙","luck":"中平","name":"姜太公钓鱼","poem":"君今庚甲未亨通，且向江头作钓翁，玉兔重生应发迹，万人头上逞英雄。","shengyi":"时未亨，宜守旧。遇卯日，名利就。病迟愈，守终利。行人归，事缓济。","jieyue":"此签，君子占有五年之厄，庶人占有五年之难。若能守己，转祸为福，不宜进图更改。\n休问讼，免是非也。","shiyi":"江头钓翁，指吕望。未遇时，钓于渭滨，及西伯侯车之载，则万人上英雄矣。今君指卜者说。“未亨通”，言目下未遇。\n有五年之厄，是自“庚”至“甲”也。若能守己，待时至卯年月，则转祸为福，士人高擢，庶人发福。且不但卯年月日遂意，若望日，则“玉兔重生”亦应。","dongpo":"命运当蹇，凡事迟疑。且宜守旧，藏器待时。\n年与日月，逢卯则宜。或遇望日，方称所为。","bixian":"孕男婚不成\n守旧莫纷更\n不贪与不妒\n平安福禄生","zhanyan":"一孝廉会试，临考占此。有为之断曰：“不获。大喜必遭奇祸，以万人头上决之。”及至就试之日，被人众跻倒，仆地践踏而死。\n又一生，甲午年卜秋闱。断曰必中，言今科值甲午必亨通，科甲未联捷。后果如其言，应在“甲未亨通”四字。\n又光绪三年，晋江县张氏有两子，俱应试，其父占此。榜发，惟卯年所生之次子入泮。此固“玉兔重生”句之验也。","gushi":"周·姜尚，字子牙，汲人，道号飞熊；先世封于吕，亦曰吕望。避纣乱，居东海之滨，钓于磻溪，其钩为直，意不在鱼，志在君相。文王闻其贤，聘为师。后周伐纣，灭商兴周。武王称曰尚父，封其子丁公于齐。"},{"id":14,"ganzhi":"乙丁","luck":"下下","name":"郭华恋王月英","poem":"一见佳人便喜欢，谁知去后有多般，人情冷暖君休讶，历涉应知行路难。","shengyi":"始虽易，终则难。名利失，病未安。讼反复，孕生女。行未归，事多阻。","jieyue":"此签先喜后忧，不宜放肆。大概亲而又陈，合而复离，历涉险阻，竟无成。\n尤兢兢业业，庶免后悔。","shiyi":"大抵此签，好事难成。亲中招怨，惹祸难免，婚不宜成。占此，不可托人，宜自周旋，免得后日之悔。\n曰乐天讽谏，曰“行路难”，不在水兮不在山。人情反复，问是也。","dongpo":"事望团圆，反生龃龉。人多不情，恐难凭据。\n只宜自省，无为他误。戒之戒之，且疑且虑。","bixian":"乍喜反成忧\n虚花总不收\n世情多反复\n守己是良谋","zhanyan":"一士父母，为之求婚己，私占此，不敢竟白。后果因贫富，久而不谐，六礼将毕而复悔。","gushi":"《胭脂记》：宋·郭华，洛阳人。往汴京赴试，因恋胭脂舖女王月英之美，落第不归，羁留汴京，与之约期私会。届期，王月英至，值郭华酒饮过醉，推挤不醒，乃解弓鞋藏华怀中而回。华醒时，见鞋悔恨，仰吞而死。是可为出门不知遏欲者戒焉。"},{"id":15,"ganzhi":"乙戊","luck":"中平","name":"张君瑞忆莺莺","poem":"两家门户各相当，不是姻缘莫较量，直待春风好消息，却调琴瑟向兰房。","shengyi":"婚未合，讼未决。名利迟，音信缺。孕难生，防口舌。非知己，莫妄说。","jieyue":"此签名不成，利不就，婚不合。凡事却待新春，方始称意；若妄作，反劳心力，终不能如人心愿也。","shiyi":"“各相当”者，谓情不能谐也，主骨肉有言语口舌之伤矣。其物换人移，方得妻子和合、父母克谐。\n若或妄为，徒劳无益。直遇寅卯辰年月日，名利皆有，百事合宜也。","dongpo":"两意未合，宜于待时。防忧与虑，谨慎愆非。\n直待来春，万事方吉。若或妄动，徒劳心怀。","bixian":"两家未合\n百事难谐\n门户可虑\n犹恐成乖","zhanyan":"一人春间往楚经商卜此，谓秋间必返。及到彼，因事羁留，刚到明春抵家。末二句验甚。","gushi":"唐·张拱，字君瑞。因事出蒲东，寄寓普救寺。寺之西厢，有崔氏母女居焉，即君瑞之中表亲。女名莺莺，有绝色。会值流寇之乱，崔母许以如能保护，愿将女妻焉。君瑞出为护持，乃免于难。后崔母背盟，君瑞思忆成病。识者谓其不出道所致也。"},{"id":16,"ganzhi":"乙己","luck":"下下","name":"王祥卧冰","poem":"官事悠悠难辨明，不如息了且归耕，傍人煽惑君休信，此事当谋亲弟兄。","shengyi":"讼难明，和为贵。名利无，行人至。婚未成，病有祟。财莫贪，终无利。","jieyue":"此签讼事未办，以和为贵。名利全无，婚姻未当，凡有谋望，且待时来。\n有人煽惑，勿轻信也。","shiyi":"问讼显然宜和。士人占之，功名未遂；官员占之，主难进步，有碍前程。盖明有神非、幽有鬼责。\n财利难求，营谋寡效，凡事待时，不宜听信谗人萋菲之说。“兄弟”，谓至亲之人，当谋之以决疑惑也。","dongpo":"讼事未决，且宜从和。傍人煽惑，平地风波。\n慎勿轻信，自投网罗。谋之兄弟，谁能奈何。","bixian":"埋头莫向前\n时违休怨天\n贵人垂手援\n亨通到百年","zhanyan":"一监生科举卜此，见遗。后其弟新授，例到监，偕弟同恳人司成，得以续取。此事“当谋”句验甚。","gushi":"晋·王祥，字伏征，临沂人。性至孝，事继母极恭谨。母欲食生鱼，天寒冰冻，祥赤身卧于冰上求之，其冰立解，得双鲤持归，人以为孝感云。后官至太保，进公爵。"},{"id":17,"ganzhi":"乙庚","luck":"下下","name":"石崇被难","poem":"田园价贯好商量，事到公庭彼此伤，纵使机关图得胜，定为后世子孙殃。","shengyi":"事悖理，讼必伤。名利未，亦如常。行人阻，病宜禳。且谨慎，保安康。","jieyue":"此签切须依本分，自有前程。如有机关，反成害己利人。凡谋望，自家商酌方好。\n名利未遂，宜守平常。行人有阻，病可禳，婚难成，谨保安康。","shiyi":"此言讼不成。凡事循理而行，不愿乎外，自得亨利。“子孙殃”者，本身无事，家口多难。\n占此，谋望参商，功名阻滞。切宜自安本分，莫置度外，恐有彼此是非。","dongpo":"事依本分，自有前程。若用机关，反害其身。\n如作交易，当合人情。倘或妄作，难保安宁。","bixian":"交加二字必虚勤\n若问财时必见侵\n凡事只宜退一步\n须知守己得安宁","zhanyan":"一人卜米价，是年米不贵。\n又桐城内一士人，有螟蛉子，弗受驾驭。一日偶督责之，竟自逃去，莫知所之。其父百计图谋，终无影响。迨占此之后，乃于胜果舖寻得，带回家里。旋染怪病，破费许多，未及冠而殀亡。三四两句之验如此。","gushi":"晋·石崇，字季伦，为城阴太守，伐吴有功，封安阳乡侯。财业丰积，室宇宏丽，庖膳穷水陆之珍，与王恺以奢靡相尚。后为交趾采访使。有美女名绿珠，以珍珠十斛买之，藏于金谷，被赵王伦窥见，乃以计害崇，冀得绿珠。及崇被难，绿珠坠楼而死。"},{"id":18,"ganzhi":"乙辛","luck":"中平","name":"孟尝君招贤","poem":"知君指拟是空华，底事茫茫未有涯，牢把脚根踏实地，善为善应永无差。","shengyi":"名利难，终则有。病祷神，讼勿斗。行人迟，事难就。且向善，祈福佑。","jieyue":"此签不宜妄意求谋，无事空自指拟，定必有损。切宜向善，祈祷神灵，转祸成福。\n事有多般，功名无，讼勿斗，行人迟，财难就。向善保安，乃为上策。","shiyi":"“空华”，谓事无成也。“未有涯”，亦空也。凡事宜缓，不宜妄动。求名利者，难得易失。\n若从善事行去，则是脚踏实地，无失处。“善为善应”，言天之报施，并无差谬。如遇祸患，占此能修省向善，自然转凶为吉，而天必佑之矣。","dongpo":"作事未成，空自指拟。且宜缓图，急则损己。\n更宜向善，祷神求安。转祸为福，可免多端。","bixian":"本分两字到处谐\n亏为妄想便生灾\n财源未遂徒劳力\n且宜向善保亨来","zhanyan":"一道人遇寇，欲趋避，占此。潜隐草庐中，得脱去。是应“脚根”一句。\n又一人被讼，占此。有司公出，不得归结。是应“底事”一句。\n又一生占此，秋闱不中，是应第二句。","gushi":"战国·孟尝君，姓田名文。尝谓其父田婴曰：“家累万金，门下不见一贤者。”后其父卒，孟尝君立在落，招致诸侯宾客及亡人，有罪者皆归焉。孟尝君舍业厚遇之，以故倾天下之士。其时，门下食客数千，无分贵贱，一与交等。"},{"id":19,"ganzhi":"乙壬","luck":"上吉","name":"刘智远得岳氏","poem":"嗟子从来未得时，今年星运颇相宜，营求动作都如意，和合婚姻诞贵儿。","shengyi":"作事吉，名利遂。婚姻成，讼得理。孕生贵，行人至。病易安，皆吉利。","jieyue":"此签不问贵贱，皆有和合之象。谋为各事，从今以后可成就也。","shiyi":"作客经纪吉，营与人索取吉，求要为此事吉，动力为此事吉。作凡事，交秋来新运，自然无阻。无子者得子，无官者得官。\n始虽颇相宜，终则滔滔顺也。“从来未得时”有两义：占者在得意之日，反不应；此在失意之日，许应此。又当推年命岁运，相合诗意为美。","dongpo":"久困沉埋，时运今泰。作事有成，名利俱快。\n更无阻滞，宜为买卖。士人占之，前程远大。","bixian":"时来时去有其时\n但要平心任所为\n自此谋为皆遂意\n孕生贵子时宗枝","zhanyan":"一生占秋闱得此，下第，盖颇宜者，犹未甚宜也。试毕，以岁者，准贡是小事，吉也。\n又先兄讳晴光，己亥科试，占此签，自解曰诞贵儿。是生子，已完果入泮，为县学生员。及咸丰癸丑元旦，又占得此签，复自解曰诞贵儿。是此生已完矣，果于是年三月卒。\n又余门人王景星，亦占此签，入泮。盖童生占之则吉也。凡占科，各逢未年必捷。应未便得时也。内史王的识。","gushi":"刘智远，沙陶人。初为节度使岳彦真军校时，彦真奇其相貌，以女妻焉。后仕晋，为邠州太原节度。契丹灭晋，中原无主，智远乃即帝位，改国曰后汉，仍称天福而不改元。"},{"id":20,"ganzhi":"乙癸","luck":"下下","name":"严子陵登钓台","poem":"一生心事向谁论，十八滩头说与君，世事尽从流水去，功名富贵等浮云。","shengyi":"讼终凶，止则宜。名利轻，病择医。行人远，婚迟疑。凡作事，且随时。","jieyue":"此签得之外履，程途险阻，终不大吉利。讼终凶，止则吉。\n功名轻，行人迟，婚未成，凡事到底不吉，宜谨守可也。","shiyi":"始虽履险地，阻中多反复。“心事向谁论”者，叹不得逢贵人之焉。“十八滩”，属赣州滩名，惶恐滩也。\n占此，主大事已去，有包羞忍耻之累，但当修省。功名富贵，虽得机会，终亦难就，切勿妄想，只宜谨守。凡事照占者审之，病不可保，孕不可得。","dongpo":"凡事未决，且宜缓图。时势纵吉，未有神扶。\n凡事退省，终保无虞。更加修福，可履亨图。","bixian":"险人求险地\n说话险心肠\n有人牢把作\n凶事得安康","zhanyan":"一人买仆，占此后，仆逃去。应“世从流水”一句。\n又光绪间，安溪县一生岁试，占此后，惟草索取录十八名。此系第二句之应也。\n又晋江县郭姓，问二子孰得入泮，占此，俱失意。此乃第四句“等浮云”之验焉。","gushi":"汉·严光，字子陵，余姚人。少有高名，与光武同游学。及光武即位，遂变姓名隐身不仕，帝令访之。后齐国书云：有一男子垂钓氵墨中，帝疑为光，谴使聘之，三反乃至，除谏议大夫，不屈，耕富春山。帝遂其志，为建钓台。东汉高士称第一焉。"},{"id":21,"ganzhi":"丙甲","luck":"下下","name":"孙、庞斗智结仇","poem":"与君夙昔结成冤，今日相逢那得缘，好把经文多讽诵，祈求户内保婵娟。","shengyi":"事无成，病祷愈。出不宜，讼有理。病有冤，求神解。若欲贪，终必败。","jieyue":"此签旧有夙冤，问事无缘。讼凶。贵人占之不吉，庶人占之不利。\n行人未至，谋望不成。若问病，宜禳谢方保。财物散，不吉利也。","shiyi":"凡事虽有好机会，终于无成。谚云：“无缘对面不相逢”，是也。婚姻不足说。难贵显。庶人占之，皆有变更，不可妄为。\n行人望前，有归音至。病者在望前，难过婵娟，阴像也。若朔日占此，主阴人是非，谦恭以保之，勤俭以待之，则天佑之矣。望日得之不如此。","dongpo":"旧有夙冤，作事随缘。急宜向善，方保安全。\n力行好事，心契上天。变凶为吉，出自福田。","bixian":"但凡谋事要心机\n只怕中间有病危\n财物交加终到底\n更防耗散待伤悲","zhanyan":"一典舖媳病，占此。后其妇谗语曰：“我前世为盗，所得物，俱质汝家，今来安享汝财，速与酬神，可保无恙也。”后果如其言。\n又一生，剿袭便文，骗进，因复场文笔大相刺谬，几于见黜。后宗师把他经取之，文多诵数遍，不忍割爱，毕竟无恙。方悟签语明言“与君夙昔结成冤”，无有他虑焉。科名之事，猜此却合，若占别件，慎勿轻决。","gushi":"战国·孙膑齐人，庞涓魏人，同师事鬼谷子，孙膑之学优于庞涓。涓为魏将，与膑斗智，输而忌之，乃以计刖其足。后孙膑假作颠狂，得脱归齐，威王以为师，将兵伐魏，用减灶添兵之法，赚庞涓，追至马陵道，伏弩射死。"},{"id":22,"ganzhi":"丙乙","luck":"上吉","name":"李太白遇唐明皇","poem":"碧玉池中开白莲，庄严色相自天然，生来骨格超凡俗，正是人间第一仙。","shengyi":"讼决胜，名易成。病即愈，财速盈。婚姻合，贵子生。家道泰，百事亨。","jieyue":"此签可谋财，可望事。若有现成，不图自至，不劳心力。\n讼已决，名利成，病则愈，婚则成，凡事皆成就也。","shiyi":"花在上，实在下，功名谋望，若在晚景，求则得之，不劳心力。早年未遂，病，有孕吉，无孕凶。\n问婚，得旧配；问孕，生女；谋事，夏秋则吉。“碧玉池中开白莲”者，乃仙所有，有疑是空谈之说，占者慎之。","dongpo":"事易明白，不假人为。更宜出入，切莫迟疑。\n士人占之，高攀桂枝。一切谋望，宜趁明时。","bixian":"更宜出入莫迟疑\n士子高攀折桂枝\n婚合自然生贵子\n万般谋望趁明时","zhanyan":"一生闻邻邑考童生，欲往，占此，后为彼地所遂。路见一观音坐白莲，竟买之而还。\n又余表叔陈内史，府试，占此签，果结第一名。应在末句也。\n又泉州有一副贡生乡试，占此，竟中式。盖应“正是”两字也。董事王钱识。","gushi":"唐·李白，字太白，成纪人，性倜傥，善诗歌。天宝中，召见金銮，论当世事，昭供奉翰林。明皇爱其才，欲官之。会高力土以脱靴为耻，谗于杨贵妃，辄为所沮，遂浮游四方，寓情诗酒。"},{"id":23,"ganzhi":"丙丙","luck":"下下","name":"吴王爱西施","poem":"花开花谢在春风，贵贱穷通百岁中，羡子荣华今已矣，到头万事总成空。","shengyi":"名与利，似虚花。讼解散，病益加。婚未合，行人赊。事无就，徒咨嗟。","jieyue":"此签求望有成有败。初快意，终有害。吉中有凶，否有泰。\n不善敛藏，后忧更大。名利虐，讼宜散，病防老，人为凶，婚未成，行人迟，失物之忧，大不吉也。","shiyi":"富、贵、穷、通，四者循环，得失不久，如花之开落无时也，今已矣者。言凡事泰必复否，否必复泰，乃数之极，变之始也。\n但占者不为泰所移，不为否所困，斯为人定亦能胜天。病防老者，路防失财，婚防有别，孕必生女。","dongpo":"凡百谋望，有成有败。始虽快意，终实成害。\n吉中有凶，否生于泰。若不敛藏，后忧方大。","bixian":"此签大不中\n花开遇烈风\n不利老人占\n病讼尽皆凶","zhanyan":"一生未遇时占此。自谓无发达之日。后入场坐空字号，遂得中榜。应在“总成空”之句。圣诗微妙，人不易测。\n又泉城内郭生，有子得病。延两医，一名荣观，一名今先。因寒热争辩，遂入庙占此。猜者谓今已矣，决不合，劝其托荣观调治，至年终果愈。此又“羡子荣华”、“到头总成空”之验矣。","gushi":"吴既灭越，越王勾践卑词请成，卧薪尝胆，果报会稽之仇。与大夫范蠡、文种谋，乃选民间绝色西施女，进之吴王。夫差甚嬖爱之，至于亡国。"},{"id":24,"ganzhi":"丙丁","luck":"中平","name":"张骞误入斗牛宫","poem":"一春万事苦忧煎，夏里营求始帖然，更遇秋成冬至后，恰如骑鹤与腰缠。","shengyi":"名利有，莫躁为。词讼解，婚姻宜。行人远，病瘥迟。富与贵，自有时。","jieyue":"此签先难后易。官员占之。有超擢之喜；士人占之，名利晚成。\n凡诸谋望，只是后好。讼终解，婚姻宜，行人远，病难好。凡事可为，自有成就也。","shiyi":"昔人一欲富，一欲贵，一欲仙，一欲“腰缠十万贯，骑鹤上扬州”。时扬州吏最称为富贵仙也，但此人有是说无是事。\n欲求名利者，皆安于义命，不可妄为。凡事夏、秋、冬但遂意，惟春则不利也。","dongpo":"春日谋望，事多不成。夏秋冬月，始见光亨。\n更宜出入，福禄丰盈。营求如意，时至即行。","bixian":"如舟上高滩\n险后得平安\n劳心勤苦过\n财气不艰难","zhanyan":"一人谒选，占此，谓必得扬州为官矣，乃选得河南信阳州知州。阳与扬同音，“恰如”二字之验。","gushi":"汉·张骞，城固人。武帝时，奉命使大月氏，开西南夷。尝乘槎直上天河，入斗牛宫，见一女子手弄金梭，傍有一石，问之不答，惟云：“可问严君平便知。”君平蜀人，精天文术数。往询之，云：“此天孙织女也。石名支矶石。”"},{"id":25,"ganzhi":"丙戊","luck":"中平","name":"唐明皇游月宫","poem":"寅午戌年多阻滞，亥子丑月渐亨嘉，更逢玉兔金鸡会，枯木逢春自放花。","shengyi":"讼多忧，终则息。名利迟，婚姻吉。孕欲保，作福力。问行人，归有日。","jieyue":"此签作事迟疑，至三冬乃通。卯酉日月作事得时，如枯木开花。谋望各事，不劳心力而成。\n以寅午戌三者为凶，亥子丑年月日为吉，若谋事决，宜审时，不得妄动。讼终息，名利迟，婚姻吉，行人归也。","shiyi":"十二支干，凡寅午戌，人事有阻，不可进取，反是有祸。遇亥子丑，渐见亨嘉；至卯酉大吉，名成利就，取青紫如拾芥。\n凡事先看年月，以详命运，正合亥子丑卯酉等字遂意矣。君子得之，主仕进；小人得之，逢恩赦至。","dongpo":"春夏秋时，作事迟疑。直至三冬，百事咸宜。\n卯酉月日，降福孔皆。待此谋望，枯木开花。","bixian":"谋事难成未可夸\n枯木逢春始放花\n败了又成离又聚\n不宜共事与阴家","zhanyan":"一人久病，占得此签。夏日请医，来迟。问“何以迟”？曰“看日食间”。何为“日食”？对曰：“日月交会也。”病人大悟签语，曰：“吾病必痊矣。”一剂而愈。","gushi":"唐玄宗与方士罗光远八月十五日秋宴，光远取桂枝杖向空掷之，化为大桥，色如银。与帝同登游，入月宫，见有霓裳羽衣之女歌唱，调甚新奇。帝默记其谱，以教太真。"},{"id":26,"ganzhi":"丙己","luck":"中吉","name":"邵尧夫告天","poem":"年来丰歉皆天数，自是今年旱较多，与子定期三日内，田畴沾足雨滂沱。","shengyi":"名与利，今虽损。若遇时，便返本。讼可解，病得安。婚即合，行人还。","jieyue":"此签谋事先损后遂。问病，星运未顺，目下多悔方吉，病遇庚申日安。\n讼即解，名利难，行人三日内必至，婚未成，求财无，凡事不利达也。","shiyi":"富贵皆有天数，非人力所为。凡百谋为，厄于时势，尚未顺利。“定期三日内”，言后必有变也。\n庚者事之变，前庚“三日”为丁，后庚“三日”为癸，二字则变凶为吉，名成利就。又当谨修，于始不可妄动。病宜祈祷，子有三胎，大抵虚名而少实也。","dongpo":"吉凶天数，目下多迍。直待时至，如木逢春。\n祷求皆应，定在三辰。谋望必遂，好事相因。","bixian":"吉凶天数奈如何\n且待时来福气和\n祈祷定应三日内\n营为好事入门多","zhanyan":"一生秋闱占此，三场连日皆雨，竟得中榜。应末两句也。\n又一生屡试不利，晚年与其子同考，出场后甚得意，命其子代占，得此，益喜。有为断曰：“决应抽者，次句‘自是’两字已说明”。其父不信，亲到占，复得此断者，弗辩。榜发，其子取进，方悟初次果应“自是”两字，迨亲身往占，乃示以“与子定”三字。","gushi":"宋·邵雍，字尧夫，范阳人。于书无所不读，精天文易数，程子称为振古之豪杰。遇苦旱，焚香告天，为民祈雨，竭尽诚敬。经王拱辰、吕诲等屡荐不起。卒年六十七，赠秘书省著作郎，元祐中谥康节。"},{"id":27,"ganzhi":"丙庚","luck":"下下","name":"江东得道","poem":"世间万物各有主，一粒一毫君莫取，英雄豪杰自天生，也须步步循规矩。","shengyi":"讼莫兴，病审医。名与利，听天推。婚未定，行人迟。凡作事，安分宜。","jieyue":"此签只宜守分，不可妄为。若要谋事，不可以强凌弱、以富压贫。\n稍涉欺凌，反成灾害。讼必和，名利有，财难求，行人有阻，病宜禳方可，婚不宜也。","shiyi":"名利近，不可得远大。难就，言万物各有所主，戒占者不可以强凌弱。\n且富贵贫贱，自有分定，若妄为损其德行，安望名利之远大哉！此签大抵当循规矩，自获大祐，病者弗药而自愈也。","dongpo":"富贵分定，切莫强求。若或妄取，必有后忧。\n且宜守旧，更勉进修。心行平等，自获天佑。","bixian":"守分方可遇\n欺凌必反灾\n妄为难自保\n依理福田来","zhanyan":"江东神庙有大树一株，明·太祖皇帝欲伐之，初占此签，犹为偶然，复占仍得此签，遂惊叹以为神异而置之。\n又一新科举人，占得此，春闱大捷。应“步步”二字。若问一科者不利。\n又余族人王生岁试，占此，入场东廊号舍，与江生隔邻为道，题解得窍，果入泮。又一生，占此亦入泮。盖上三句未明示，“自天生”三个字，至结句六字，复暗藏一员字之议。王钱谨识。","gushi":"钱塘罗隐，号江东，唐末举进士。求官不遂，立意修真，幸遇异人，传授心法，因而得道，故能开口成谶。尝游泉州，乞食于罗裳山下，乡人慢之。江东画马于石，每夜出践田谷。乡人知而请罪焉，乃画桩树以系马，遂不践。至今遗迹犹存。"},{"id":28,"ganzhi":"丙辛","luck":"上吉","name":"相如题桥","poem":"公侯将相本无种，好把勤劳契上天，人事尽从天理见，才高岂得困林泉。","shengyi":"病与讼，久方解。名与利，姑少待。若失物，寻必在。虽渐困，终必泰。","jieyue":"此签吉利，凡事切莫叹息，更须修心向善，自有好处。问讼，久方决。\n名利达，失物寻在，病宜祈保，行人还，求财得。","shiyi":"人之富贵，勤苦可得，岂限白屋朱门之说，所谓“本无种”者也。目下虽困，而未逢时，切莫嗟叹，但当勇为。若才高而人事已尽，则天必假手荐拔，不求而自至矣。\n名有天理之报，财有守时之益。凡事只当循乎理法，不可妄为也。","dongpo":"荣华富贵，勤苦得之。目下虽困，后必逢时。\n切勿自怠，更勉修为。人事既尽，天理可知。","bixian":"但存平等心\n所作皆无虑\n若不勤谨修\n欢处必生事","zhanyan":"一士人林某，问终身，占此后，习武不利，加纳为泉州府牧，终于任。\n又马生，岁科试，皆列三等。及占此，加考古学，竟以拟上林赋冠军，遂得补廪。","gushi":"汉·司马相如，成都人。未遇时，尝过桥，见贵者车马喧腾，慨然曰：“大丈夫当如是。”因题桥以见志。作《子虚》、《上林》赋，武帝读而善之，召见，以为郎。会唐蒙惊忧巴蜀，遣相如责之，上乃拜相如为中郎将。后有人上书告相如使时受金，失官。居岁余，复召为郎。\n司马相如题桥昔司马相如，十年窗下，苦心读书，贫穷不得志。其平日有志气之人，故当入蜀过桥，题十三字于桥柱曰：“他日若不乘高车驷马，不过此桥。”随后果得大贵，回家经过此桥。有志者。事竟成矣。"},{"id":29,"ganzhi":"丙壬","luck":"上上","name":"司马温公嗟困","poem":"祖宗积德几多年，源远流长庆自然，若更操修无倦已，天须还汝旧青毡。","shengyi":"天福善，产贵子。病者安，讼得理。名必得，仍得利。行人归，皆如意。","jieyue":"此签，士人占之大吉，官员占之高擢，庶人占之终有发达。讼得理。\n病易安，婚必成，名利遂，行人即回，凡事如意。但要修心积善方好，不可著急也。","shiyi":"凡事多得遂意，此皆祖宗积德所致。若果能顺理而行，去其欺害，则天之报施，决然不爽。\n“青毡”者，旧物也，运乃失而复得，否而复泰也。","dongpo":"善恶胚胎，由人自栽。修善者泰，积恶者灾。\n若能修持，福自天来。依旧荣华，自有安排。","bixian":"积善之家\n必有余庆\n子孙众多\n门户昌盛\n好修福禄\n前程顺应","zhanyan":"一士以文考黜，占此，下科竟复优等。应在四句。\n又晋江王生，其祖、父素世与考不利。即生，府、县试亦会，取结前，而院考仍无名。光绪乙亥，将应院试，入庙祷祈，占此，自谓无望。迨榜发，竟取进。因该生颇寒，欲做青衣，苦于无力不已，转向亲朋借旧者渐穿。至簪挂日，诸同案皆衣冠跄济，而彼独穿旧青衣，始悟神示灵验异常。","gushi":"宋·司马光，夏县人也，池次子。宝元初进士，累官端明殿学士。嗟叹民困，上疏极言新法不便。哲宗初立，召拜左仆射。罢青苗法，人谓元祐相业，有旋乾转坤之功。卒赠太师，封温公，谥文正。"},{"id":30,"ganzhi":"丙癸","luck":"中吉","name":"柳毅传书","poem":"奉公谨守莫欺心，自有亨通吉利临，目下营求且休矣，秋期与子定佳音。","shengyi":"利虽有，莫妄作。讼宜和，病勿药。名待时，婚有约。但存心，安且乐。","jieyue":"此签目下不宜妄取，只宜守己。官员占之，必有忧疑，若能谨守，方得吉利；士人占之，且待时来；庶人占之，平顺。病不宜服药，讼宜和，婚有约。\n谋望先难后易，不可躁进。安分守己，秋月方佳也。","shiyi":"贵人占之，有刑宪；士人占之，进取未遂，秋期方有佳音，宜好学养重。凡事占之，当正道而行，待时而动为要。","dongpo":"公平处己，切莫自欺。福禄虽有，渐且待时。\n若要进取，未可施为。凡百谋望，秋以为期。","bixian":"先难后易莫相欺\n谋望营为秋得宜\n谨守定应多福禄\n且须从缓待其时","zhanyan":"一人少入公门，存心忠厚，久无所遇，占得此签。至秋，偶与一贫士结亲，聘其女为媳，日后其母贵显，此人父子因而致富。\n又泉州有林生，占财气，得此签。未几，贾客郭秋期，官一林姓店伙无故自服毒身死。林生与认同宗，出为调停，因此得酬金二百，盖神已先知之。\n又一生，占功。弟病，得此未归家，而中途忽闻凶信。是第三句之验。竹平王钱敬识。","gushi":"唐·柳毅，下第归，至泾阳，遇女子满面涕零。自云：“洞庭龙君之女，嫁与泾阳，遭婿暴辱。”出书一封，托寄洞庭。毅以不能入水为辞。女云：“湖边有柳树一株，摇之当有所见。”及至摇树，果水中有人出，为持书去。俄邀毅入龙宫，洞庭君以女妻焉。后不知所终。"},{"id":31,"ganzhi":"丁甲","luck":"中吉","name":"苏卿负信","poem":"秋冬作事只寻常，春到门庭渐吉昌，千里信音符远望，萱堂快乐未渠央。","shengyi":"讼渐理，病渐康。财始达，名始彰。行人近，婚姻良。家道吉，福禄昌。","jieyue":"此签秋冬平平，逢春求财谋事，只宜渐进，不可急切。行人至，讼必理，病渐安，婚久成。\n凡谋事，缓则安康也。","shiyi":"凡百谋望，秋终寻常，至春方可。求名者，秋闱未遂，春闱及第。“千里信音”，宜远不宜近，宜缓不宜急也，若躁进有害。\n“萱堂”，母氏也。“快乐”，无恙也。大抵此签言家眷有庆余，须看时令，合则吉，乖便非。","dongpo":"凡百谋望，秋冬平平。春来运至，次第光亨。\n远行有信，所作皆成。家道清吉，可保安宁。","bixian":"凡事营求名以成\n春来次第自通亨\n门庭吉利皆平善\n财物相应渐渐生","zhanyan":"一生占秋闱，不中，应“秋冬只寻常”也。若占春闱，则有可望。\n又晋江郑姓，弟戍杭城陷，众皆谓死，其母患之，占此。不数日同往者有人逃归，始知尚在。越年季春，乃以计脱，方回家。全诗俱验。","gushi":"汉·苏武，字子卿，使匈奴，被留十九年。有一番女奉侍甚殷，子卿纳之，与生三子，归时约其再往。迨到中国后，不克践约。二子奉母命，来请苏卿，置而不顾，番女责其有节而无信焉。世谓娶猩猩之女，非也。"},{"id":32,"ganzhi":"丁乙","luck":"下下","name":"周公解梦","poem":"劳心汨汨竟何归，疾病兼多是与非，事到头来浑似梦，何如休要用心机。","shengyi":"讼终凶，名未通。病者险，财亦空。婚未合，是非丛。行人阻，事无终。","jieyue":"此签问病不利，讼不好，谋事皆不如意，主口舌之忧。事虽有成，后必有败，空劳心力。\n只宜安分，不可妄为。","shiyi":"谋为动作，是是非非，何有归一，徒弊精神，无益于己。且事以谋而成，以谋而败，到底不吉，如春梦一番，有名无实也。占者作事，可已则已；如不可已，则当循理而行。\n使尽心力而为之，后必有灾。正六月，防有疾，老者难保。","dongpo":"事谋不成，徒自劳心。口舌立至，祸患来侵。\n不如退步，暂隐山林。处其所在，可遇知音。","bixian":"谋望事多嗟\n徒劳心力赊\n若求婚与利\n口舌见交加","zhanyan":"凡事占之，多不吉利，因诗句无一字可人意。惟有天启甲子科山东应试，三人同占得此签，意谓俱不中矣。后俱登科，解元名丁乙，乃悟此签首数是“丁乙”，三人者合当中“丁乙”榜举人也。\n又同治乙丑，补行甲子乡试，福建主考官丁绍周。当未点差之先，晋江黄生，乳名头，问科名，占此，不解。迨中式后，始悟亦“丁乙”、“到头”四字之验。","gushi":"周公，名旦，文王之四子也。辅武王伐纣，武王崩，周公辅成王，封于曲阜曰鲁。周公解梦不见经传，坊间流传《周公解梦吉凶书》，内容以睡梦中事物卜梦者吉凶。《礼记·周礼·春官》：“掌其岁时，观天地之会，辨阴阳之气，以日月星辰，占六梦之吉凶：一曰正梦，二曰噩梦，三曰思梦，四曰寤梦，五曰喜梦，六曰惧梦。”"},{"id":33,"ganzhi":"丁丙","luck":"中平","name":"庄子慕道","poem":"不分南北与西东，眼底昏昏耳似聋，熟读黄庭经一卷，不论贵贱与穷通。","shengyi":"讼莫争，病难愈。名与利，莫贪取。问行人，信尚阻。能修善，有神助。","jieyue":"此签不宜妄想，只宜守旧，自有成就。不意反成得意，无望反成有望，宜谨守所为，不可自专。\n讼莫兴，病宜禳，利莫贪，行人阻。若修善，自有神助也。","shiyi":"不宜妄动，佯为聋瞽，是非莫管。“黄庭经”，道书也。\n士人占之，但当明其道，不计其功。贵贱穷通，付之天数，则天必祐之矣。","dongpo":"吉凶祸福，报应分明。若人祈祷，如谷应声。\n无分贵贱，宜养精神。定则能应，福自骈臻。","bixian":"是非莫管\n一任纷纭\n见如不见\n闻如不闻","zhanyan":"一生会试，将揭榜，占此，竟不第。\n又一人问终身，占此。后中年失明，妻子俱丧，寄居道院，至老安康，眼目反明。此熟读《黄庭》之应也。\n又光绪乙酉科，晋江一文会十余人于乡闱前同占此签。榜发，惟王生取，虽第四名经魁，始悟“黄庭经一卷”五字之验如此。\n又一朱生，将应院试，亦占此，入场竟坐东号舍。有为解曰：“逐句之未，暗藏东廊卷通四字。”后果入泮。按“聋”与“廊”字异而土音相同，善解者自不拘执也。","gushi":"庄子名周，蒙人，为周·漆园使，其学无所不闚。楚威王闻其贤，遣使厚币迎之。周曰：“千金重利，卿相尊位也。子独不见牺牛乎？我宁游戏以浃吾志焉。”慕清静无为之道，师事老子，著《南华经》等书十余万言。"},{"id":34,"ganzhi":"丁丁","luck":"中平","name":"萧何追韩信","poem":"春夏才过秋又冬，纷纷谋虑搅心胸，贵人垂手来相援，休把私心情意浓。","shengyi":"讼有忧，病未瘳。财禄散，忌远谋。行人动，婚莫求。防口舌，免闷愁。","jieyue":"此签空虚，指望无成，徒劳自己心力。谋事不就，所为虚费功夫，营求未有发达。\n若得贵人提携，渐渐亨通。莫信私言巧语，方免聒聒也。","shiyi":"一年之内，谋为纷纷，徒然劳苦。若得贵人提挈，只宜迸去私虑，将心靠他，始得亨通。\n若惑于妇人之言，或因他事之累，则彼此之间，互相猜忌，事便无益。占者得之，防口舌，名利休问。","dongpo":"一岁营谋，未有发达。必得贵人，垂手提挈。\n渐渐亨通，可免激聒。莫信私人，巧语斗谋。","bixian":"讼则忧兮病不瘳\n财物耗散莫相谋\n行人动作婚难就\n口舌须防免唧啾","zhanyan":"一人出外抽丰，其父在家占此。其子客居数年，竟空手而回，所得尽付花柳之费矣。","gushi":"汉·萧何，沛人；韩信，淮阴人。时汉王烧绝栈道，部下将士逃亡甚多。其时信归汉，逃去，何知之，连夜追信回，翌日王知，怒曰：“将士逃亡过半，不闻丞相有所追，独追信，何也？”何曰：“大王如无意东伐，固罢；若与楚争天下，非信莫当其任。”乃拜信为大将。"},{"id":35,"ganzhi":"丁戊","luck":"下下","name":"王昭君和番","poem":"一山如画对清江，门里团圆事事双，谁料半途分折去，空帏无语对银缸。","shengyi":"讼终凶，宜谨防。病者险，主重丧。行人阻，财有伤。婚不合，谨行藏。","jieyue":"此签坟宅虽吉，命运未通，谋望到底成空。先吉后凶，有始无终，须防有死亡之患。\n讼必凶，病主险，求财必无，行人有阻也。","shiyi":"“一山对清江”，言风水虽合吉，但命运未通故也。“门里团圆”之事，“半途分折”，骨肉离散，名成而败，利得而失。若人有见机之智，不待时之过中势之极盛，先为趋避之计，则晚节末路可保无虞。\n占家宅，亲病必危；问行人，有阻。凡事欠顺。","dongpo":"坟宅虽吉，命运未通。家门招祸，好事成空。\n夫妻离散，骨肉西东。凡事不遂，有始无终。","bixian":"始终未必不贪图\n到底须知力枉劳\n设得十分奇巧计\n却防中路被风涛","zhanyan":"一人妻病，占此遂亡。应“半途”云云。\n一堪舆托人荐于富室，彼已有先至者，应“门里”云云。两人各为异论，与主家不合，皆不用而返，应“半途”、“空帏”云云。\n又一妇人，产后未满月，母子得病，占此，不数日俱亡。应“事事双”并后两句也。\n又一家兄弟两人，将应试，同占此，后俱游庠。盖“谁料半”得“隹”字，“途”折去仅存“辶”，二者合成“进”字，故宜其入学也。","gushi":"昭君姓王，名嫱，字告月，绛州人，汉元帝宫女。得罪画工，为点崩夫痣，致不见幸。昭君以才貌双全，自伤不见知，会匈奴求婚，乃自上书请行。临去，步入掖庭，顾影徘徊，君臣相顾失色。然不能失信于单于，故遣其和番，而斩画工毛延寿等二百余人。\n王昭君和番汉君欲立正宫，访得江南王知府有女十八曰昭君。毛延寿索赂曰：“荐为正宫者金银百万两。”其父家贫，只送百金。毛怒，即起身带其女不辞而别。堂上破女面，回奏曰：“小臣颇识相面，王女虽美，但左有一痣，必主凶亡。”昭君遂入冷宫。后八月中秋帝游，忽闻叹声，召出昭君曰：“毛延寿索赂不遂，命官引至半路，欲奸奴身。因不从，被其点破面皮。”帝即择日立昭君为正宫。毛延寿逃至番王处，把昭君玉照献番王，番王兴兵伐汉取昭君。毛领兵而来，汉败。番王曰：“交出昭君退兵，否则寸草不留。”昭君自抱琵琶，上马出宫。兵退至界口，昭君投水自杀，番王又投水自杀。王弟剥毛延寿皮，即登帝位。昭君传梦汉王：“可立我妹为正宫。”封其父为左丞相。"},{"id":36,"ganzhi":"丁己","luck":"上吉","name":"罗隐求官","poem":"功名富贵自能为，偶著先鞭莫问伊，万里鹏程君有分，吴山顶上好钻龟。","shengyi":"名与利，在晚成。讼得理，病渐亨。问远信，阻行程。婚可合，孕将生。","jieyue":"此签不可躁进，欲速则不达。富贵迟速有时，若在家则困苦，出外则震亨，不宜守旧。\n讼得理，名利晚成，行人阻，婚必成，病渐安，先凶后吉也。","shiyi":"穷通得丧，出于偶然，各有其时。凡事成之，必在于后。“鹏程”，名利之程。“吴山”，即吴越之山。\n高宗即位，播迁至越，功名之会，南至于此以应选，占者亦当进图功名。“好钻龟”者，谓占其用否之兆。“自能为”者，要在人当修为以待时，不可委于时之未至而嗟叹也。求财南方有，北方不稳。","dongpo":"富贵分定，迟速有时。藏器以待，切莫怨迟。\n掀天事业，时至即为。若到天边，便可决疑。","bixian":"荣华有分\n未得其时\n他人早达\n切莫恨迟","zhanyan":"一淅中人，父子因兵失散，占此。因上吴山卜卦，至庙门，见有父寻子招贴，遂访见其父，验如此。\n又龚广文，将应院试，占此。时学政吴伯新尚书也，果入泮。","gushi":"唐·罗隐，字昭谏，钱塘人，工诗，称为罗江东。吴越钱镠辟为节度判官副使。尝说镠：“讨朱温，纵无功，犹可保杭越。奈何交臂事贼，图谋显达为终，古之羞乎？”著作甚多。"},{"id":37,"ganzhi":"丁庚","luck":"中平","name":"邵尧夫祝香","poem":"焚香来告复何辞，善恶平分汝自知，屏却昧公心里事，出门无碍是通时。","shengyi":"讼和吉，病祷安。求财少，问名难。婚可合，行人遣。宜向善，保团栾。","jieyue":"此签显然说，主人家人有害人之心，而又受人之害，若能悔过则吉。讼宜和，病祈福，求财少，名利难，婚可合。\n只要心正，无事不吉也。","shiyi":"人之为善为恶，人虽不知，己所独知。若使欺其不知，而欲害之，不惟不能害人，抑反为人防害，不可不戒。\n占者当公平正大，不可暗昧欺人，则凡事亨通，而无阻滞。大抵此签戒人为恶，勉人为善也。","dongpo":"作善降祥，作恶降殃。何必祷神，当自揣量。\n公心莫昧，勉为善良。前程远大，可保安康。","bixian":"尔欲陷人而自陷\n欺心暗里鬼神知\n若能改善求天福\n转祸为祥事事宜","zhanyan":"一人公门不利，占此，乃弃去为商，大获厚利。应在三四句。\n又晋江郑生，将赴院试，占此后，果入泮。末句验甚。","gushi":"宋·邵雍，字尧夫。年三十从父徒居河南，于书无所不读，精易理天文术数。居慎，凡所祝香，皆为国为亲之事，未尝私祷及己也。初除试将作监主簿不起，继除颖州团练推官不就。卒赠秘书省著作郎，元祐间谥康节。"},{"id":38,"ganzhi":"丁辛","luck":"下下","name":"孟姜女思夫","poem":"蛩吟唧唧守孤帏，千里悬悬望信归，等得荣华公子到，秋冬括括雨霏霏。","shengyi":"莫问财，休斗讼。行未回，病亦重。婚无成，多怪梦。且祷神，勿妄动。","jieyue":"此签主有死亡之忧、哭泣之哀。讼休问，病有险，财莫求，婚难成，行人不至。\n谋事凶多吉少，秋冬占之大不吉。纵有虚喜，终是大忧。","shiyi":"计出无聊，独守孤帏，又闻秋声唧唧，能不惆怅耶？“千里悬悬”者，目下谋为不遂。“荣华公子到”者，亦是虚名而无实事。\n“雨霏霏”者，言是非丧服之累，喜末完，忧缠之。占者大抵不吉，秋冬尤宜谨之。","dongpo":"作事无聊，空自惆怅。纵得好音，依然凄怆。\n谋望不遂，心神徒丧。家道未安，祷神阴相。","bixian":"不宜问事不宜行\n九日常忧十日惊\n一段荣华如一梦\n翻来覆去总无情","zhanyan":"占功名必得，但恐忧继之，然所应又有不同。\n有一生占此，入学抵家，遭妻之丧。\n又一生占此，中式，旋时则值淫雨连绵。","gushi":"孟姜女，秦始皇时人。夫范杞郎，派作长城，久役不归，故思之。"},{"id":39,"ganzhi":"丁壬","luck":"下下","name":"陶渊明赏菊","poem":"北山门下好安居，若问终时慎厥初，堪笑包藏许多事，鳞鸿虽便莫修书。","shengyi":"病择医，讼宜解。求财无，图名无。婚宜审，行须待。谨修为，过必改。","jieyue":"此签只宜守旧，不可妄想。谋望迟迟，且待时至。还须退步，方得安宁。\n病择医，讼宜解，求财无，婚宜审，行人阻。谨慎修为，庶几得以长保。","shiyi":"戒人安身静处，慎择交游，防闲诈伪。言他人包藏祸心，久欲中我，我则付之一笑。但当作事谋始，谨慎修为，勿嚣嚣口舌，以招祸非。\n“莫修书”，言欺诈之不可为也。处讼宜和，求财以信。有病者不保守，则死亡必至。","dongpo":"静处安身，不堪比匪。欲保终吉，作事谨始。\n无感人言，切防害己。勿轻传信，暗中有鬼。","bixian":"好把工夫作吉镃\n有时暗地结姻缘\n对面好谈心曲事\n莫将隐奥与人传","zhanyan":"江右一贵人，寓金陵，卜坟葬父，占此后，屡择不中。因出麒麟阁观地，偶见门外一山，遂问乡人山名，对曰北山，即得佳地。乃悟首句之验。","gushi":"晋·陶渊明，字元亮，在宋名潜，世号靖节先生。少好高尚，博学善文，宅边有五柳，自号五柳先生。后为彭泽令，郡遣督邮至县，吏白当冠带见之。叹曰：“吾不能为五斗米折腰。”即解印去，赋《归去来辞》以见志。性爱菊花，每清晨赏之。"},{"id":40,"ganzhi":"丁癸","luck":"上吉","name":"汉光武陷昆阳","poem":"新来换得好规模，何用随他步与趋，只听耳边消息到，崎岖历尽见亨衢。","shengyi":"名终成，讼得胜。孕生男，保无病。行人回，婚宜定。事须迟，有余庆。","jieyue":"此签谋望，更变尽好。莫听人言，闲是闲非。何必依人，自可远到。\n名后成，讼得胜，孕生子，保无病，行人回，婚宜定。凡事宜迟，必有余庆也。","shiyi":"百事规模，多主更变，名利迟迟。若能历涉艰难，必获荐拔，平步青霄，荣捧恩诏，以处顺境。占者只宜守己，不可随人是非，以招祸患。\n始孕生女，次孕生男。自用则吉，用人则凶。","dongpo":"谋望更改，修为尽好。何必依人，自可达到。\n须历艰难，必获好报。平步青霄，荣捧恩诏。","bixian":"好把工夫改换般\n门庭增喜转眉攒\n文书到手皆成就\n宜讼宜婚病亦安","zhanyan":"吴下一富生，随友南京援例，占此。后因循花柳，金用过半，而事不成。后过耿姓年諠，稍为青口，竟以儒士得中乡试。应在后三句。","gushi":"汉·光武帝刘秀尚末王，兵至昆阳。莽命王邑、王寻将兵百余万，并驱虎豹犀象以助军威。光武兵仅数万，自将步骑千余为前锋，破其前军，诸将继进，莽兵大溃。会大风雨，虎豹股栗被杀，寻、邑遁去，尽获其军实辎重。东汉之兴，赖此战也。"},{"id":41,"ganzhi":"戊甲","luck":"中吉","name":"刘文龙求官","poem":"自南自北自东西，欲到天涯谁作梯，遇鼠逢牛三弄笛，好将名姓榜头题。","shengyi":"讼无定，终有遇。病多忧，择医愈。信即到，婚终好。凡所谋，慎勿躁。","jieyue":"此签妄意事务，皆无定准，须缓求之，方有成就。讼必反复，婚有三变之说，遇子丑日或姓萧之人方可。\n功名初年难望，病多变，信能到，婚姻好，名利得。必待子丑年月，方得显达也。","shiyi":"人生志在四方，“欲到天涯”，不得人指引，靠人无力，前程有阻。“遇鼠逢牛三弄笛”者，谓子丑年月日自有贵人拔擢，声誉洋溢，名登金榜矣。问婚姻，得葛姓之力。\n占病有死之兆。凡事守之，必遇子丑二字方遂。此签大抵始难终易。","dongpo":"若求名利，先难后有。白日青云，必在子丑。\n声誉显赫，题名榜首。百事亨通，显然有后。","bixian":"历涉艰难\n求谋未遂\n富贵荣华\n显达在后","zhanyan":"一生甲子科，占此，乡会连捷，是应“遇鼠逢牛”四字。盖占科名，凡遇子丑年必捷也。\n惟泉州一生科试，占此。场内经题“自西自东”两句，放榜时刚值子月丑日，竟列在三等首名。全诗之验如此。","gushi":"野史：刘文龙，汉时人，学问极渊博。因求官而同王昭君出塞和番，与妻分别十八年，回时家中老幼俱不相识。"},{"id":42,"ganzhi":"戊乙","luck":"中吉","name":"董永卖身","poem":"我曾许汝事和谐，谁料修为汝自乖，但改新图莫依旧，营谋应得称心怀。","shengyi":"病更医，讼改图。名与利，换规模。婚别议，行人迟。谨修为，神力持。","jieyue":"此签宜更改，问婚当有再合之意。讼宜和，利吉，孕生男。\n求利改图方好，病更医，功名未遂。凡事更改方称意。","shiyi":"凡事只当迁改，不可蹈袭故常。积弊至虫，名利未遂，若因改图，庶几提携。\n有人向之，自乖者今得宁矣。","dongpo":"神许和合，自乖所为。急须更变，方得其宜。\n心行正直，无好自欺。若能悔过，天必相之。","bixian":"只好从新莫依旧\n自然百事称心神\n莫愁中路无成就\n当遇舟航涉利津","zhanyan":"一生久困科场不利，占此遂改武学，后奉旨文料，中武生。\n一人此生竟联捷，成文进士。应改图而遇，仍获所求也。","gushi":"汉·董永，千乘人。少失母，独养父，流寓孝感。父亡无以葬，乃从人贷钱一万，日后无钱还，当以身作奴。葬毕，道遇一妇人，求为永妻。永与俱诣钱主，令织缣三百疋以偿。一月而毕，辞永去。乃曰：“我天上织女，缘君至孝，玉帝令我助君偿债。”言讫，凌空而去。\n汉·董永，千乘人。少失母，独养父，流寓孝感。父亡无以葬。乃从人贷钱一万，日后无钱还，当以身作奴。葬毕，其主要董永日取柴一担、汲水四担、锄田六七亩，辛苦难当。一日上山砍柴倦睡，皇天见其孝行，即差仙女下凡为婚。董永醒来见女，恐是妖精。女曰：“吾无父母又无依，欲结为夫妇。”董永见其凄凉，带女回归。主人责董永拐带妇人祸及其主，后暂留该女，遍访四方家庭并无失妇人，才允成亲。董妇百日织得锦五十丈，剪一半往市卖出得银，赎脱董永身。后将锦进，敕封进宝状元。仙姬，曰：“天赐儿子，三岁送还。”。后其子十六岁中状元，衣锦还乡。"},{"id":43,"ganzhi":"戊丙","luck":"中吉","name":"玄德公黄鹤楼赴宴","poem":"一纸官书火急催，扁舟速下浪如雷，虽然目下多惊险，保汝平安去复回。","shengyi":"功名遂，子嗣欢。讼病险，终必安。失物在，行人还。婚宜远，利不难。","jieyue":"此签先凶后吉者，谋望终有好处。病者虚险，自然解散。\n大事成，求官遂，问讼好，婚姻不难，失物还，行人至。凡事大吉。","shiyi":"“火急催”者，王有激聒。是非占者，目下惊恐，到后无事。新病易瘳，久病难保。\n凶事化吉，大事变小。求名利者，有疾病是非之累，方应其占，而得选举，否则难遂。","dongpo":"官书火急，激聒之兆。目下虽惊，终无纷扰。\n有神阴扶，收功谈笑。来往平安，吉星高照。","bixian":"先惊未是惊\n后喜方为喜\n若问谋事多\n连绵无定止","zhanyan":"一生会试，值以人命搆讼所阻。占得此后，司宪见而奇之，许令应试，遂中春榜。全诗皆应。\n此占，凡问病无有不瘳者。惟道光间，一人患中风症，占此后虽平安，但病根终不能除耳。是“去复回”句之应也。","gushi":"汉·刘备，字玄德。献帝时，群雄割据，曹操挟天子令诸侯。玄德未得四川，借荆州托足。周瑜计请赴宴，设伏挟讨。幸孔明授赵云密计，得免于难。此系俗传。考史：赤壁合兵拒操时，瑜计请玄德，设伏欲害之。因见关公在场，不敢动手。"},{"id":44,"ganzhi":"戊丁","luck":"中平","name":"王莽篡汉","poem":"汝是人中最吉人，误为误作损精神，坚牢一念酬香愿，富贵荣华萃汝身。","shengyi":"事多错，讼莫作。病祷神，且勿药。婚莫求，行未还。能自悔，利名全。","jieyue":"此签防有横逆事，若能改过则吉，凡事且也不宜躁进。讼莫作，利未有，婚莫求，病祷神，行人未归。\n悔过名利双全也。","shiyi":"“吉人”，善人也。言人虽善，作事狂谬，所辅非人，作为皆误。但能坚心向善，谨而行之，则富贵可得，终身荣华矣。\n占者不宜欺妄轻躁，先自知戒，可免其悔。求财无利，求名未亨。","dongpo":"心行平等，反误为非。急宜改过，切莫自欺。\n尽诚作福，神必佑之。荣华富贵，付汝非迟。","bixian":"万事皆从忙里错\n但将心地细思量\n若能谨守无他望\n可保终身大吉昌","zhanyan":"一生本富人子，性傲，不敬其父，屡中副榜。占得此签，改悔行孝，父子俱安，享寿以终。倘不能改，岂惟不中，祸将不免矣。全诗之意显然：能改过胜酬香愿矣。\n又咸丰间，郡西华仕舖端午节，土著循俗例迎木刻龙头，与东佛舖民口角。邑尊闻知，饬差严拿该舖。惟奇仕宫香火甚盛，老尼有钱怕累，因到庙占此。迨事情完局，富贵之家分文不肯看破，衙行赔礼等费悉萃老尼之身。第四句之验如此。","gushi":"王莽，字巨君，汉·孝元皇后之侄也，以国戚一门贵显。莽继叔父遗烈，当成、哀、平帝享国不永，统嗣三绝，位居宰相，封新息侯。假行仁义，自比伊、周。弑平帝，立孺子婴，窃周公之法，摄位改元，竟移汉祚，国号曰新。后被汉兵所杀，传京师百姓争食其肉。"},{"id":45,"ganzhi":"戊戊","luck":"中平","name":"高祖遇丁公","poem":"好将心地力耕耘，彼此山头总是坟，阴地不如心地好，修为到底却输君。","shengyi":"心地好，地亦美。病即安，讼得理。财勿求，且守己。行人至，终有喜。","jieyue":"此签不可妄求，但依本分，方得天之庥庇。问地利，不宜迁改。行人必至，病则安，求财无，且宜守旧。\n讼必凶，宜和息。凡事只宜修积善心，庶免灾祸也。","shiyi":"人之名势凌逼，我固不能胜彼，然不可处之太骤。惟务修为，天必佑之。而使输于我，所谓“却输君”也。占者货财生殖，但当守旧，不可妄为。\n功名在后，方得荣华。风水不宜更改，虽好无益，终“不如心地好”也。凡事不可争长竞短，但修为以待之。","dongpo":"好修心地，莫用他求。但依本分，可获天庥。\n勿与人竞，福力自优。子孙之庆，皆善之由。","bixian":"人己初来用意同\n好将心地问天公\n若还亏却分毫理\n万事教君吉又凶","zhanyan":"一生原籍江右，在南京应考，府、县俱取。人知而攻之，不得进院。占此，遂往原籍，竟首取。系二句、三句之验。\n道光戊戌，先严秋岚公，将应院试，占此时，杜给谏胞弟亦在庙求此签。榜发，先严与杜之弟皆入邑庠。应“彼此”、“总是”四字也。后先严中式，而杜以庠生终，并尾句亦应。——王钱谨识。","gushi":"丁公为楚·项籍将，逐窘汉高祖于彭城西。兵短接，高祖急顾曰：“两贤岂相厄哉！”丁公乃还。及高祖即位，来谒。帝曰：“丁公为臣不忠，使项王失天下者也。”遂斩之。曰：“使后为人臣无傚丁公也。”\n丁公告高祖《喻世明言·第三十一卷》载：阎王殿上，丁公诉曰：“某在战场围汉皇，皇许平分天下，故放。皇称帝后，反遭杀害。”汉皇以丁公背项羽故诛之。丁公辩曰：“纪信替皇死，却不封赠；项伯不忠，反赐封侯；雍齿为项将，后封什方侯。”汉皇无言以对。"},{"id":46,"ganzhi":"戊己","luck":"中平","name":"孤儿报冤","poem":"君是山中万户侯，信知骑马胜骑牛，今朝马上看山色，争似骑牛得自由。","shengyi":"名与利，皆不济。讼莫兴，多阻滞。行人迟，婚莫许。谨践修，当静处。","jieyue":"此签宜守旧，不可妄作。远行必有阻滞，讼必凶，病多险，婚两平，有是非，名利休问。\n凡事不好，但安分方亨荣华。许君静处安身，可免灾祸。","shiyi":"“万户侯”，富贵人也。神言君固胜乎常人也。“今朝马上看山色”，亦只当如是。\n反涉险道，心多悒郁，“争似骑牛得自由”？不如安分守旧，则是非莫及，宠辱不惊，享清修之福。名利婚姻诸事，交午字上可，丑字上大利。","dongpo":"本自富贵，已胜常人。愈有愈贪，祸及自身。\n宜依本分，当享平和。劝君静守，可免灾罹。","bixian":"要作惺惺成蒙憧\n谁知蒙憧胜惺惺\n多生巧计须成拙\n守己方才事有成","zhanyan":"一生，丑年岁考三等，午年考优等，科举省城，占此下第。但生本贫士，边方僻远，盘费不资，大为所困。此“不如骑牛”之验也。","gushi":"孤儿，即晋·赵武也。史称，父朔为屠岸贾所杀。朔妻，成公姐，遗腹生武。贾索之急，赖程婴、杵臼救之。臼以假孤儿出首，自杀。婴乃抱赵氏真孤，匿山中十五年。后韩厥言于晋景公，立赵氏后，即孤儿也。遂攻屠岸贾，灭之，以报一门之冤。"},{"id":47,"ganzhi":"戊庚","luck":"下下","name":"楚汉争锋","poem":"与君万语复千言，祗欲平和雪尔冤，讼则终凶君记取，试于清夜把心扪。","shengyi":"讼莫兴，恐遭刑。财莫贪，病未宁。行有阻，婚难成。且循理，保和平。","jieyue":"此签不可妄意，切莫贪求，但要和平，冤自可雪。谋事有反复。婚难成，久而后成。\n财莫贪，疾未安，讼必凶。若有害人之意，反成殃也。","shiyi":"戒人不可兴讼，“讼则终凶”，不可成也。若能自处和平，则祸端自绝，冤抑可雪。占者，凡事不可贪取。\n昼之所为，有一毫不善，“清夜”间鬼神森列，虽不以为祸，而祸自生矣。不戒哉！","dongpo":"讼则终凶，不必多说。若得和平，旧冤可雪。\n凡所谋望，皆当谨节。反求诸己，祸端自灭。","bixian":"心地好时身自吉\n何须巧计去缵天\n劝君静处勤修省\n祸及身来不可损","zhanyan":"一富人，累为少年无赖所骗不下百金，欲往讼之。占得此签，乃清夜扪心：昔未富时，曾得一人数十金未偿，其人卒无后，记其死之日，即此人生之时也。乃惊悟，再与少年十余金，约有死者两倍之数目，此不复生端矣。","gushi":"项籍既灭秦，宰割天下，自立为西楚霸王，封沛公为汉王，阴弑义帝于江南。汉王乃拜韩信将，举兵伐楚，定三秦，取咸阳，为义帝发丧，责楚弑逆之罪。与楚战于成皋、荣阳间，大战三十，小战七十，争锋五年。迨英布降汉，范增贬死，楚乃势孤，被汉所灭。"},{"id":48,"ganzhi":"戊辛","luck":"中平","name":"赵五娘寻夫","poem":"登山涉水正天寒，兄弟姻亲那得安，幸遇虎头人一唤，全家遂保汝重欢。","shengyi":"遇贵者，讼和平。病惊险，莫求名。财物耗，婚宜停。逢寅字，事渐亨。","jieyue":"此签家道不安，须防人口舌、怨恨临门。财有失，逢贵人提挈方保渐亨。\n多口舌，问婚讼平，病有惊，财物耗散，名利空虚。只宜守旧，不利远行，防亲人侵损也。","shiyi":"“登山涉水”，谓艰难也。“姻亲那得安”，谓举家多坎坷也。“虎头”，谓卢、虞之姓，或云“虎头”顾恺小字，得此三姓提挈，名利方遂。\n“保汝重欢”，谓失而复得，渐入佳景也。功名目下有阻，后方显达；婚姻主妯娌乖张，家宅主兄弟分散。讼有惊，财有耗，守旧则害可免。","dongpo":"历涉艰难，时运辄左。家道不齐，事多坎坷。\n遇富贵人，提挈方可。倘无所济，难逃后祸。","bixian":"先难后易本天然\n只恐劳心事不全\n若得贵人提挈处\n管教骑鹤与腰缠","zhanyan":"嘉靖间，上海城被倭寇番围急，城中之人占此。不数日，果有卢参将统兵解围。\n又一人官派筑，占此，得显宦顾姓者求解始免。俱应“虎头人一唤”也。\n又晋江县谢生，光绪七年科试，场前占此。寅日发榜，取列一等，遂补廪。查该生岁进科帮，是应“保汝重欢”四字也。","gushi":"赵五娘，汉·蔡伯喈之妻也。伯喈仕为议郎，在京别立家室，久羁不归。父母死，妻为治丧讫，乃进京寻夫。事见《琵琶曲》。与史称蔡邕，字伯喈，陈留圉人，建宁三年辟司徒乔玄府，拜郎中，校书东观，迁议郎，其事亲以至孝闻，迨出两人欤。"},{"id":49,"ganzhi":"戊壬","luck":"下下","name":"张子房遁迹","poem":"彼此家居只一山，如何似隔鬼门关，日月如梭人易老，许多劳碌不如闲。","shengyi":"名利阻，且休问。讼宜和，病有愿。婚姻迟，行人远。欲获吉，且安分。","jieyue":"此签事有阻滞，且随缘分，切莫贪求。讼宜和，病有祟，名利阻。\n问婚不和，家宅有难，阴人有灾。凡事防凶人中途侵害也。","shiyi":"“彼此家居”，内外一般也。两山成“出”，“只有一山”、“似隔鬼门关”，有阻碍不得出也。“日月如梭”，易催人老，劳碌无成，不如闲坐也。\n名利皆迍，随时修为，俟其自通，方可进取。婚姻不成，家宅主阴人谋害，行人至途中侵损，切宜谨防。占者凡事守旧为上策。","dongpo":"安闲易处，出门有阻。时迍易过，枉自劳苦。\n且宜守旧，随分而处。运未亨通，不宜进取。","bixian":"寄迹相亲心不亲\n如何要作契深人\n谋为动作皆无定\n只恐虚名不得在","zhanyan":"一人居住省城，欲往外骤生理，占此。人以签不吉，止之不听。离家只四十里，在外终日忙碌，无人可安，三年不得回，竟卒于外。首二句之验也。\n又光绪间，桐郡郑姓有子，染病延医许氏，服药未效。有人荐一何姓老医，其父迟疑莫决，占此，乃信必托与高年者，竟不数日而愈。益恍然于“如何似”、“人易老”、“许不如”此九字，俨然若为斯人作焉。","gushi":"汉·张良，字子房，韩人。其先五世相韩，秦灭韩，良散家财遁迹，欲为韩报仇。乃使力士怀铁锥，击始皇于博浪沙上，误中副车。始皇大索天下，十月不获。后佐汉定天下，功成谢绝人事，托名与赤松子游。"},{"id":50,"ganzhi":"戊癸","luck":"上吉","name":"苏东坡劝民","poem":"人说今年胜旧年，也须步步要周旋，一家和气多生福，萋菲谗言莫听偏。","shengyi":"出入吉，财物多。孕可保，病即瘥。婚必成，讼宜和。问行人，奏凯歌。","jieyue":"此签大吉，富贵荣华，门庭兴旺，见喜添丁。但谋事要和合，莫信谗言，只宜保守，方得安乐。\n出入吉，财可求，婚可结，行人至，病得痊，讼宜和，百事亨泰也。","shiyi":"功名未遂，若谋为他事，今春颇胜。如不能“周旋”，亦只是去年榜样也。“周旋”，谓进步要慎审，盖作事须要“周旋”也。\n卜者得之，人事能周旋，则一家之内，祸灾消灭，和气自生矣。“莫听偏”者，戒人不可听信谗言，以致惶惑也。","dongpo":"谋望胜先，进取攸利。人事周密，祸消福至。\n勿信谗言，惶惑思虑。慎终如始，切莫犹豫。","bixian":"此心有主何忧惧\n须管今番胜旧番\n妇人言语君休听\n家道兴衰在此间","zhanyan":"一人惑妻言，欲与弟分家，占此感悟，依旧同居。后其弟远商，获利数万，与兄同享，数世安居。第三句验甚。\n又鲤城郭补卷，与余总角交也。庚寅病重，其弟以年近五旬，且身体素弱，非温补不宜。余荐种禾堂医士吴和尚舍力，用清凉，阖家讶焉。占此服之，火候始见，竟以和药奏功。亦第三句之验也。——竹坪又识。","gushi":"宋·苏轼，字子瞻，号东坡居士。知杭州，岁饥，劝民平粜，发仓廪赈济。又遣使四出治病，活者万计。有逋税不偿，轼呼询之。云：“以夏扇谋生，天寒难卖，非故负也。”轼令取廿余柄来，据案草书，及画枯木竹石。其人持出，众以千文争买一扇不得，尽偿所逋。"},{"id":51,"ganzhi":"己甲","luck":"上吉","name":"御沟流红叶","poem":"君今百事且随缘，水到渠成听自然，莫叹年来不如意，喜逢新运称心田。","shengyi":"名渐显，讼渐宽。财自裕，病自安。行有信，婚可定。命渐亨，心必称。","jieyue":"此签好事重重。名利渐达，财缓发，婚可定，行人有信，病渐安，讼得理，时运亨泰，孕生贵子，风水合利，自有称心之望也。","shiyi":"目下功名谋为，多不如意，且随分而行，所谓“莫叹不如意”，以后来极容易者也。直须交运眼，或交节候，自然渐亨，重重好事，“称吾心田”。\n占此大抵先否后泰。","dongpo":"目下谋望，且随缘分。一朝荣达，身显如愿。\n休自嗟怨，待时迁变。渐遇亨通，好事叠见。","bixian":"一生劳碌不曾闲\n也是心缘倍累关\n渐遇亨通有生意\n后来容易叹先难","zhanyan":"一人占得此签，屡涉江湖不利。一人解之：“自君命日子属土，以水为财，四柱无水，屡行不遂。三年之后行癸水，自当大发。”其后果然。应“水到渠成”、“喜逢新运”之验也。","gushi":"唐朝·宣宗宫内，韩夫人不蒙宠幸，偶向红叶题诗一首，流出御沟。一应试官人顾况，于御沟边拾得红叶，上题诗云：“流水何太急，深宫尽日闲。殷勤谢红叶，好去到人间。”况亦拾红叶，戏和之云：“愁见莺啼柳絮飞，上阳宫女断肠时。君恩不禁东流水，叶上题诗寄与谁？”也从御沟中流将进去。天子知此事，即把韩夫人嫁与于佑，夫妇百年偕老。按：御沟题叶名有四，姑录其一。"},{"id":52,"ganzhi":"己乙","luck":"上吉","name":"匡衡夜读书","poem":"兀坐幽居叹寂寥，孤灯掩映度清宵，万金忽报秋光好，活计扁舟渡北朝。","shengyi":"名晚成，利迟得。病渐安，讼终息。孕无惊，婚姻吉。行人回，事胜昔。","jieyue":"此签有文书之喜。谋事先难后易，先忧后喜。\n图名必高，求财必得。婚姻吉，行人回，讼者胜，病渐安，功名有望，百事皆吉。","shiyi":"士人时运未至，但当兀坐青灯黄卷之间，养晦待时，不可妄动。科举时“秋光”正好，杜诗云：“家书抵万金。”秋光之好亦抵“万金”。\n“渡北朝”者，决许其高掇科头，北面事君也。凡事先难后易，有文书诏赦之喜。财物谷粟，至秋盈溢，盖秋主金旺也。","dongpo":"席珍待聘，休嗟未遇。忽际明时，青云得路。\n好音一来，得意高步。凡事必得，皆有佳趣。","bixian":"险阻之间却似流\n此心忧处不成忧\n文书得力消多少\n自有容颜作话头","zhanyan":"此签秋闱决中。\n一生占得此签，果于子丑年乡会连捷。\n又前明一生，南场屡试不利，占此遂改北朝监，竟联捷。此第四句“渡北朝”之验。\n又国朝，郡前辈陈绳庵先生占此，乡闱中第二名。是科解元榜，后磨勘草去。应首句“兀坐”、“寂寥”也。\n又晋江黄生，于乡试前在通淮庙占此，至榜发果中第二名。盖增一画，即是元，亦“兀”字之应焉。","gushi":"汉·匡衡，字稚圭，东海承人。好学不倦，读书夜以继日，累官太子少傅。朝廷有政议，辄引经以对，言多法义。数上书陈使宜。后拜相，封乐乡侯。当微时，夜读无擎可焚，私凿邻家之壁，偷光映读，其勤苦有如此者。"},{"id":53,"ganzhi":"己丙","luck":"下下","name":"刘玄德入赘孙权妹","poem":"艰难险阻路蹊跷，南鸟孤飞依北巢，今日贵人曾识面，相逢却在夏秋交。","shengyi":"病与讼，皆不利。名与财，亦阻滞。孕有惊，行未至。若遇贵，事方济。","jieyue":"此签历涉艰难，凡事不遂，如南鸟依北巢，失其所居之处。若遇秋之后，方得贵人提携。\n病宜防，讼亦险，名利俱阻，行人未回，婚能成，财缓有，言目下终未便也。","shiyi":"玄德赘孙坚女，起卧处悉罗列剑戟，其历艰险，恍如失势之龙，是“南鸟依北巢”，不得其所也。后窜南归，起诸葛，用关、张，是得“贵人识面”也。占者若所依之地，因其人而用之不得其宜，则是非纷纭，动辄见咎。\n凡事夏末秋初，方遇贵人提携，有泰来之兆，名利遂意，但恐其终不如其始。婚不易成，讼不得胜，他事慎之。","dongpo":"艰难历遍，作事皆非。南鸟北巢，失其所依。\n夏秋之交，贵人相提。应称谋望，荣达可期。","bixian":"谋为先阻后通亨\n事用心机遂所行\n若得贵人提拔处\n诸般方可事圆成","zhanyan":"宋·绍兴中，闽人施宜生陷贼中，百计得脱避，淮上占此。入金献策，金主擢居上第，累官尚书左丞。以出使至宋，泄漏军情，获罪。此“南鸟北巢”之验。\n又同治戊辰，余同五邑诸芸友占此。后惟南安杨生，坐东号舍见售。亦“南鸟孤飞”之应也。——竹坪识。","gushi":"刘玄德，即西蜀先主也。为荆州牧时，甘夫人新丧，东吴·孙权闻知，诈以妹招赘，欲赚其入吴，索讨荆州。孔明料知，乃授赵云锦囊计，保先主入吴。竟弄假成真，娶孙夫人以归焉。有曰：“周郎妙计高天下，赔了夫人又折兵。”"},{"id":54,"ganzhi":"己丁","luck":"中平","name":"苏秦刺股","poem":"万人丛里逞英豪，便欲飞腾霄汉高，争奈承流风未便，青灯黄卷且勤劳。","shengyi":"财未遂，名未超。讼不宜，病未消。婚难信，行路迢。待时至，百事饶。","jieyue":"此签惺惺成蒙憧，凡事皆不如意。只可守旧，休自躁进，徒劳心力。\n直待时来，自有亨泰。名未超，财未遂，讼不宜，婚休问，行人远，病未安，命运迍，宜谨守也。","shiyi":"英豪之士，天气所生，高出人表，自有不同。然圉于运之穷，未遂飞腾，但不为穷所困，而能勤劳黄卷，则志之所养，愈雄迈乎人矣。\n一得其时，岂不济。占者无得，只宜谨守。","dongpo":"谋望趋高，便期远到。争奈时乖，徒自狂躁。\n且宜守己，勉行善道。直待时亨，凡事皆好。","bixian":"一事方成一事亏\n不如意者受禁持\n舟移上水南风急\n险阻艰难在此时","zhanyan":"一生少年乡榜高魁，迨会试时占得此签，后竟累举不第，三任教职以终其身。不负“青灯黄卷”之验。\n又同治甲子，福建漳州府城为发逆所陷。时陆提林军门将带兵进剿，先占此，后果不利。第三句签语验甚。","gushi":"战国·苏秦，洛阳人，师鬼谷子。游说秦王，书十二上其说，不行。裘敝金尽，憔悴而归。至家，妻不下机，嫂不为炊，秦惭怒。得太公阴符，发愤苦读，困怠时用锥刺股，痛而再读。后以合纵之说说赵，联六国抗秦，竟佩六国相印。"},{"id":55,"ganzhi":"己戊","luck":"中平","name":"包龙图劝农","poem":"勤耕力作莫蹉跎，衣食随时安分过，纵使经商收倍利，不如逐岁廪禾多。","shengyi":"休问名，莫贪财。讼宜解，病无灾。婚可就，远行回。戒出入，福自来。","jieyue":"此签显然说安分，随时谨守方好。名莫贪，讼宜和，病自安，婚自就，远行回，休出入，福禄随分也。","shiyi":"衣食饶足，强求有损。不如“勤耕力作”，莫使蹉跎岁月。纵有巧计经商，岂能长久。\n占者安分待时，莫求险利，坐亨温饱。大抵此签主有“廪禄禾米”之益，未能实有富贵耳。","dongpo":"衣食自足，强求则损。不如归耕，种植为本。\n纵巧经营，岂能长远。安分守成，荣达未晚。","bixian":"守己须防胜巧心\n皇天有眼不亏人\n只宜安分休更改\n恐怕灾殃及汝身","zhanyan":"一生自负交谊之广，终岁出游，所得之资，时遇劫攘，或殖货回，亏折大半。占得此签，乃发愤攻苦，竟得补廪，后以明经出仕。此第四句之验。\n又泉郡陈生，逾冠时窘甚。咸丰癸丑岁试，有友欲托场内代作，已定议，其母侦知，不许答应。因诣庙请示，占此，乃以神语并母命却之。是年该生古学正案，俱列第一，得补廪缺。应在后二句，而“岁廪”两字尤确。","gushi":"宋·包拯，字希仁，合肥人，官龙图阁学士。由进士出身，常守乡郡，不少屈法以殉乡曲。惟贵粟重农，欲民知耕，吏治推第一。为御史时，危言鲠论，烈如秋霜。尹开封，权贵敛迹。人以笑比黄河清，虽童稚妇人亦识其姓名。谥孝肃。"},{"id":56,"ganzhi":"己己","luck":"下下","name":"王枢密奸险","poem":"心头理曲强词遮，直欲欺官行路斜，一旦丑形临月镜，身投宪网莫咨嗟。","shengyi":"莫兴讼，勿求财。病有祟，行人回。婚须审，难信媒。行正直，免凶灾。","jieyue":"此签先凶后吉，有成有败，不如退步免祸。休问讼，莫求财，病有邪，婚不成，信未回。\n修阴骘免凶灾也。","shiyi":"天下奸无不破“宪网”，台谏官也。讼者若“理曲词强”，则不免鞭笞戮辱，悔亦晚矣。求名若朔日不应，望日主上人作养，反吉。\n庶人得此，明有人非，幽有鬼责。一毫欺心，十分恶报。只宜为善，不可以私减公，如此则祸消福降，事事遂意也。","dongpo":"心邪理曲，饰词欺公。明镜照破，必致终凶。\n何如退步，正直是从。庶免其祸，可保厥躬。","bixian":"万事皆从命里招\n十场烦恼九场焦\n不如退步求安静\n只把明香向佛烧","zhanyan":"一生占入学，后果与选。\n又一生占科举止考，虽见遗，后遗才收录。盖“应身投宪网”之句也。","gushi":"宋·王钦若，字定国，官至枢密，封翼国公，谥文穆。仁宗尝谓辅臣曰：“钦若久在政府，观其所为，真奸邪也。澶渊之役，辽已大震，寇准请乘破竹之势，以复燕云。钦若妒功，乃以孤注阻之。真宗竟许辽盟，使宋终失燕云。钦若之罪也。”"},{"id":57,"ganzhi":"己庚","luck":"中平","name":"烂柯观棋","poem":"事端百出虑虽长，莫听人言自主张，一著仙机君记取，纷纷闹里更思量。","shengyi":"讼急解，病早禳。信即至，财如常。孕生男，祷神康。凡百事，自主张。","jieyue":"此签只宜退步，不可求胜。莫信人言，当自理会。\n搀先一著，何忧不济。婚不成，财如常，讼宜和，病早禳，信即至，孕可虑，祷神康，防人侵害也。","shiyi":"陈凯提兵伐寇，人言纷纷。神与之言曰：“一著仙机，君速图之，俾无窜匿。”既而密遣顾岩等抵郡，即平之。\n故有“一著仙机君记取”之说。凡事事纷纷，若失机关，枉费心力，必不济也。名利未遂，谋事如常。","dongpo":"事务多端，纷纭不已。三思后行，悉归条理。\n莫信人言，当自揣己。搀先一著，何事不济。","bixian":"是非谁不怕将来\n只要胸中自主义\n先自关防赢地立\n若迟一步便成灾","zhanyan":"一人结讼，久而未解，占得此签。后竟赖一友人时与怨家奕棋，居间劝息。正“著仙机”句之验也。\n又晋江吴生，一胞侄出天花，十分危险，多方调治莫何。迨占得此签后，始忆及家藏痘疹奇书，依法自治，不数剂而愈。此二、三句之验。","gushi":"晋·王质，采樵信步入深山，见两童子在石上对奕，质置斧旁观。童子与质一物，形如枣核，食之不饥。至局终，谓质曰：“此非人间。仙家片刻，凡世百年，尔合急归。”质回头，见柯己烂，匆惶而归。至家，景物全非，人莫之识。烂柯山今在浙江省衢州府。"},{"id":58,"ganzhi":"己辛","luck":"上吉","name":"苏秦背剑","poem":"苏秦三寸足平生，富贵功名在此行，更好修为阴骘事，前程万里自通亨。","shengyi":"病即安，讼决胜。行人回，婚宜定。孕生男，家道盛。积阴功，福来应。","jieyue":"此签只宜谨慎，不可强为，防有口舌之忧。莫听人言，方可无事。婚宜定，讼决胜，病遇良医即愈。\n凡谋望远行则吉，求财丰厚，功名必得。要修阴德，自然福禄全成。","shiyi":"苏秦凭三寸舌佩相印，谓以口舌得官也。占者得此，主赖口才之助，富贵可得。但当修为阴骘，则前程远大。“万里”者，远大之意。\n凡事当遂行，勿迟疑。谨慎自守，不可欺诈，却得无虞。问事与病，遇苏、秦二姓之人则吉。名利远行可得，乡邦未遂。","dongpo":"凡百谋望，远行则吉。求财必丰，求名必得。\n更行好事，以助阴骘。富贵荣华，始自今日。","bixian":"孕则生男财则遂\n功名到底可相期\n作事有成终有望\n凡人皆可问谋为","zhanyan":"功名初次占之不应，须第二次占之方有成就。以苏秦再出，始悬相印也。","gushi":"战国·苏秦，既说秦不行，乃归家发愤苦读，研究太公阴符。学成即至赵，往说赵王以合纵拒秦。赵王大悦，为治装往说齐、楚、魏、燕、韩。竟佩六国相印，使秦兵十五年不敢出函谷关。"},{"id":59,"ganzhi":"己壬","luck":"中平","name":"邓伯道无儿","poem":"门衰户冷苦伶仃，自叹祈求不一灵，幸有祖宗阴骘在，香烟未断续螟蛉。","shengyi":"名难保，财难图。讼不利，病无虞。婚可合，信音无。行方便，守规模。","jieyue":"此签冷落中有生气，当见重重之喜，必得螟蛉之续，虽然假合，却是前缘。讼且和，财未遂，名难得，婚却合，信音无，病急祈祷。\n幸有祖宗阴骘可保，更作好事相助也。","shiyi":"明说之人无子，宜螟蛉以继其后。“门衰”一句，言时运否塞。天之福佑乎人，虽日靡常而亦鄙吝于薄命之人，故祈求于神而神不灵焉。\n占此，凡事皆赖祖宗阴德庇祐，虽淡薄之中，自有意味。值午未字来，始得亨通。名可显，利可获，嗣可“续螟蛉”也。","dongpo":"门户衰微，空自祈祷。幸有祖宗，阴骘可保。\n若问后嗣，异姓更好。更行善事，当得美报。","bixian":"寂寞之后好荣华\n福自生来富贵家\n凡事前缘宜有今\n到门当户必堪夸","zhanyan":"一友占科举得此，正考不利，收功遗才。凡事可以类推。\n又一生占此，屡考不利，后假他人之名获进。此亦“续螟蛉”之应也。\n又同治壬戌并补辛酉正科时，闽县一幕友秋闱前在泉通淮庙祈祷。及放榜，只中一螟蛉侄。盖他族正派书香，经咸丰己未恩科中元，今之继起者，惟此螟蛉耳。末句之验更巧。","gushi":"晋·邓攸，字伯道。永嘉未，石勒兵起，攸絜家而逃。以其弟早亡，特全其侄，系其子于树而去。为吴郡太守，载釆之官，俸禄无所收，惠政及民，民歌颂之，后官至尚书，卒竟无儿。时人慕其名，以为天道无知，而不想其缚子于树，其心太忍也。"},{"id":60,"ganzhi":"己癸","luck":"上上","name":"宋郊兄弟同科","poem":"羡君兄弟好名声，只管谦㧑莫自矜，丹诏槐黄相逼近，巍巍科甲两同登。","shengyi":"宜出入，好谋望。讼即决，财亦旺。孕生男，病无恙。信音回，有神相。","jieyue":"此签百般如意，谋事有成。出入好，求财多，高登科，讼必解，病即愈，财方旺，功名必得，行人即至，孕生男，婚必合，宅舍吉。\n神明相助也。","shiyi":"大器既成，许掇高第。如兄占弟，弟必利；弟占兄，兄必利；兄弟同科，必主联芳。然得意者多矜，故当谦撝，则天祐神助，前程远大。\n凡事占之，至秋大利。家宅得此，主兄弟和睦，妻孥好合。","dongpo":"兄弟联芳，声名自起。凡事谦㧑，以全其美。\n前程远大，好事近矣。两两高擢，同登甲第。","bixian":"同志同登两得仙\n时来凡事合先鞭\n所谋所望皆如意\n福禄荣华件件全","zhanyan":"一人被报筑城大户，占此。有司签之不得免，不一年又令重筑。似此则不当论。签诀之可否，惟视所占之事如何耳。","gushi":"宋·宋郊，弟祁，雍邱人，天圣初与弟同举进士。未第时，有僧相之云：“小宋当大魁天下，大宋亦不失功名。”后数日僧见郊，异之曰：“君何满面阴骘纹，似救数万生命者。”郊曰：“惟前日见蚁被水淹，戏将竹编桥渡之。”僧曰：“即此便是，当大魁天下。”后果然。"},{"id":61,"ganzhi":"庚甲","luck":"中平","name":"蒯辄见韩信","poem":"啸聚山林凶恶俦，善良无事苦煎忧，主人大笑出门去，不用干戈盗贼休。","shengyi":"财平平，病渐效。讼自散，莫与较。远行归，婚亦宜。虽有险，终平夷。","jieyue":"此签主有惊险，防小人侵害。若能守性存善，却有德曜及身，神明助之，阴消祸变。\n病恐险，讼必散，财平平，婚宜审。凡事有阻，及后平和。","shiyi":"灌婴将兵击尉陀，人民惊恐。神在南越山上，告将军曰：“干戈不动，而盗贼遽休。”后果奏凯。占此主小人侵害，事多惊恐。\n若能修福，则恶不能侵害。危病小心无事，家主见凶。凡事先忧后喜，名利险中可得。","dongpo":"恶少操心，欲害良善。彼何能为，徒逞强健。\n君子善胜，收功不战。有神相之，阴消祸变。","bixian":"心惊如踏一层冰\n长敬番成度量生\n一苇一航波浪足\n骎骎喜色蔼门庭","zhanyan":"一生试事毕，卜捷音，占此，后不得中榜。则此签大不利于求名也。","gushi":"汉·蒯辄，字通，范阳人。时韩信假节为齐王，辄知天下权在韩信，往说之曰：“今大王威震天下，与楚则楚胜，与汉则汉胜。大王若不楚不汉，鼎足三分，可长保富贵。”信谢之曰：“吾受汉王厚恩，终身不忍背汉。”后信被吕后所杀，临刑有“悔不听蒯通之言。”"},{"id":62,"ganzhi":"庚乙","luck":"中平","name":"韩信战霸王","poem":"百千人面虎狼心，赖汝干戈用力深，得胜回时秋渐老，虎头城里喜相寻。","shengyi":"讼必胜，财必进。病有祟，远有信。婚可成，名可称。到秋来，百事顺。","jieyue":"此签其先险阻，后却亨通。凡事迟滞，防有后难，若遇秋日，事事皆吉。\n婚成讼胜，病防反复，财有进退，远行有伤，名利终不遂意。","shiyi":"“干戈”，谓贵人扶持也。言人聚集之众，人面兽心，咸欲谋害善良，赖有“干戈”护卫，纵使目下惊忧，不足为惧，终自消释。季秋之期，高折桂枝。凡百图谋，决胜于前，始虽险阻，终却亨通。\n“虎头城”，乃赣州也，旧为处州。赵清献公知处州，有诗曰：“乍辞凤尾阙来到，虎头城里喜相寻。”偶然事机之会也。占此，遇寅字始能发福。","dongpo":"人多谋害，汝善却敌。纵有忧惊，终自消释。\n得胜回时，定在秋日。图向西方，事事皆吉。","bixian":"各人心术各人行\n须要心机更自精\n只恐荣华方到手\n秋风吹散叶飞声","zhanyan":"昔刘诚意占此后，辅太祖兴王，辞荣归隐。盖论“秋渐老”三字，乃盛名之下，难久居也。归隐处州，亦“虎头城”也。\n又泉州卢生，咸丰己未科乡试，占此中第二名解元。乃卢姓，“虎”头也。","gushi":"韩信率诸侯兵，与楚王大战于九里山，十面埋伏，围籍垓下。籍走至乌江，有亭长驾舟以待，曰：“今独臣有船，王急渡江东，亦足王也。”籍笑曰：“江东子弟同籍渡江，西诛秦无道，今无一人还。纵江东父兄怜而王我，我独不愧于心乎？”竟自刎而死。"},{"id":63,"ganzhi":"庚丙","luck":"中平","name":"杨令公撞李陵碑","poem":"昔时败北且图南，筋力虽衰尚一堪，欲识生前君大数，前三三与后三三。","shengyi":"病可医，讼中平。财寻常，信有准。名未亨，婚可聘。勿强图，随分定。","jieyue":"此签谋望有成。晚年经商，正可一行。若欲多取，徒劳心力。\n问讼宜和，婚主三娶。财如常，信准有，名未遂，病可医，凡事当随分也。","shiyi":"头句言不如昔日之遂意也。一句言人不可自也。但人自有大数，不可强求。“三三”俱九数，九者阳之名。\n凡老阳则变，而动占者主泰极变否，否极变泰，吉凶得失，辄相循环，所谓有数存焉。老此当以所占之期，合成九数则可趋，不合则否，可避，斯得之矣。大抵此签，问名主晚成，问子主早得，问婚主三娶。宜谨详之。","dongpo":"前后谋望，皆有所成。晚年经商，尚堪一行。\n福分数定，不亏不盈。若欲多取，徒劳神精。","bixian":"作事当图共老成\n莫疑阻渐没通亨\n要知勤苦劳神处\n正是皇天玉手更","zhanyan":"一贡生在京十年，值试期，人劝与考。偶展卷，被鸡抓破，遂立意就选。人强之，乃占此。复温习赴试，中六十六名，应前后三三之数。授辰州推官，一任而罢，次句并验。\n又南安一拔贡生，欲进京供职，并应北闱。占此，改就乡试，竟中副车。盖渠屡应京闱未第，是“败北”，宜“图南”也；“筋力虽衰”，亚于正也；“尚一堪”，宜其副焉。","gushi":"宋·杨业，太原人。先事北汉，屡立战功，号杨无敌。后降，从招讨使潘美征辽。辽将耶律斜轸伏兵于陈家谷，业以孤军深入。美妒恨之，故不发援师，欲置其死。业被困无援，撞李陵碑而死。此见于北宋志传，与史称被擒不食而死异。"},{"id":64,"ganzhi":"庚丁","luck":"上上","name":"管、鲍分金","poem":"吉人相遇本和同，况有持谋天水翁，人力不劳公论协，事成功倍笑谈中。","shengyi":"贵遇赵，讼即了。名能成，病可疗。财有余，婚亦好。问信音，即刻到。","jieyue":"此签谋望和合，遇贵人提挈，凡事称意，出入皆宜。讼即了，名得成，财有望，婚亦合，病可医，信决至，无不遂也。","shiyi":"言功名谋为，凡遇赵、胡二姓者为协力赞攘，则意气和合，事无不成功，无不就，不劳一毫心力。只恐“笑谈中”三字，主事有阻滞，中道而止，半途而废也。\n俱宜谨言慎行，吉无不利，天水不止。姓赵，凡郡中有天水者皆是。","dongpo":"与人谋合，况遇朝贵。援手提携，事皆称意。\n勿劳余力，成就甚易。出入皆宜，吉无不利。","bixian":"作事须知两不同\n主谋全仗贵人功\n但凡事事皆如意\n只恐人生谈笑中","zhanyan":"一人作县官，被论。占此后，赖阖城绅士力保留任。应在第三句“人力不劳公论协”也。\n又同治丁卯科，晋江誊录书，占所誊诸生谁是榜上人。迨出榜，惟一陈姓乳名吉字。故签语明以“吉”中两字也。","gushi":"春秋，管仲与鲍叔未仕时，同为贾，分金，仲多自与，鲍叔知其贫，不以为贪。后鲍叔为齐桓公大夫，竟荐仲为齐相，佐桓公尊周攘夷，霸诸侯，一匡天下。管仲尝曰：“生我者父母，知我者鲍叔也。”"},{"id":65,"ganzhi":"庚戊","luck":"上上","name":"蒙正木兰和诗","poem":"朔风凛凛正穷冬，多羡门庭喜气浓，更入新春人事后，衷言方得信先容。","shengyi":"财多得，名高中。可问婚，亦宜讼。病即安，行人动。祸变消，福力重。","jieyue":"此签数极于穷冬，遇变而通。贵人提拔，百事亨通。\n病者安，讼宜和，财有望，婚可求，名利高，行人来。凡事死中求生也。","shiyi":"言气数之穷，有变亨之兆。时值冬月，虽多喜事，不若新春，人事之后，方始遂意，谓加以贵人为之周旋也。\n“衷言”者，贵人之言也。“信先容”者，凡事至春，凶变为吉，好事重重。","dongpo":"数极于冬，穷久则通。交季冬月，喜气重重。\n新春一至，和气愈充。好遇贵客，百事皆同。","bixian":"不意反成得意归\n入门一卦见仙机\n当时险难皆平静\n百事和谐没是非","zhanyan":"一生科举占此，临试给冬字号签，至春发案不取。所谓“穷冬”者，此也。后遗才收录，此又“更入”之应，窥则通之意。","gushi":"宋·吕蒙正，字圣初，河南人。微时，尝在僧家别院木兰寺内和诗，其品迥异庸流。迨太宗时，果举进士第一。后三居相位，引荐人材，使上下各称其职，称贤相焉。"},{"id":66,"ganzhi":"庚己","luck":"上上","name":"杜甫游春","poem":"耕耘只可在乡邦，何用求谋向外方，见说今年新运好，门阑喜气事双双。","shengyi":"病即安，讼即决。财渐丰，名高揭。行人回，婚可结。莫外求，福尽得。","jieyue":"此签不宜远行，只宜守旧，自有超达。时运渐亨，财禄俱发。\n讼不宜，财自至，婚可求，名利高，病获安，孕生贵子，风水利顺，家宅昌隆也。","shiyi":"名利只宜近处，不宜远行。守旧好，进步难见。\n说“新运好”者，不是决许其好，尚当待时发达也。占此者，凡事皆利，且得护喜，婚姻事尤宜。","dongpo":"出外不宜，在家必达。时运将亨，财禄俱发。\n好事重重，门庭改革。若欲远图，弄巧成拙。","bixian":"自家安分莫他求\n自有荣华切莫忧\n喜得一阳天气象\n也知春暖胜三秋","zhanyan":"正德间，京师杨惟聪占此，后以鼎元历官翰苑，至宫保学士尚书，凡十余任，并不出京。正应首句。","gushi":"唐·杜甫，字子美，杜陵人。玄宗朝献赋，命待诏集贤院，后转检校工部员外郎。甫览群书，善为诗歌，涵浑汪洋，千态万状，陈时事确切精深，世号诗史。元稹谓：“诗人以来，未有如子美者。”惟好赏春山，故每当春晴，必游郊外。"},{"id":67,"ganzhi":"庚庚","luck":"中平","name":"江遗嘱儿","poem":"才发君心天已知，何须问我决狐疑，愿子改图从孝悌，不愁家室不相宜。","shengyi":"讼和贵，病改医。财别图，婚姻迟。问行人，尚未归。能改过，事皆宜。","jieyue":"此签，好善有善报，作恶有恶报，君当“决狐疑”之也。改过自新，祸去福来。但存好心，和气自生。\n求财先难后易。婚姻吉，行人迟，孕生男，风水利也。","shiyi":"言天之祸福，由人善恶，不必问我以“决狐疑”。但当改过迁善，自然福至祸消。孝悌者，百行之先，万善之本也。\n人能孝悌，则和气充溢，而家室自宜矣。目下名利难得，后有生意。占此主先难后易，宜改图之则吉。","dongpo":"所谋未善，何必祷神。当决于理，改过自新。\n但能孝悌，敬君事亲。和气生福，家道回春。","bixian":"立志须行在善中\n天难瞒隐意先通\n能行好事有功效\n管取家门喜气浓","zhanyan":"万历间，一广文选辽东部司学训时，以辽左方乱为忧。占此，迟疑未行。值辽阳陷没，改选湖广孝感县教谕，屡县县印，大有所获。应第三句也。\n又光绪甲申，余室得病，诸医调治未愈。余占此，乃延一医家在孝悌境者，遂渐痊。后二句验甚。","gushi":"（原书缺）"},{"id":68,"ganzhi":"庚辛","luck":"中平","name":"钱大王贩盐","poem":"南贩珍珠北贩盐，年来几倍货财添，劝君止此求田舍，心欲多时何日厌。","shengyi":"讼已胜，莫再战。名已成，毋再问。婚可定，病自散。行人归，且安分。","jieyue":"此签大吉。谋望有成，诸般遂意，家道亨通。讼必胜，莫再兴，名利有，婚自成，行人回，病莫忧。\n财利一倍任意求。风水利，孕生女。凡谋事，要谨慎，且安分守己也。","shiyi":"昔太祖即位应天，故时人以应天为南，以汴城为北。凡求名，得此往往显达，以肤拔擢。盖以帝畿在南也。占者谋为，或自南而北，不逆其方，则所为遂意。\n又当戒其贪心，不可妄求。“求田舍”者“止此”，言不可过贪，而其为田舍翁也。若人不能谨守而冒进，千禄则并其所得而亡之，反为不义矣。","dongpo":"谋望既遂，利亦倍收。贪心不止，必获后忧。\n知足不辱，可乐优游。凡事如意，可休则休。","bixian":"一样工夫不两般\n得宽闲处且宽闲\n若谋富贵不知足\n自有灾愆不待言","zhanyan":"一生占科举，不得，是“止此求田舍”之应也。","gushi":"唐·钱镠，临安人。微时，以贩盐谋生。值黄巢乱，以乡兵破走之。又以八都兵讨刘汉宏，破越州以迎董昌，而自居于杭。及董昌反，镠执之归杭。昭宗拜为镇海、镇东两军节度使。朱温纂唐，封为越王。传至孙忠懿王俶，乃纳士于宋。"},{"id":69,"ganzhi":"庚壬","luck":"下下","name":"孙、庞斗智","poem":"舍舟遵路总相宜，慎勿嬉游逐贵儿，一夜樽前兄与弟，明朝仇敌又相随。","shengyi":"名与利，莫强求。医宜审，婚难谋。行人至，讼可休。凡出入，谨交游。","jieyue":"此签出入道路，宜踏实地，谨防亲人侵害。时酒游戏，好中成恶，口舌立至。\n讼者休，病审医，终不利，行人至，名与利，莫贪求，宜谨慎，省是非也。","shiyi":"言谋为当择交游。凡事好中成恶，是处成非，所谓“樽前兄弟”，“明朝仇敌”也。若占名利，得此只宜安守，不可强求。\n凡有出入，宜向善背恶，切勿轻忽，以贻后悔。占孕生男，主有产难，慎之慎之。","dongpo":"舍舟登路，宜踏实地。莫伴贵儿，自当牢记。\n好中成恶，口舌立至。戒之慎之，撙节游戏。","bixian":"得意浓时终失意\n亲朋遇我莫相随\n强言说得如甘蜜\n那得开心见胆时","zhanyan":"楚中一士人，远至晋地，干谒显宦。占得此签后，果与公子笑言相席，谑前哄闹。其人忽悟签语，次早不辞而归，怨者欲害之而不得。其验如此。","gushi":"齐·孙膑，魏·庞涓，其初同事鬼谷子。涓之才学弗如膑，尝与斗智输之。涓忌其能，致结成仇，彼此谋害。君子观于异日，涓刖膑足，膑丧涓命，互相残忍，毋乃其不仁不智之甚与。"},{"id":70,"ganzhi":"庚癸","luck":"中平","name":"王曾祈祷","poem":"雷雨风云各有司，至诚祷告莫生疑，与君定约为霖日，正是蕴隆中伏时。","shengyi":"讼与病，渐可解。名与利，姑少待。婚宜迟，行无信。若祷神，三日应。","jieyue":"此签先凶后吉。凡事谋望，且待季夏中伏时。运渐亨，讼即解，名利且待时。\n婚宜迟，行无信，病且禳。谋事逢庚日，方得成就也。","shiyi":"“雷雨风云”，天之变态也。吉凶贫贱，人之变态也。求名者占此，期在三年三月三日之内。为霖雨者，事之济也。\n《尔雅》云：“雨三日为霖。”夏月有三伏，占者必过三数，逢庚子为大利。若夏月占之，亦利也。","dongpo":"吉凶悔吝，各有神司。若问济事，在中伏期。\n如旱得雨，恰慰云霓。凡所谋望，直待其时。","bixian":"贫富当知各有司\n功名姻事待其时\n谋望定应庚日至\n季夏交临事合宜","zhanyan":"一生科举，占得此后，取二等，应“中伏时”也。发案在三月，应在“为霖日”也。","gushi":"宋·王曾，字孝先，益都人。自少颖悟，善为文辞。咸平中三元及第，累官右仆射平章事，封沂国公，谥文正。居官之日，遇干旱，辄竭诚祷，必沛自霖乃止。其在明廷，正色危言，进退士人莫有知者。尝曰：“夫执政者，恩欲归己，怨归谁？”范仲淹深服其言。"},{"id":71,"ganzhi":"辛甲","luck":"中平","name":"苏武还乡","poem":"喜鹊檐前报好音，知君千里欲归心，绣帏重结鸳鸯带，叶落霜飞寒色侵。","shengyi":"讼宜和，名渐通。婚再合，病主凶。问求财，时未同。凡谋望，在秋冬。","jieyue":"此签先难后易，凡事守旧，谋望待时。心无挂碍，好行阴骘，神明来佑。\n遭保亨通，讼事有理，功名渐通，婚主再合，求财未遂，问病主凶。凡事谋望，宜在秋冬方知也。","shiyi":"功名多不遂意，所期在后，而谋事求财在深秋。早冬之际，必有成就。禽鸟得气之先，故鹊知远人有佳信至则报之，图事有成就则报之，但所惜者不久。\n若吉者处方亨之日，必有意外之祸，求全之悔。家宅主有阴人，疾病又当慎之。","dongpo":"好音报喜，远涉方回。交冬之际，家室和谐。\n凡事终吉，且待将来。自有成就，不必疑猜。","bixian":"凡事要经画\n须待好时来\n到底方就成\n何必致疑猜","zhanyan":"一人妻子，深秋抱病，占此，其妻遂亡。第三句之应，直如面告也。","gushi":"汉·苏武，字子卿，杜陵人。东汉初为中郎将，奉命使匈奴，被留，手持汉节，牧羊海上十九年。初单于留武，诈以死报汉。后汉使至匈奴，侦知武所在，乃请单于放归，诈以雁传书至汉，知正在海上牧羊为请。单于惊为神。乃放归。"},{"id":72,"ganzhi":"辛乙","luck":"下下","name":"范蠡归湖","poem":"河渠傍路有高低，可叹长途日已西，纵有荣华好时节，直须猴犬换金鸡。","shengyi":"求财迟，占病险。名难成，信尚远。讼终凶，婚必晚。孕必惊，地未稳。","jieyue":"此签干防有险阻，平地浓难。俗云：“闭门家里坐，祸从天上来。\n”逢申酉戍年月日方吉。讼凶，财迟，功名难，婚姻晚，孕生必惊，病主险，事多凶也。","shiyi":"主日平地涉险，凡事掣用，是乃命之所致。占此，不必嗟叹，遇申戍年月日，颇得遂意，至酉上大得利，所谓崎岖历而通衢至也。","dongpo":"修路崎岖，况当衰晚。求事多难，徒自嗟叹。\n逢申酉戌，年月日见。若遇此时，稍可如愿。","bixian":"平川静处被风伤\n爱巧番成拙一场\n纵饶愿得平川静\n只恐荣华不久长","zhanyan":"一生宗师考试占此，获二等科举，发案得报消息，乃丙申日黄昏时。“荣华”二语。应之不爽。","gushi":"春秋·范蠡，字少伯，吴人，与文种同为越大夫。吴灭越，蠡与种为越王勾践画策，卑词请成，复求民间美女，得西施进于吴。迨灭吴功成，蠡知勾践可与同患难，不可共安乐，乃辞官，扁舟泛湖，止于陶。复以谋生致富，称陶朱公。凡三徙，方成名，后不知所终。"},{"id":73,"ganzhi":"辛丙","luck":"下下","name":"王昭君忆汉帝","poem":"忆昔兰房分半钗，而今忽把信音乖，痴心指望成连理，到底谁知事不谐。","shengyi":"名利无，讼休争。婚事吹，孕多惊。病危险，命迍邅。宜作福，保安全。","jieyue":"此签事多散，艰再合，虽强合终不久长。病险，讼不吉，功名虚喜，婚主重娶，终不到头。\n行人不至，孕惊恐，坟宅空虚也。","shiyi":"言婚不谐，讼者休问，名利始终更变，决难永保。但人之痴心未绝，徒劳指望。\n凡事皆难，不止名利也。孕不成，子难养，虽无鼓盆之怨，亦有阴人之损。","dongpo":"事多离散，难望再成。痴心未解，尚自客情。\n纵能强合，终必败盟。凡事谋望，守宇真诚。","bixian":"讼事有阻\n问财成空\n家人嗃嗃\n忧心忡忡","zhanyan":"一人为子择媳，占此，不信签意而强成之。其子婚不数月，出外经营，失意浪荡不归。其媳坚志，苦守清节以终。其验如此。\n又光绪间，晋江县有人为其妻问病，占此，竟断弦。","gushi":"昭君，归州人，汉元帝宫女。会匈奴求婚，昭君诣阙上书请行。既嫁单于，其心未尝忘汉。尝上汉帝书曰：“臣妾幸得备禁脔，以为身依月日，死有余芳。岂料失意丹青，远窜绝域，命也，奈何！妾有父有弟，愿君王怜而爱之。”"},{"id":74,"ganzhi":"辛丁","luck":"上吉","name":"崔武求官","poem":"崔巍崔巍复崔巍，履险如夷去复来，身似菩提心似镜，长安一道放春回。","shengyi":"讼与病，险而平。名与利，连而亨。婚先难，终必成。行人至，福自生。","jieyue":"此签重有重险，心似平康，凡事先难后易。婚久方成，病险后安。\n讼凶，财可缓求，行人匆匆。万物至春后，诸事转凶成吉之象。","shiyi":"唐·宣宗时，则琼荒酒，为邪魔委于深崖中。家人不知其处，默祷于神，有“履险如夷”之说，明早得从间道归。凡占名利也，主三数之巧。\n春夏颇利，至秋大利。大抵人能平其心、正其身，则吉福自臻矣。","dongpo":"路途倾险，心却平夷。转凶为吉，终免忧疑。\n更宜守正，切莫改移。履道坦坦，何福不随。","bixian":"至再至三方见效\n聿然机会可重逢\n此心无愧何忧事\n谋尽终成不计功","zhanyan":"一人求婚，占此。娶妻至家，好著聪慧。应“身似菩提”一句。\n又一人乡居，四面皆倭寇，急欲脱去，占此。夜从闲道得入郡城。应“履险如夷”一句。\n又同治甲子，福建乡试，晋江一生问名，占此。迨到省后，忽值邻省有警停考，回路，又问沿途劫掠大惨。正踌躇间，适有崔姓武官邀他随同林提军来泉。中途遇雨，延至十月初四日乃到家。此占不特全诗多应，连题亦验。","gushi":"（原书缺）"},{"id":75,"ganzhi":"辛戊","luck":"中吉","name":"刘小姐爱蒙正","poem":"生前结得好缘姻，一笑相逢情自亲，相当人物无高下，得意休论富与贫。","shengyi":"财物聚，病即愈。若问讼，必遇主。更修善，祷神助。行人回，事无阻。","jieyue":"此签大吉，凡事遂意。功名高，财物聚，病即安，讼者得遇清官，婚合，行人回，孕生男，更修善祈神佑，吉也。","shiyi":"“结得好缘”，言缘虽多，得处甚少。功名必遂，旧有根基，今始得济。财货如前，无损无益。凡百求谋有倾盖，如故之人扶持。\n“无高下”，谓彼此两平配。若“得意”，休生议论，要当知足。讼必准，终难赢。","dongpo":"既有夙约，一见如故。所谋皆同，事多就绪。\n何必相逢，又分尔汝。且顺而行，事无龃龉。","bixian":"两情如水素流通\n何况机缘旧日同\n分外人交分外话\n如鸿遇顺稳乘风","zhanyan":"一显宦欲与贫士结亲，占此，后其婿果登上第。\n又一富商欲与贫友经营，占此，后其友果能兴财致富。皆不论贫富之验。\n又表弟陈远江，内史府试时，临结榜占得此签。签意明示以前列“结得好缘”，是指第一也。后果结榜首。\n又晋江郭氏子，科试占此。入场坐结字，其前号乃生字，系渠等友陈子也。二人相逢，同发一笑。至挂榜，郭在二等二十三名，陈在二等二十四名。此则上三句摘挚之应也。——秋岚王嚗识。","gushi":"志乘云：吕蒙正妻刘氏，枢密文茂之女。蒙正未逢时，茂轻之，有悔意。刘小姐独爱之，同居破窑。因见蒙正举止不凡，知蛟龙非久困池中物也。后果大魁天下，三居相位，受封荫焉。"},{"id":76,"ganzhi":"辛己","luck":"中平","name":"萧何注律","poem":"三千法律八千文，此事何如说与君，善恶两途君自作，一生祸福此中分。","shengyi":"问公讼，且审理。求财禄，当揣己。病早禳，宜求嗣。婚更审，方吉利。","jieyue":"此签谋事，阴人议论不尽，当以心观。积善福来，积恶祸胎。修善避恶，宜自先觉。\n婚宜审择，财未遂，病不防，讼主凶。宜作福方吉。","shiyi":"言吉凶通塞，当遂所占之事，以理推之，如作善降祥，作不善降殃，所谓“此中分”也。求功名者，初未遂，后显擢。\n凡事营谋，有二条路，占者宜审决于善趋恶避，切莫贪取躁进，大抵先忧后喜也。","dongpo":"吉凶多变，非止一端。言不尽意，当以心观。\n福因积善，祸胎稔恶。知所趋避，宜自先觉。","bixian":"讼庭有险莫求寻\n只恐忧疑乱了心\n凡事要知前定数\n但将善恶自浮沉","zhanyan":"一生入场毕，自谓文字得意，占此，竟无名。后收原卷观之，前场密圈拟元，后场则涂抹不堪矣。此三、四两句之验也。\n又余姑丈龚慎齐，明经当廪保时，占财气，得此。时府试挨保无贽敬，惟院试每人送百文，计文武涂并进，一生三款，合算得铜钱八千文。签经之明示，其验如此。\n又光绪己卯，泉州南台寺文会，晋江邱生带签谱，在大魁殿用钱卜此。后乡闱，惟邱生卷八次到取中。此亦“八千文”及与君数字之验焉。——王钱谨识。","gushi":"汉·萧何，沛郡丰人。微时，尝为刀笔吏。后佐汉高帝定天下，为宰相，以功封酂侯。汉既一统，以三章之约非可长治天下，乃命萧何注律，使民知所守法焉。"},{"id":77,"ganzhi":"辛庚","luck":"下下","name":"吕后害韩信","poem":"木有根荄水有源，君当自此究其原，莫随道路人闲话，讼到终凶是至言。","shengyi":"讼当戒，病宜禳。名不利，婚难老。防口舌，行未到。凡事谨，莫轻躁。","jieyue":"此铅先凶后吉，根原已定，不可妄为。自宜谨慎，祸去福来。\n讼当审，财利无，婚不好，有口舌，行人未至，病犹可禳。凡事不可信人，自宜省察，免灾也。","shiyi":"善者福之本，恶者祸之本；读书积蓄，求名利之本。无其本而欲名成利，就福得祸远，难矣。然又当推其既往，验其将来。\n果目前之得而吉，则今日亦得而吉；目前之失而凶，则今日之失亦凶。凡事皆然，不可不慎。言不可听，讼不可成，目下求财不可得。","dongpo":"祸因恶积，当究其源。最宜向善，病保安存。\n自当谨慎，勿信人言。若有偏徇，祸及家门。","bixian":"口是祸之因\n人言有过迍\n讼则终不利\n谨守福随身","zhanyan":"一士人占功名，得此。迟数科至甲子始中，应首句也。后谒选官至司理，因断狱受贿而败，应第四句也。\n又一人先习儒，后习贾，因当家生理不定，欲觅别途。迨占此签，始仍举业，不数年果入学，克绍乃父书香。此上二句之应也。","gushi":"汉之得天下，信功居多，初封齐王，后改封楚王。高祖复疑其反，乃伪游云梦，执归京师，降封淮阴侯。信以失职怨望，羞与绛灌等为伍。会帝亲征陈豨，家奴上变。吕后乃与萧何定计，诱信入朝，竟斩信于未央宫，夷其三族。"},{"id":78,"ganzhi":"辛辛","luck":"下下","name":"袁安守困","poem":"家道丰腴自饱温，也须肚里立乾坤，财多害己君当省，福有胚胎祸有门。","shengyi":"莫贪财，能害己。休阙讼，当知止。病祷神，孕生子。婚择良，行未至。","jieyue":"此签家道虽然昌大，亦宜谨守，不可倚强欺弱。主有口舌是非，财多害己，不可妄求，只宜集善去恶。\n财莫贪，讼亦休，问婚不宜，行未回，病求神，休妄想也。","shiyi":"“肚里乾坤”，谓自主张也。可行则行，可止则止，一事三思，切勿贪恋。“胚胎有门”，言一善一恶，俱是人之所为。\n功名有分，终必不失。目下求财不利，尤宜谨省。","dongpo":"家道昌盛，犹宜谨守。自立主张，祈求获佑。\n轻财重道，方能长久。善善恶恶，自作自受。","bixian":"一人会处一人事\n莫管他人闲是非\n若能作福求安静\n虽否还能转福机","zhanyan":"天启时，一台谏不顺阉宦，恐有他祸，占此，乃休官散财，安居林下。或权阉势败，此公仍复趣擢。此自明祸福之验。\n又一人，春月妻病，寝食不安，子又患痘。占此，莫识所指。有为解曰：“妻病无妨，肚里有孕也；子出天花，祸不远矣。”而渠云：“天癸才去廿余日焉，有胎乎？出痘并未危，奚能死？”不信。不数日，其子竟死。至冬间，妻举两子，一男一女。其人始服二句与四句之验如此。","gushi":"汉·袁安，字邵公，汝南人。少时贫困，志行清高，尝高卧雪上。后举孝廉，除阴平长，任城令，所在吏人畏而爱之。至为三分时，汉室中微，外戚强盛，朝廷之上，皆倚赖安一人焉。"},{"id":79,"ganzhi":"辛壬","luck":"中平","name":"宋神宗误圩牛头山","poem":"乾亥来龙仔细看，坎居午向自当安，若移丑艮阴阳逆，门户凋零家道难。","shengyi":"名与利，依理求。婚与讼，莫妄谋。病择医，方无忧。行人至，虑且休。","jieyue":"此签凡事宜依理顺行，不可妄意强求，反招祸患。如相地者，一乾亥来龙，自以坐坎向午为顺，若独执偏见，改作丑艮坐穴，是为阴阳背逆，岂不致门户凋零之咎乎？\n此以见，吉可趋，凶可避，慎无颠倒错乱，自贻伊灭也。","shiyi":"此以罗经方位比喻也，言“乾亥”位居西北，“来龙”由此脉，甚分明。坎为正北，子位；午为正南，离位。坐坎向离，自与“乾亥来龙”有阴阳交媾之美，安稳奚疑。若“丑艮”位居东北，则与“乾亥”阴阳相反。奈何移穴坐此，岂非自是其愚乎！\n“门户凋零”，丁口不旺也。“家道难”，财产退也。人不可逆理数以妄行，断断明矣。方向西北，正北正南皆利，东北不利。年运亥子午年颇佳，丑寅年欠吉。","dongpo":"立宅安坟，当明正向。龙穴虽吉，向差则病。\n凡百谋望，南向则善。一或他向，恐不如意。","bixian":"天然得个好规模\n心计虽灵莫改图\n妄作妄谋终是拙\n吉凶分界莫歧趋","zhanyan":"一人择婿，占此，不解。后得姓冯属猪者为婿。盖乾象为马亥，属猪来龙者，乃乘龙佳婿也。应首句奇验。","gushi":"（原书缺）　圩者，丘也；扜者，越也。意神宗误闯牛头山。牛头山，位湘潭。宋神宗或为宋高宗之误。宋·康王被困牛头山，故事见于《岳飞传》，叙金主兀术搜捕康王，康王逃亡至一山顶，后被岳飞所救。"},{"id":80,"ganzhi":"辛癸","luck":"中平","name":"陶侃卜牛眠","poem":"一朝无事忽遭官，也是门衰坟未安，改换阴阳移祸福，劝君莫作等闲看。","shengyi":"名与利，宜改图。讼和解，保无虞。病更医，行渐回。婚别配，莫轻为。","jieyue":"无事遭官讼，非平起也。“门衰坟未安”，是其阴阳二宅风水不利所致，“改换阴阳”吉，更改宅安坟方向“移祸福”，由此转祸为福也。\n“莫作等闲”，言祸福随人转移，回非泛常无根之论，必身体力行，亲睹其效，始信为千古至言耳，胡不勉而行之。","shiyi":"此签宜避凶趋吉，是故从新不可妄为，亦不可坐守。始以无故而得祸，后亦可以作善而致福。\n如人家坟宅未安，必须改换阴阳方向，乃可化凶为吉也。若自己毫无转动，福何由而集，祸何自而消乎！","dongpo":"风水不利，门户衰蹇。致招殃咎，有此祸变。\n急宜速改，避恶向善。若能戒意，庶几脱免。","bixian":"祸福无门咎有因\n免求地理与星辰\n若能积善祈天佑\n祸自消除福自新","zhanyan":"一生占此，中武会试。\n一生占之，因坟傍开门，构讼。盖求第者遭官、受职、置产、置营葬者遭官，则应不宜也。俱首句。","gushi":"（原书缺）"},{"id":81,"ganzhi":"壬甲","luck":"中平","name":"寇公任雷阳","poem":"假君财物自当还，谋赖心欺他自奸，幸有高台明月镜，请来对照破机关。","shengyi":"讼莫欺，依本分。病遇医，名休问。婚慎求，事审辩。孕保安，行人钝。","jieyue":"此签先难后易。欺人自欺，反惹其祸。只可修心向善，暗有神明佑护，不可妄为。\n讼终凶，事莫想，休求名利，婚宜审，可也。病者医，行人缓，风水迁改，孕生女，求财依本分。","shiyi":"凡事在前半月占者，防小人侵害，财物欺赖；在后半月占者，主讼得理，财得利，病得脱。要当事莫相欺也。","dongpo":"负人财物，欺赖自奸。幽有鬼神，显有清官。\n一朝照破，难逃其祸。每事依心，无施不可。","bixian":"本分两字\n合天合地\n若有亏心\n神明共弃","zhanyan":"江右一人负屈，屡讼未胜。后遇山东赵耀为按察使，其冤始白。赵本清廉，且赵与照同，应明月照耀之义。\n又同治甲子九月，发逆陷漳州城时，晋江令叶公为霖占此签。至十一月，果有高提台带兵来剿贼，应“高台”“破机关”也。\n又一妇人往府口探亲，回时遗失一钗，遍寻无踪，因到庙占此。有为解曰：“何不再向姻家觅看。”妇从其言，果于外戚门前照墙脚拾得。银钗己被粪秽遮盖，惟一柄露出，故路人莫之知也。此“自当还”句之应巧甚。","gushi":"宋·寇准，字平仲，下邽人，年十九举进士。真宗时知同州，判永兴军，尽心民事。每曰：“有一时之闲，则有一时之滞。”后拜相决策，成澶渊之功。出镇大名，贬雷阳。准内俭外奢，寝处一青帏二十年。仁宗朝赠中书令，封莱公。"},{"id":82,"ganzhi":"壬乙","luck":"上吉","name":"宋仁宗认母","poem":"彼亦俦中一辈贤，劝君特达与周旋，此时宾主欢相会，他日王侯却并肩。","shengyi":"财必获，名遇荐。讼得理，病有愿。婚可成，行必见。发福禄，由积善。","jieyue":"此签大吉，凡事谋望，无不遂意。婚必合，财必遂，名遇荐，行人至，病有愿未还，讼得理，孕生子，风水利，家道昌。\n贵人提挈，当在平日所交处，故彼此相逢，不求自至也。","shiyi":"言占者当推己及人，能处事周旋，可获厚报；能谨慎择人，可获倍利。若问功名，能先自治己身，则人之荐举，有不能逃矣。","dongpo":"事有相干，宜与效力。君既周旋，他必报德。\n凡所谋为，遇贵方得。神力阴扶，福报有日。","bixian":"凡事成全必有因\n交情初淡后相亲\n贵人提起无难力\n君子相逢便认真","zhanyan":"嘉靖中，丰城雷礼会试不第，占此，下科中第，前一名王宗本，后一名侯岳牧。嗣后，三人同时为南部尚书，“王侯”、“并肩”之言益验。","gushi":"《宋史》：仁宗，李娠妃所生，刘后抱养为己子，左右皆为畏后威，无敢言者，故帝不知也。及娠妃卒，后欲以婢礼葬之，宰相吕夷简请厚葬。后怒曰：“一宫人死，相公何云云。欲离间吾母子耶？”夷简对曰：“太后不以刘氏念，臣不敢言；尚念刘氏，则礼宜从厚焉。”后悟，乃以一品礼。夷简再请以后服殓、水银实棺，太后许之。迨后崩，有为帝言娠妃所生及妃薄殓之事。帝号恸，即往祭，易梓宫亲启视之，妃以水银实棺，面色如生，冠服悉如皇后。帝叹曰：“人言其可信哉！”待刘氏加厚。"},{"id":83,"ganzhi":"壬丙","luck":"下下","name":"诸葛孔明学道","poem":"随分堂前赴粥饘，何须妄想苦忧煎，主张门户诚难事，百岁安闲得几年。","shengyi":"名与利，难遽致。讼宜和，行未至。病瘥迟，婚莫议。能守待，家必利。","jieyue":"此签宜守成，不可妄为，凡事且随缘分。不宜出行，婚未成，财莫贪，名利休问，讼宜和，病未痊，六甲保，坟宅改移。\n安分谨守持家，方吉利也。","shiyi":"大抵妄想则贪求，贪求则取祸。人生百岁，其中无祸无虞，安亨和平之福者，能有几时？\n占者当退却一步，坐食饘粥，以待时至。“主张门户诚难事”者，盖言继述无人，所以不得相助有成也。","dongpo":"好事随缘，莫贪莫竞。且宜守成，庶保安静。\n若更妄求，必主多忧。何如退省，以遂优游。","bixian":"守己当知事莫为\n莫将心术肆凌欺\n依然旧日规模好\n休听闲人说是非","zhanyan":"一生小考，占此，发案列优等补廪。应“赴饘粥”也。\n又一大刹，僧欲谋为住持，占此遂止。后见主僧操持劳苦，迎送干谒，烦恼怨恨，不如己之安闲清静，始悟签言不谬。\n又余妹倩，按照磨林名树立之。母病危，占此获痊，“应百岁安闲得”也。\n又一人被人讨欠，讨欠人债迫太急，欲卖屋偿之。占此，竟卖不得，后果就收入还出了事，方悟二、三句之验如此。——竹坪王钱识","gushi":"汉·诸葛亮，字孔明，瑯琊人。汉末避居南阳，志学清修养生之道，研究奇门遁法、天文术数、卦算韬略，无所不精。初不求闻达于诸侯，后徐庶荐于刘先主。先主凡三往问计，延为军师。先主即位，拜丞相，受以托孤。后主封为武乡侯，卒谥忠武。"},{"id":84,"ganzhi":"壬丁","luck":"中平","name":"须贾害范雎","poem":"个中事绪更纷然，当局须知一著先，长舌妇人休酷听，力行礼义要心坚。","shengyi":"讼宜解，莫信谗。财缓求，名莫贪。孕生女，行人还。婚更审，莫妄攀。","jieyue":"此签占之，谋望平心，祸去福来；若强求福，转生祸胎。病则安，讼宜和，休听谗言；财有失，名勿贪，婚莫强求。\n行人至，或有失物。随机应变，可得阴人，切莫交言，须谨慎也。","shiyi":"言事之未来，既要先见，又要豫图，莫听人言，致生变故。名利，进步则得，迟疑则失。\n慎勿贪取，依理而行，随机而应，不患众事之纷也。“长舌妇人”，是阴人之言，决不可听也。","dongpo":"万事一理，各有先见。莫听人言，激成多变。\n依理而行，祸自可免。当坚乃心，毋或退转。","bixian":"雨下相谋要见他\n更然未可便平和\n若从音信求安静\n只恐将来事转多","zhanyan":"一人惑于妇言，欲与弟分居，占此遂止。其后因弟克勤克俭，兴财致富。其兄安享，终身和乐。圣言之化人也如此夫。","gushi":"战国·范睢，字叔，魏人。事须贾使齐，襄王赐金及牛酒，睢辞。贾知之，归告魏相魏齐。齐怒笞击雎，折胁擢齿。雎佯死得脱，入秦说昭王，拜相。须贾使秦，睢敝衣微服，至邸见贾。贾惊曰：“范叔固无恙乎？何一寒至此。”乃取绨袍赠焉。睢以贾有故人风，释之。"},{"id":85,"ganzhi":"壬戊","luck":"中平","name":"姜女寻夫","poem":"一春风雨正潇潇，千里行人去路遥，移寡就多君得计，如何归路转无聊。","shengyi":"且随分，莫贪财。讼宜息，防外灾。婚不利，远行回。祷神助，福自来。","jieyue":"此签只宜守旧，不可妄想；若欲强取财物，必致招祸。讼可避，病多困，远行回，婚不吉也。","shiyi":"时有四季，不独“一春”；每季之首，即谓“一春”。占者，利远行，洵为光顾，但小事则利，大事则不利。“风雨潇潇”，岂真“风雨潇潇”哉，盖言是非疾病纷纷交至也。\n始虽用计，终反有损。凡利所在，不可痴心强取，后必有灾。“归路无聊”，主行有阻滞，不宜妄想，庶得保身之道也。","dongpo":"时之未遇，历涉艰苦。巧计虽多，终于无补。\n且宜守旧，免致招灾。己成长保，祸去福来。","bixian":"贪得不知义\n财多是祸胎\n若能随本分\n时到花便开","zhanyan":"一士人应一挚友聘作县幕宾，束修百金。占此之后，又遇一按君出五百金，其人即弃县而就按。未几，巡按卒于任，财物为有司决闭，一无所得而反，始悔不从签之示也。","gushi":"野史：秦·孟姜女，夫范杞郎新婚奉命作长城之役，姜女往寻之。及至，知夫已死，欲寻骸骨归葬。神为指处，咬指出血，点认夫骨，号恸大哭，长城为之崩。妇人守节，自孟女始。"},{"id":86,"ganzhi":"壬己","luck":"上上","name":"管、鲍为贾","poem":"一舟行货好招邀，积少成多自富饶，常把他人比自己，管须日后胜今朝。","shengyi":"财禄富，讼得理。婚和合，病渐止。问行人，归未矣。莫害人，人即己。","jieyue":"此签凡事先难后易。求财有，婚必成，功名小，失物在，讼得胜，病渐安，行人未，风水好，孕生男，求福保。\n莫害他人，反害自己也。","shiyi":"说求名利者，目下渐好，后必大利，如锦上添花，有可厚获。然必恕以待人，公以持己，戒其躁率轻易之意，则天佑之，福禄荐臻，财必增益，无不遂意矣。","dongpo":"同时经营，皆欲成家。将人比己，不得矜夸。\n自然天佑，福禄亨嘉。更宜方便，锦上添花。","bixian":"莫将心胆用偏欺\n更行方便两相宜\n似此谋为须进步\n若还独力莫扶持","zhanyan":"一纸客出行，占此。后遇逆水行舟，风在滩险，舟人不戒，船折纸沉，半没于水。舟人愿卖破船赔偿，客不忍，纵之而去。至其地，纸大贱，且泾难卖。候曝干时，纸已卖缺，争买水湿者，大获三倍之息。此不忍人赔偿，一念之善也。","gushi":"春秋，管仲与鲍叔微时，曾同为贾。及分金，管仲多自与，鲍叔知之，不以为贪，知其贫也。后鲍叔为齐桓公大夫，荐仲为相。其善全交道，有如此者。"},{"id":87,"ganzhi":"壬庚","luck":"下下","name":"武侯与子敬同舟","poem":"阴里详看怪尔曹，舟中敌国笑中刀，藩篱剖破浑无事，一种天生惜凤毛。","shengyi":"名利无，病有祟。讼莫兴，和为贵。莫贪财，婚不利。孕无忧，行未至。","jieyue":"此签先凶后吉，凡事要和同，可免是非。病有祟，未安。讼伤手足之亲，只宜和解，防暗箭。\n求财遂，却被相熟之人耗散。婚有变，不合行人，未即至也。","shiyi":"言人受形父母，初无少异，譬如桃仁，则生桃枝，亦不变种而生。故占者，当慎“惜羽毛”，养成飞腾之具，则去贫贱而受富贵矣。\n占此，主骨肉猜忌，小人侵害。苟能大公无我，取信于人，则自可免，尚宜慎之。","dongpo":"骨肉乖张，操戈入室。面上春风，胸中荆棘。\n何不思维，人己则一。若能和同，变凶为吉。","bixian":"自家何必操弋戟\n若有平生便释然\n所在所为天地见\n阴消渐弭可无愆","zhanyan":"一生携重资赴试出行，占此。登舟遇一人，求附舟，失足落水，衣尽湿。此生解衣赠之，复与酒食温煖之。临别，谓生曰：“我盗也。将有不利于君，感君之义，故谢去耳。”生复厚赠之。虽此生之德感化其心，亦签经之明示昭然也。","gushi":"曹操已破刘备，备奔夏口，依刘琦。操乘势下江南，孙权大惧，和战未决。闻曹兵声势百万，乃使鲁肃往夏口探问虚实，并请孔明同入吴。肃欲战，于舟中嘱孔明曰：“见吾主切勿言曹兵之多，劝其决战，合力拒曹，愿先生相助焉。”"},{"id":88,"ganzhi":"壬辛","luck":"上吉","name":"高文定守困","poem":"从前作事总徒劳，才见新春时渐遭，百计营求都得意，更须守己莫心高。","shengyi":"名与利，且随缘。讼解释，病安痊。婚姻合，行人还。若谋望，在新年。","jieyue":"此签上吉。名与利，且随缘。婚亦合，讼和释，坟宅安，生贵儿。\n且守己，莫贪心。名利在，春间好，夏秋冬平凡。谋望待时，称心也。","shiyi":"言自今以前，作事空劳，无所成就。才交新春，凡百谋为皆得遂意。\n寅卯辰属春，但名利不独春间有得，凡遇寅卯辰年，亦无不利。占者但当谨守，不可肆意妄为也。","dongpo":"平生劳苦，百事无成。时运将泰，谋望称心。\n更宜谨守，贪心莫生。随缘受用，坐亨安荣。","bixian":"贪心莫起且随缘\n营谋勤谨要心坚\n但得时运亨泰日\n富贵荣华万事全","zhanyan":"万历间，楚中一士人赴试占此，遂甲式。同列谓之曰：“张江陵当权，若拜门下，鼎甲可图也。”不应，遂殿三甲末。同列又谓曰：“亟求张相，翰林可选也。”又不应，仅得外县。未几张相亡，凡附张者俱败，此公擢为京官。乃“守己莫心高”之验焉。","gushi":"（原书缺）"},{"id":89,"ganzhi":"壬壬","luck":"中平","name":"班超归玉门关","poem":"樽前无事且高歌，时未来时奈若何，白马渡江嘶日暮，虎头城里看巍峨。","shengyi":"名未得，财尚迟。病渐愈，归有期。讼可解，孕无危。婚和合，缓则宜。","jieyue":"此签占之，功名晚，财谷迟，讼必和，婚主缓。惟宜行人，逢丑午酉回。\n病若喜治医，谨防杯酒后口舌。凡事先难后易，可守己也。","shiyi":"言时虽未遇，但当优游自处，得至晚景遇午年月日，各利大遂，众人钦仰，财帛满盈，但所恨者，时之不多。占者得此，当公道持身，人不敢犯，杯酒之间，宜防口舌。","dongpo":"时运未遇，且自开怀。年月逢午，好事方来。\n虽临晚景，掀轰一回。众人耸看，积粟多财。","bixian":"笑面有刀\n一生徒劳\n等得时来\n日落天高","zhanyan":"临川·陈大士，少年占此，五十七始中乡科，应“白马渡江”之句。白马，庚午也；甲戍为行人。奉召吉安封王，衣锦而回。吉安，古虔州，“虔”字“虎头”也，应第四句。\n又晋江明经陈世清，咸丰庚申春，父病颇重。占此，自谓尊人决无事，可获痊安。迨是年六月庚午日寅时殆，始悟起二句乃示其尊翁目前却无事，至六月“未来时”，则无奈何。后二句又暗藏日时于中。神意之深，远非善会者不能测也。","gushi":"汉·班超，安陵人，彪之子。少有大志，家贫，佣书养母。尝投笔叹曰：“大丈当立功异域，以取封侯，安能久事笔砚乎！”明、章两朝，征定五十余国，封定远侯。久镇西域，后年老乞归，帝使任尚代之，故超得归，入玉门关。至京未几而卒。"},{"id":90,"ganzhi":"壬癸","luck":"中平","name":"杨文广陷柳州","poem":"崆峒城里事如麻，无事如君有几家，劝汝不须勤致祷，徒劳生事苦咨叹。","shengyi":"讼和吉，求财无。婚未成，病无虞。信未至，勿他图。不须祷，守规模。","jieyue":"此签：谋望事艰难，家门招祸愆；讼必和为贵，慎勿听人言；求财决定失，问病也无安；怀孕宜早保，行人无信还；若问婚姻事，浑如过险山。","shiyi":"言似有事而实无事。占者但当主静，不可贪图，虽勤致祷，终无所益。谓之曰：“祷者以其邀福也，殊不知福降于作善之人。\n若去妄求，则祸随时而至矣。”“崆峒”，在高平县。凡城居之家，必然多事，岂特崆峒为然，亦泛言之耳，占者详之。","dongpo":"人事扰扰，君独清闲。不必渎神，妄求多般。\n反招口舌，惹起祸端。急宜静守，以保平安。","bixian":"在家安分好\n莫笑别人难\n若是贪憎痴\n身遭罗网间","zhanyan":"一人讼事，占之，竟无相干。应第二句也。","gushi":"正史称：宋·杨文广，延昭子。从狄青南征侬智高，为广西钤辖，兵陷柳州，青救之。与野史云：文广系宗保之子，陷柳州，被困，杨家诸女将往救焉，传述迥异。姑并录之，仍宜从正史为是。"},{"id":91,"ganzhi":"癸甲","luck":"中平","name":"赵子龙抱太子","poem":"佛说淘沙始见金，只缘君子不劳心，荣华总得诗书效，妙里工夫仔细寻。","shengyi":"求名利，勤苦有。讼须劳，终无咎。问婚姻，宜择友。探行人，二六九。","jieyue":"此签若问功名，勤苦方得。病宜审，问财用，自得讼。\n虽劳终旡咎，行人无信回。难好，有鬼，宜求福以保之，执事宜谨守也。","shiyi":"说先难后易。求名利者，主庚辛年月日得之，非勤苦不可。\n如淘沙之金，淘之则得，否则埋没沙溷而矣。占者，凡事须历洗艰难，倍尝辛苦，然后志虑通达，处事熟练，天佑而人从矣。","dongpo":"淘沙见金，勤苦方得。富贵荣华，皆是书力。\n肯用工夫，自然有益。惰于经营，终无所获。","bixian":"锐志功名\n不宜徒躁\n用心用力\n自有功效","zhanyan":"一人有子患痘，危甚。幼科欲用金汁呷之，犹豫未决。占此，诗有“金”字，即以金汁呷之，其子遂有生意，调理月余而安，因识金汁起死回生之功。金汁，即粪清也。","gushi":"三国·赵云，字子龙，常山人。初依袁绍，后从刘先主。时曹操欲下江南，先攻先主于莘野。先主走樊城，复败于当阳，家眷失散。云于土墙下遇縻夫人，夫人将子阿斗托云。云将马授夫人，夫人不肯授，投井而死。云哭埋毕，怀抱阿斗，杀出重围。"},{"id":92,"ganzhi":"癸乙","luck":"下下","name":"高祖治汉民","poem":"今年禾谷不如前，物价喧腾倍百年，灾数流行多疫疠，一阳复后始安全。","shengyi":"讼纷纭，久自解。病患多，终无害。财禄难，有且待。孕属阳，福终在。","jieyue":"此签求财，今不如昔。不测疾病缠绵，命运偃蹇，于今不吉，待冬至后方渐安。\n讼久自解，婚久可成，行人无信，病无害，凡事待后方吉也。","shiyi":"言当谨守，不可轻重，交冬自然福祸降消，渐得亨通矣。“一阳复后”者，岂必冬至后为一阳。\n占者须推算其所占之期，节候之始是也。","dongpo":"目下求谋，今不如昔。口舌叠来，病多啾唧。\n时运尚乖，至今不吉。待冬至后，方时宁息。","bixian":"破财重重见\n最后不雷同\n病主沉沉滞\n讼事必先凶","zhanyan":"一人卖首饰粧奁之物，因欲改途，占此遂守旧。一阳后忽遇大婚，民间嫁娶殆尽，物价喧腾，倍获厚利。第二句大验。\n又晋江一士人，母病初，医家皆谓火盛，叠投凉剂而病益重。迨占此之后，适有老医云：“症是真阴假阳，须大温补，庶几真阳得复。”后果如其言。第四句之验巧。","gushi":"诸侯既灭秦，惟项籍最强，自立为西楚霸王，封高祖于汉。高祖与国民言曰：“父老苦秦苛法久矣，毁谤者族，偶语者弃市，民其何堪焉。今日者，吾当王关中，与父老约法三章：杀人者死，伤人及盗者抵罪。余悉除去。”民赖以安。"},{"id":93,"ganzhi":"癸丙","luck":"中平","name":"邵康节定阴阳","poem":"春来雨水太连绵，入夏晴干雨又愆，节气直交三伏始，喜逢滂沛足田园。","shengyi":"财聚散，病反复。欲求安，候三伏。事进退，宜作福。婚可成，审往复。","jieyue":"此签谋望中有阻滞，后必安康。讼反复，久方决。问病庚日安，婚宜细审可成。\n行人迟，孕生女。凡事不可强求，静以安身也。","shiyi":"盈虚消息，天道之常；吉凶祸福，人事之常。占此，春间方得遂意，夏主乖张，过三伏之后方泰。\n问嗣，主生二子。问病反复，主寅午日见凶。","dongpo":"盈虚消息，天道之常。春多如意，夏却乖张。\n直交三伏，时运方昌。财多积聚，事事平康。","bixian":"举意方浓却未成\n百般阻滞隔人情\n直须忍耐毋求速\n至否之中有泰亨","zhanyan":"一人问终身，占此。自解曰：“四十一岁后当大发。”人问故。曰：“夏至三庚入初伏，四庚中伏，五庚三伏。我庚申生，十一庚午，二十二庚辰，三十一庚寅，四十一庚子，是五庚也。非三伏之始乎？”后果然。","gushi":"宋·邵雍，字尧夫，谥康节。精先天河图术数，著太极图说。祖方士陈抟之学，复定阴阳，推八卦，著皇极经世。初，王拱辰领伊洛，以雍应诏，除主簿，不就。熙宁二年，吕诲、吴充复荐，除推官，仍辞。年六十七卒，赠著作郎。元祐中，韩维清再奏请，谥康节。"},{"id":94,"ganzhi":"癸丁","luck":"中平","name":"提结过长者门","poem":"一般器用与人同，巧斲轮舆梓匠工，凡事有缘且随分，秋冬方遇主人翁。","shengyi":"遇贵人，讼得理。财尚迟，病未愈。婚未成，信尚阻。待秋冬，方有遇。","jieyue":"此签谋望，且随缘分。时运将至，福禄自来。切莫贪求，安分守己。\n讼得理，财尚迟，病有鬼，求福保禳吉。孕生女，要保吉，行人迟。凡事待秋冬，方有贵人提携也。","shiyi":"言谋为机壳，人心所同。要当随缘安分，行合天心，则时至心泰矣。\n凡事在秋冬，遇主事之人提携，胜于前日矣。名利主先难后易，不可妄动。","dongpo":"机关谋望，人事虽同。随缘随分，心合上穹。\n秋冬时至，遇主人翁。借此提携，凡事皆通。","bixian":"说道惺惺胜别人\n奈何由命不由身\n时来方许成谋事\n若要亨通候吉辰","zhanyan":"一生林姓，小试，占此，屡试未遇，值宗师金姓者始取。乃知林属木，遇金成材，“梓匠”、“轮舆”，木之主人也。\n又同治壬戍，特恩并补辛酉正科，副考官马寿金。晋江林生乡试前占此，亦取中。","gushi":"提结，梁武帝时西域高僧也。有侯长者者，家资钜万，一文不舍。提结到其门化缘，长者不见，令阍者语之曰：“尔自谓高僧，若能知我家中事，即肯布施。”提结将长者心事一一指出，长者受其点化而皈依焉。事载《萧梁逸事》。"},{"id":95,"ganzhi":"癸戊","luck":"中平","name":"张文远求官","poem":"知君袖内有骊珠，生不逢辰亦强图，可叹头颅已如许，而今方得贵人扶。","shengyi":"财发迟，讼终折。名晚成，婚未决。问远信，有此月。遇贵人，灾扑灭。","jieyue":"此签切莫贪求，修心向善，自成福助也。","shiyi":"“骊珠”者，言难得之中有可得之机。人之目下名利未遂，不可强图，但藏器待时，必遇贵人扶持，或遇辰字上，自然发福，极于远大。\n凡百事，宜守己，又宜见机，乃能成就矣。","dongpo":"藏器待时，弄巧成拙。今当晚景，遇贵提挈。\n凡事谋望，名有时节。福禄胜前，自当发越。","bixian":"有财有禄有天福\n时未来时且待姑\n一旦有人垂手援\n谋为万事称心图","zhanyan":"万历中，一士寓京师训蒙，求终身，占此，了无所遇，年已六十。其门生侯拱宸，选中驸马，延馆于府，累积千金之富。乃知“辰”者，宸也。老年遭际，签已明示之矣。\n又晋江李廷探应县试，首场并招复，俱列第一名，望结正案榜首。求占此签，不悟。及揭晓，一名系许笃因，三名为杨贵先，而李生取结第二。按杨生初名僚先，临填榜时，官乃改僚为贵。后二句姓名位置均预为指示，其灵验尤奇。","gushi":"（原书缺）"},{"id":96,"ganzhi":"癸己","luck":"上吉","name":"山涛见王衍","poem":"婚姻子息莫嫌迟，但把精神仗佛持，四十年前须报应，功圆行满育馨儿。","shengyi":"名利讼，迟方吉。病渐瘥，婚姻结。终年后，得子息。问行人，未有日。","jieyue":"此签求财发达。讼莫兴，和为贵；婚先未得，后成。远行信，在此月至。\n孕生男，保吉。坟宅稳。凡事称心，咸无忧虑也。","shiyi":"言人求子息者，主生宁馨儿。以至凡百谋为，初未遂意，终必遇平正心事，则天必相佑，名利远大。\n得此签者，主有四字之应。病见凶，过卯巳月日无事。","dongpo":"谋望虽迟，终有所遇。福神相佑，扶持门户。\n终年运泰，事宜进取。凡事称心，咸无忧虑。","bixian":"莫言来速与来迟\n自要功名两夹持\n但看平生多少力\n晚来忽报事皆宜","zhanyan":"一人苦淫雨，入庙问晴，占此，不知所解。及霁，乃值满日也。且馨字下有一日字，此其所以待满而日出也。\n又光绪九年，晋江郭生年四十，元旦到庙祈祷财气科名，占得此，无所应。至冬间乃举一子，其生辰与该生同日月。此三、四句签语之验也。\n又惠安县有一武生将应试，占此。后县榜取结第十名，府榜取结二十六名。迨宗师按临，则取第四名。至拜客诸酒完后，复生一子。亦三、四两句之应也。按：四十年前之“年”与“连”字同音。","gushi":"晋·山涛，字巨源，河内怀人，器量不群，小与阮藉为竹林友。武帝朝为吏部尚书，荐拔人物。王衍少时，山涛见之曰：“何物老妪生此宁馨儿。然误天下苍生者，必此子也。”衍字夷甫，晋阳人，神姿高彻，如瑶林琼树，官至司徒，后为石勒所害。"},{"id":97,"ganzhi":"癸庚","luck":"上上","name":"买臣五十富贵","poem":"五十功名心已灰，那知富贵逼人来，更行好事存方寸，寿比冈陵位鼎台。","shengyi":"讼即解，名可成。财渐聚，病可宁。孕生子，婚姻平。行人至，事称情。","jieyue":"此签大吉利。婚可成，财渐亨，病渐安康，孕生男。名利迟，后必丰。\n家道昌，坟宅平。行好事，福禄遂，凡百事如意也。","shiyi":"人年五十，其气已衰，其心已灰。一日逢时，富贵逼人而至，是乃天数使然。占者必否极而后泰至。然又当行好事，不可贪取妄作，斯能长保其泰矣。\n朱买臣，五十富贵；“冈陵”者，三寿之谓；“鼎”为三足之器。各为三公之象。占此，主有三数之应。占者详之。","dongpo":"功名进退，一旦逢时。逼人富贵，皆善所基。\n更行好事，相与扶持。寿高贵显，大胜前时。","bixian":"天自有眼\n人不能知\n善恶报应\n在人自持","zhanyan":"一生占科举，不中而归，时四十有九。明年病亡。应第一句。\n又一人年五十，占功名得此，是年显荣。应诗第二句。\n占者，须以天时之吉凶消长，人事之返退存亡，合而推之。功名必本身年五十之外者方佳，否则不利。","gushi":"汉·朱买臣，会稽人。家贫，卖薪自给，行歌诵书，妻羞之，求去。买臣曰：“吾年五十当富贵，即时自可报汝。”妻不听，适田夫。后买臣果五十为会稽太守，妻与田夫治道迎官。买臣驻车呼之，以车载其夫妇，舍园中，给食一月。妻惭自缢，与夫钱以葬之。\n朱买臣分妻汉朝名臣姓朱名买臣，表字翁子，会稽郡人氏。家贫未遇，夫妻二口住于陋巷蓬门，砍柴卖钱度日。卖柴凭人估值，不争价钱。其妻出门汲水，见群儿嬉笑买臣，深以为耻，其妻后去。五十岁时，汉武帝求贤，拜为会稽太守。其妻自悔有眼无珠，愿降为婢妾，伏事终身。买臣命取水一桶，泼于阶下，曰：“若水可收，则可复合。”念结发之情，判后园隙地与妻及其夫耕种自食，其妻遂投河而死。"},{"id":98,"ganzhi":"癸辛","luck":"中平","name":"薛仁贵投军","poem":"经营百出费精神，南北奔驰运未新，玉兔交时当得意，恰如枯木再逢春。","shengyi":"名利有，晚方成。讼与病，久方平。孕生子，行阻程。遇卯运，事皆亨。","jieyue":"此签先凶后吉。凡事逢春则吉，遇卯年月日，百事渐进。若贪求，徒劳心力。\n求名晚成，讼可解，婚宜审，孕要保，行人阻。谋望皆要平心和气，方免是非也。","shiyi":"言百事营求，不但劳力，抑且费财，奔走南北，终是无益。却宜安坐，方可无悔。\n待卯年月日，方得名利成就，如枯木逢春，发生畅茂。凡事在春大亨，他季不吉也。","dongpo":"营谋难力，况逢时否。奔北趋南，百事未遂。\n卯年月日，方可营计。转瘁为荣，节节生意。","bixian":"买卖弗精神\n求谋时运平\n卯年月日至\n方得称心情","zhanyan":"一生自南庠改北盐，屡试不第。占此，自谓卯科当中京，不验。后值酉年始领乡庥。乃悟两座师一房，俱是卯年所生，所谓“玉兔交”也。\n又一人有儿子，光绪庚寅春月患痘颇验。事完后，再到庙请示疹期，以便预防，占此，果于辛卯年二月出疹。是“玉兔交时当得”与“再逢春”数字之应也。","gushi":"唐·薛礼，字仁贵，龙门人。应募投军，征辽，白衣陷阵，立奇功。太宗曰：“朕不喜得辽东，喜得将军。”累官左武卫将军，封河南县男。尝拒突厥于天山。发三箭射杀三人，突厥惧遁。军中歌曰：“将军三箭定天山，壮士长歌入汉关。”"},{"id":99,"ganzhi":"癸壬","luck":"上上","name":"百里奚投秦","poem":"贵人遭遇水云乡，冷淡交情滋味长，黄阁开时延故客，骅骝应得骤康庄。","shengyi":"名与利，讼和事。家道康，皆吉利。病即安，孕生骥。婚则成，行人至。","jieyue":"此签上吉。家宅安稳，风水利，名与利皆快便。\n婚姻成，行人至，病安全，孕生子，保平安，凡事皆吉利也。","shiyi":"光武与严光同学，厥后光武物色访求，于富春山安车迎之，延之黄关。士庶占之，必得贵人提携，但未实有富贵。凡事主午上大利。“骅骝”，良马也。\n“骤康庄”，通且达矣。“水云乡”，如黄牛峡、白马江，东南泽国之类。遣遇于此，宜谨修为可也。","dongpo":"忆昔贵人，忽见邂逅。从此提携，命运亨泰。\n出入图谋，凡事利快。士庶占之，前程远大。","bixian":"如鸿遇顺风\n众随下水中\n得人轻助力\n任意过西东","zhanyan":"一人选时占此，后得武进，乃东南水泽之国，自甘冷淡，冀得久任。\n又一人登科，占此久不第，直至座师拜相作总裁时始第。应第三、四句。\n又一人习贾，有才，扶不得，主料其必败。占此，欲应海口世好苏氏聘，不果，乃为凤阁街黄姓当事。将周岁，甫开市，而苏氏以厚利争向，遂于通衢建一大生意。历二十年，号已驰名，其人始卒。此占连题义毕应。善解者，毋烦多赘焉。","gushi":"百里奚，宛人。初事虞公，晋假途灭虢，知其将亡，不谏而先去。之秦，复为执，逃隐于楚。秦穆公闻其贤，以五羊皮向楚赎回，授以国政。秦自强盛，并国二十，遂霸西戎。国人称奚为五羖大夫。"},{"id":100,"ganzhi":"癸癸","luck":"上上","name":"唐明宗祷告天","poem":"我本天仙雷雨师，吉凶祸福我先知，至诚祷祝皆灵应，抽得终签百事宜。","shengyi":"签至百，数已终。我所知，象无凶。祷神扶，藉阴骘。危处安，损中益。","jieyue":"此签求谋，无不遂意。前通后达，百事如意。\n讼有理，婚必合，行人回，孕生男，风水利，病全安。凡事莫贪，静处安身可也。","shiyi":"签至一百，数之终也。休咎吉凶，莫逃圣意，故于此备详言之。占者凡事皆吉，富贵之人，当持盈守满，则无倾溢之咎。\n疾病少，壮则吉，老年则凶，有寿终之兆。婚姻有百年偕老之吉。占子孙有长寿多男之应，谋为有百年长久之计也。","dongpo":"吉凶祸福，神先知得。凡百谋为，损中有益。\n数虽已终，周而复始。更修阴骘，神必佑矣。","bixian":"求事先难后易谐\n吉凶祸福自修来\n病安孕育终无事\n更有风云入壮怀","zhanyan":"隆庆中，嘉善丁改亭先生会试占此，中是榜第三百名进士，官至尚书，亨寿百龄。大寿者，吉祥之兆也。","gushi":"唐明宗，沙陀国人，后五代·唐·李克用之养子。登极之时，年逾六十，每夕在于宫中焚香祝天曰：“某本胡人，因乱为众所推，愿天早生圣人，为生民主事。”见《十国世家》。"}];
+
+var byId = {};
+SIGNS.forEach(function(s){ byId[s.id] = s; });
+
+var CN = '零一二三四五六七八九';
+function cn(n){
+  if(n === 100) return '一百';
+  if(n < 10) return CN[n];
+  if(n < 20) return '十' + (n % 10 ? CN[n % 10] : '');
+  return CN[Math.floor(n / 10)] + '十' + (n % 10 ? CN[n % 10] : '');
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+  });
+}
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+var CATS = [
+  { id:'gongming', label:'功名学业',
+    kws:['功名','名','科','士','文','考试'],
+    ref:'功名|科名|科甲|考试|读书|学业|文运|学校|中举|及第|登科' },
+  { id:'shiye', label:'事业升迁',
+    kws:['官','仕','宦','职','迁','谋望','谋为','营求','经营','求谋','事业','作事','遇贵','事皆','事无','事有','事须','事多','事缓','事难','事不','事胜','事称','事渐','事进','事审','事方','事易','事到','百事'],
+    ref:'事业|官职|仕宦|升迁|迁|谋望|营谋|求谋|作事|前程|官职|官|仕|经营' },
+  { id:'licai', label:'求财',
+    kws:['财','富','贸','生意','名利','名与利','利名','利虽有','利不难','利迟得','仍得利','守终利','方吉利','皆吉利','家必利'],
+    ref:'财|利|生意|经营|贸易|资本|买卖' },
+  { id:'yinyuan', label:'姻缘',
+    kws:['婚','姻','妻','夫','媒'],
+    ref:'婚|姻|妻|夫|媒|娶|嫁|配偶' },
+  { id:'jiankang', label:'健康',
+    kws:['病','疾','医','药','禳'],
+    ref:'病|疾|医|药|禳|症|病患' },
+  { id:'yunchan', label:'孕产',
+    kws:['孕','产','子嗣','子息','贵子','嗣'],
+    ref:'孕|产|胎|子嗣|子息|得子' },
+  { id:'shensu', label:'诉讼',
+    kws:['讼','词'],
+    ref:'讼|词讼|官事|公庭|争讼|是非' },
+  { id:'xunren', label:'等人寻人',
+    kws:['行人','音信','信音','远信','问信','信(?!谗)','归','回','远行','行未','行有','行阻','行须','行必','行渐','行无','探行','未归'],
+    ref:'行人|音信|信音|家书|远信|信息|来信|归期|未归' },
+  { id:'chuxing', label:'出行',
+    kws:['出行','出入','出不宜','出外','行路','行程','行藏','远行','往来','宜行','起程','登程'],
+    ref:'出行|出入|出外|远行|行程|行路|起程|登程|往来|行李|行止' },
+  { id:'shiwu', label:'失物',
+    kws:['失物','寻'],
+    ref:'失物|遗失|寻|觅|失去|不见' },
+  { id:'jiazhai', label:'家宅田产',
+    kws:['家','宅','田','桑麻','蚕','子孙','门户','祖','坟','阴地'],
+    ref:'家宅|家庭|家道|田产|田宅|桑麻|蚕|坟|阴地|宅|产业|门户|祖' },
+  { id:'qita', label:'其他 / 综合', kws:[], ref:'' }
+];
+CATS.forEach(function(c){
+  c._kws = c.kws.map(function(k){ return new RegExp(k); });
+  c._ref = c.ref ? new RegExp(c.ref) : null;
+});
+var UNIVERSAL = /^(百事|诸事|凡事|万事|百凡|一切|凡百|凡作|凡谋|凡所谋|凡出入)/;
+var LUCK_CLASS = { '大吉':'great','上上':'top','上吉':'top','中吉':'mid','中平':'flat','中下':'low','下下':'bad','下吉':'low','下平':'low' };
+var TONE = {
+  great:'大吉。时来运转，势如骑虎——得势更须惜福修德，方守得住。',
+  top:'吉签。福厚之象，努力有收；顺境里把脚跟站稳，读一读签中的戒语。',
+  mid:'中吉。事可成，成在修为与守分；顺理而行，不急于一时。',
+  flat:'中平。不偏不倚，吉凶在你如何处；守旧待时，照「解曰」行事。',
+  low:'气力偏弱，宜静守修省，缓图改图。',
+  bad:'下下。不是定数，是警醒：先止住妄动，修省、问人、问己；转机在守与改。'
+};
+
+var state = {
+  view:'home', cat:null, q:'', name:'', t:0,
+  mode:'ask', activeCat:null, viewId:null,
+  pendingId:null, busy:false
+};
+
+/* ---------- 随机 ---------- */
+function randInt(n){
+  if(window.crypto && window.crypto.getRandomValues){
+    var a = new Uint32Array(1);
+    var lim = Math.floor(4294967296 / n) * n;
+    var x;
+    do { window.crypto.getRandomValues(a); x = a[0]; } while(x >= lim);
+    return x % n;
+  }
+  return Math.floor(Math.random() * n);
+}
+
+/* ---------- 存录 ---------- */
+var LS = 'gd_signs_hist_v1';
+function loadHist(){ try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch(e){ return []; } }
+function saveHist(h){ try { localStorage.setItem(LS, JSON.stringify(h)); } catch(e){} }
+function addHistory(e){
+  var h = loadHist(); h.unshift(e); saveHist(h.slice(0, 200));
+}
+function fmtTime(d){
+  var p = function(x){ return (x < 10 ? '0' : '') + x; };
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+/* ---------- 视图切换 ---------- */
+var NAV_KEY = { ask:'home', draw:'home', result:'home' };
+function show(id){
+  $$('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + id); });
+  var key = NAV_KEY[id] || id;
+  $$('.nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.nav === key); });
+  window.scrollTo(0, 0);
+  state.view = id;
+  if(id === 'home') refreshHome();
+  if(id === 'index') renderIndex();
+  if(id === 'history') renderHistory();
+}
+
+/* ---------- 分类按钮 ---------- */
+function renderCats(el, active, onPick){
+  el.innerHTML = '';
+  CATS.forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (c.id === active ? ' on' : '');
+    b.textContent = c.label;
+    b.dataset.cat = c.id;
+    b.setAttribute('aria-pressed', c.id === active ? 'true' : 'false');
+    b.addEventListener('click', function(){ onPick(c.id); });
+    el.appendChild(b);
+  });
+}
+function bindHomeCats(){
+  renderCats($('#homeCats'), state.cat, function(id){
+    state.cat = id;
+    bindHomeCats();
+  });
+}
+
+/* ---------- 首页 ---------- */
+function refreshHome(){
+  bindHomeCats();
+  var h = loadHist();
+  var d = new Date();
+  var start = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  var today = h.filter(function(e){ return e.t >= start; });
+  var el = $('#todayHint');
+  if(today.length){
+    var e = today[0];
+    var rec = byId[e.id];
+    el.hidden = false;
+    el.innerHTML = '今日已求过一签：<b>第' + cn(e.id) + '签' + (rec ? ' · ' + rec.luck + ' · ' + esc(rec.name) : '') + '</b>。古人重一事一签、一日一签；若事未决，可换个问法再参；若已得签意，且行且证。';
+  } else {
+    el.hidden = true;
+  }
+}
+
+$('#btnStart').addEventListener('click', function(){
+  if(!state.cat){
+    var box = $('#homeCats');
+    box.classList.remove('shake-x'); void box.offsetWidth; box.classList.add('shake-x');
+    toast('先点选你要问的那一类事');
+    return;
+  }
+  state.q = $('#qInput').value.trim();
+  state.name = $('#nInput').value.trim();
+  state.activeCat = state.cat;
+  state.mode = 'ask';
+  enterAsk();
+});
+
+/* ---------- 筊杯 ---------- */
+function setCup(c, v){
+  var kind = v ? 'yang' : 'yin';
+  c.classList.remove('yin', 'yang');
+  c.classList.add(kind);
+  var u = c.querySelector('use');
+  if(u) u.setAttribute('href', '#cup-' + kind);
+  var t = c.querySelector('.cup-tag');
+  if(t) t.textContent = v ? '阳' : '阴';
+}
+function resetCups(cups){
+  cups.forEach(function(c){
+    c.classList.remove('yin', 'yang', 'tossing');
+    var u = c.querySelector('use');
+    if(u) u.setAttribute('href', '#cup-yang');
+    var t = c.querySelector('.cup-tag');
+    if(t) t.textContent = '';
+  });
+}
+function tossCups(cups, cb){
+  cups.forEach(function(c){
+    c.classList.remove('yin', 'yang', 'tossing');
+    var t = c.querySelector('.cup-tag');
+    if(t) t.textContent = '';
+  });
+  void cups[0].offsetWidth;
+  cups.forEach(function(c){ c.classList.add('tossing'); });
+  setTimeout(function(){
+    var r = cups.map(function(){ return randInt(2); });
+    cups.forEach(function(c, i){ c.classList.remove('tossing'); setCup(c, r[i]); });
+    cb(r[0], r[1]);
+  }, 860);
+}
+
+/* ---------- 问允 ---------- */
+function enterAsk(){
+  state.busy = false;
+  var cups = $$('#askStage .cup');
+  resetCups(cups);
+  $('#btnTossAsk').disabled = false;
+  $('#btnTossAsk').textContent = '掷杯';
+  $('#btnToDraw').hidden = true;
+  $('#askStatus').innerHTML = '<span class="sub">合手默念姓名、住所、所问之事，然后掷杯。</span>';
+  show('ask');
+}
+$('#btnTossAsk').addEventListener('click', function(){
+  if(state.busy) return;
+  state.busy = true;
+  var btn = this;
+  btn.disabled = true;
+  $('#btnToDraw').hidden = true;
+  var st = $('#askStatus');
+  st.innerHTML = '<span class="sub">杯落……</span>';
+  var cups = $$('#askStage .cup');
+  tossCups(cups, function(a, b){
+    state.busy = false;
+    btn.disabled = false;
+    if(a !== b){
+      st.innerHTML = '<span class="big">圣杯</span><span class="sub">帝爷公允你抽签。请往签筒处，心中只念所问之事。</span>';
+      $('#btnToDraw').hidden = false;
+      btn.textContent = '再掷一次';
+    } else if(a === 1 && b === 1){
+      st.innerHTML = '<span class="big">笑杯</span><span class="sub">两阳。神明笑而不语——或是所问未明，或是心尚未静。定一定神，可再掷。</span>';
+    } else {
+      st.innerHTML = '<span class="big">阴杯</span><span class="sub">两阴。未允。莫急，静心再禀，可再掷。</span>';
+    }
+  });
+});
+$('#btnToDraw').addEventListener('click', function(){ enterDraw(); });
+
+/* ---------- 摇签 ---------- */
+(function buildSticks(){
+  var box = $('#sticks');
+  var n = 13;
+  for(var i = 0; i < n; i++){
+    var s = document.createElement('div');
+    s.className = 'stick';
+    var left = 10 + i * (140 / (n - 1)) + (Math.random() * 6 - 3);
+    var hgt = 128 + Math.random() * 50;
+    var r = Math.random() * 8 - 4;
+    s.style.left = left.toFixed(1) + 'px';
+    s.style.height = hgt.toFixed(0) + 'px';
+    s.style.setProperty('--r', r.toFixed(1) + 'deg');
+    s.style.transform = 'rotate(' + r.toFixed(1) + 'deg)';
+    s.style.zIndex = '1';
+    box.appendChild(s);
+  }
+})();
+
+function enterDraw(){
+  state.busy = false;
+  state.pendingId = null;
+  var tube = $('#tube');
+  tube.classList.remove('shaking', 'popped');
+  $('#jumperNum').textContent = '';
+  resetCups($$('#confirmStage .cup'));
+  $('#confirmStage').hidden = true;
+  $('#btnShake').disabled = false;
+  $('#btnShake').textContent = '摇签';
+  $('#btnConfirm').hidden = true;
+  $('#btnConfirm').disabled = false;
+  $('#btnRead').hidden = true;
+  $('#drawStatus').innerHTML = '<span class="sub">心中默念所问，然后摇动签筒。</span>';
+  show('draw');
+}
+
+$('#btnShake').addEventListener('click', function(){
+  if(state.busy) return;
+  state.busy = true;
+  var tube = $('#tube');
+  tube.classList.remove('popped');
+  tube.classList.add('shaking');
+  $('#btnShake').disabled = true;
+  $('#btnConfirm').hidden = true;
+  $('#btnRead').hidden = true;
+  $('#confirmStage').hidden = true;
+  $('#drawStatus').innerHTML = '<span class="sub">签筒摇动中……</span>';
+  setTimeout(function(){
+    tube.classList.remove('shaking');
+    var id = randInt(100) + 1;
+    state.pendingId = id;
+    var rec = byId[id];
+    $('#jumperNum').textContent = '第' + id + '签 ' + rec.ganzhi;
+    tube.classList.add('popped');
+    $('#drawStatus').innerHTML = '<span class="big">跳出：第 ' + cn(id) + ' 签（' + rec.ganzhi + '）</span><span class="sub">此签尚未钦定，请再掷一杯。</span>';
+    state.busy = false;
+    $('#btnConfirm').hidden = false;
+    $('#btnConfirm').disabled = false;
+    $('#confirmStage').hidden = false;
+    resetCups($$('#confirmStage .cup'));
+  }, 1900);
+});
+
+$('#btnConfirm').addEventListener('click', function(){
+  if(state.busy || !state.pendingId) return;
+  state.busy = true;
+  var btn = this;
+  btn.disabled = true;
+  $('#drawStatus').innerHTML = '<span class="sub">杯落……</span>';
+  var cups = $$('#confirmStage .cup');
+  tossCups(cups, function(a, b){
+    state.busy = false;
+    btn.disabled = false;
+    if(a !== b){
+      $('#drawStatus').innerHTML = '<span class="big">圣杯 · 钦定</span><span class="sub">此签为帝爷公所定。可取签诗了。</span>';
+      btn.hidden = true;
+      $('#btnRead').hidden = false;
+    } else {
+      $('#drawStatus').innerHTML = '<span class="big">' + (a === 1 ? '笑杯' : '阴杯') + ' · 未定</span><span class="sub">此签未得钦定，放回签筒，重新摇过。</span>';
+      state.pendingId = null;
+      $('#confirmStage').hidden = true;
+      btn.hidden = true;
+      $('#tube').classList.remove('popped');
+      $('#jumperNum').textContent = '';
+      $('#btnShake').disabled = false;
+      $('#btnShake').textContent = '重新摇签';
+    }
+  });
+});
+
+$('#btnRead').addEventListener('click', function(){
+  var rec = byId[state.pendingId];
+  if(!rec) return;
+  $('#btnRead').hidden = true;
+  state.activeCat = state.cat;
+  state.mode = 'ask';
+  state.t = Date.now();
+  addHistory({ t: state.t, id: rec.id, cat: state.cat, q: state.q, name: state.name });
+  renderResult(rec, 'ask');
+  show('result');
+});
+
+/* ---------- 解签 ---------- */
+function splitSy(rec){
+  return rec.shengyi.split(/[、，,。；;]\s*/).map(function(s){ return s.trim(); }).filter(Boolean);
+}
+function isHit(p, cat){
+  if(UNIVERSAL.test(p)) return true;
+  return !!(cat && cat._kws.some(function(r){ return r.test(p); }));
+}
+function findRef(rec, cat){
+  if(!cat || !cat._ref) return null;
+  var srcs = [['解曰', rec.jieyue], ['释义', rec.shiyi], ['占验', rec.zhanyan]];
+  for(var i = 0; i < srcs.length; i++){
+    var sents = String(srcs[i][1] || '').split(/[。\n]/);
+    for(var j = 0; j < sents.length; j++){
+      var s = sents[j].trim();
+      if(s && cat._ref.test(s)) return { from: srcs[i][0], text: s };
+    }
+  }
+  return null;
+}
+
+function renderVerdict(rec){
+  var wrap = $('#verdict');
+  var lc = LUCK_CLASS[rec.luck] || 'flat';
+  var cat = null;
+  CATS.forEach(function(c){ if(c.id === state.activeCat) cat = c; });
+
+  var h = '<p class="v-luck"><span class="seal l-' + lc + '">' + esc(rec.luck) + '</span><span class="txt">' + TONE[lc] + '</span></p>';
+
+  if(state.mode === 'ask'){
+    var showQ = state.q && (state.activeCat === state.cat);
+    h += '<p class="v-ask"><b>你所问：</b>' + (cat ? cat.label : '—') + (showQ ? '　<span class="q">「' + esc(state.q) + '」</span>' : '') + '</p>';
+  }
+
+  var phrases = splitSy(rec);
+  var hits = phrases.filter(function(p){ return isHit(p, cat); });
+
+  if(cat && cat.id !== 'qita'){
+    if(hits.length){
+      h += '<p class="v-phrase"><b>圣意相应：</b>' + hits.map(function(p){ return '「' + esc(p) + '」'; }).join('') + '。下文【圣意】已标朱点，可细看用字。</p>';
+    } else {
+      var rf = findRef(rec, cat);
+      if(rf){
+        h += '<p class="v-phrase"><b>圣意未直指此事：</b>八句里没有专对「' + cat.label + '」的断语，不必强套。可参<b>' + rf.from + '</b>：「' + esc(rf.text) + '」。再以签诗、签题故事自参。</p>';
+      } else {
+        h += '<p class="v-phrase"><b>圣意未直指此事：</b>八句里没有专对「' + cat.label + '」的断语，不必强套。请以「解曰」「释义」的总气韵自参，再看签诗与签题故事。</p>';
+      }
+    }
+  } else {
+    var first = rec.jieyue.split('。')[0];
+    h += '<p class="v-phrase"><b>大意：</b>' + esc(first) + '。</p>';
+    if(state.mode !== 'ask'){
+      h += '<p class="v-legend">想在某一件事上看这支签，点上方「换一种问法」，圣意会随之标出相应之句。</p>';
+    }
+  }
+  h += '<p class="v-legend">读断语：「遂、成、吉、圆、好、至、回、胜、利、和」为顺；「迟、阻、未、难、平、耗、慎、宜守」为缓或须留意。一字之吉凶，不必过喜过忧，合全签读。</p>';
+  wrap.innerHTML = h;
+}
+
+function renderShengyi(rec){
+  var cat = null;
+  CATS.forEach(function(c){ if(c.id === state.activeCat) cat = c; });
+  var phrases = splitSy(rec);
+  var lis = phrases.map(function(p){
+    return '<li class="sy' + (isHit(p, cat) ? ' hit' : '') + '">' + esc(p) + '</li>';
+  }).join('');
+  $('#accShengyi').innerHTML = '<ul class="sy-list">' + lis + '</ul>' +
+    '<p class="mini-note">朱点为与你所选问事相应之句。同一支签，问不同事，重在不同句上；断语有吉有戒，要合起来读。</p>';
+}
+
+function paras(text){
+  return String(text || '').split('\n').map(function(t){ return t.trim(); }).filter(Boolean).map(function(t){
+    return '<p>' + esc(t) + '</p>';
+  }).join('');
+}
+function verse(text){
+  return String(text || '').split('\n').map(function(t){ return t.trim(); }).filter(Boolean).map(function(t){
+    return '<span class="vline">' + esc(t) + '</span>';
+  }).join('');
+}
+
+function renderResult(rec, mode){
+  state.viewId = rec.id;
+  state.mode = mode;
+
+  var lc = LUCK_CLASS[rec.luck] || 'flat';
+  $('#tNo').textContent = '第 ' + cn(rec.id) + ' 签';
+  $('#tGz').textContent = rec.ganzhi;
+  $('#tLuck').textContent = rec.luck;
+  $('#tLuck').className = 'seal l-' + lc;
+  $('#tName').textContent = rec.name;
+
+  var lines = rec.poem.split('，');
+  $('#tPoem').innerHTML = lines.map(function(l){
+    return '<p>' + esc(l.replace(/[。．.；;，,]$/, '')) + '</p>';
+  }).join('');
+
+  function refreshCats(){
+    renderCats($('#resCats'), state.activeCat, function(id){
+      state.activeCat = id;
+      refreshCats();
+      renderVerdict(rec);
+      renderShengyi(rec);
+    });
+  }
+  refreshCats();
+  renderVerdict(rec);
+  renderShengyi(rec);
+
+  $('#accJieyue').innerHTML = paras(rec.jieyue);
+  $('#accShiyi').innerHTML = paras(rec.shiyi);
+  $('#accZhanyan').innerHTML = paras(rec.zhanyan) + '<p class="mini-note">占验是前人占此签的应验记录，看它应在哪一句上，可佐证签意；旧例不必尽信，取其印证之意。</p>';
+  $('#accVerse').innerHTML =
+    '<div class="verse-block"><b>东坡解</b><div class="verse">' + verse(rec.dongpo) + '</div></div>' +
+    '<div class="verse-block"><b>碧仙注</b><div class="verse">' + verse(rec.bixian) + '</div></div>';
+
+  var story = String(rec.gushi || '').replace(/^\s+/, '');
+  var lack = /^（原书缺）/.test(story);
+  if(lack) story = story.replace(/^（原书缺）[\s　]*/, '');
+  var sh = '<p class="sign">' + esc(rec.name) + '</p>';
+  if(lack){
+    sh += '<p class="story-note">' + (story
+      ? '底本此处故事原缺，仅存后人按语，录以备考。'
+      : '底本此处故事原缺（旧刻本脱漏）。签题「' + esc(rec.name) + '」可顾名思义，签诗、圣意、解曰、释义俱在，仍可照常解签。') + '</p>';
+  }
+  if(story) sh += paras(story);
+  sh += '<p class="mini-note">故事为签题本事，借古人处境映照今事：看其正处何关口、如何自处，取其心法，不拘细节。</p>';
+  $('#accStory').innerHTML = sh;
+}
+
+$('#btnAgain').addEventListener('click', function(){
+  state.cat = null; state.q = ''; state.name = ''; state.t = 0; state.activeCat = null; state.mode = 'ask';
+  $('#qInput').value = '';
+  $('#nInput').value = '';
+  show('home');
+});
+
+$('#btnToIndex').addEventListener('click', function(){ show('index'); });
+
+$('#btnCopy').addEventListener('click', function(){
+  var rec = byId[state.viewId];
+  if(!rec) return;
+  var cat = null;
+  CATS.forEach(function(c){ if(c.id === state.activeCat) cat = c; });
+  var txt = [
+    '【关帝灵签】第' + cn(rec.id) + '签　' + rec.ganzhi + '　' + rec.luck + '　' + rec.name,
+    rec.poem,
+    '圣意：' + rec.shengyi,
+    '解曰：' + rec.jieyue.replace(/\n/g, ''),
+    '占验：' + rec.zhanyan.replace(/\n/g, '\n　　'),
+    '故事：' + rec.gushi.replace(/\n/g, '\n　　'),
+    '释义：' + rec.shiyi.replace(/\n/g, ''),
+    '东坡解：' + rec.dongpo.replace(/\n/g, '　'),
+    '碧仙注：' + rec.bixian.replace(/\n/g, '　'),
+    cat ? '（所问：' + cat.label + '）' : ''
+  ].filter(Boolean).join('\n');
+  copyText(txt);
+});
+
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ toast('签文已复制'); }, function(){ fallbackCopy(t); });
+  } else {
+    fallbackCopy(t);
+  }
+}
+function fallbackCopy(t){
+  var ta = document.createElement('textarea');
+  ta.value = t;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){}
+  ta.remove();
+  toast(ok ? '签文已复制' : '复制失败，请手动选取签文');
+}
+
+/* ---------- 百签谱 ---------- */
+var idxState = { luck:'all', q:'' };
+var LUCK_ORDER = ['大吉', '上上', '上吉', '中吉', '中平', '中下', '下下'];
+
+function renderIndex(){
+  var counts = {};
+  SIGNS.forEach(function(s){ counts[s.luck] = (counts[s.luck] || 0) + 1; });
+
+  var fEl = $('#idxFilter');
+  fEl.innerHTML = '';
+  function addChip(key, label){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (idxState.luck === key ? ' on' : '');
+    b.innerHTML = label + '<em>' + (key === 'all' ? SIGNS.length : (counts[key] || 0)) + '</em>';
+    b.addEventListener('click', function(){ idxState.luck = key; renderIndex(); });
+    fEl.appendChild(b);
+  }
+  addChip('all', '全部');
+  LUCK_ORDER.forEach(function(k){ if(counts[k]) addChip(k, k); });
+
+  var q = idxState.q.trim().toLowerCase();
+  var list = SIGNS.filter(function(s){
+    if(idxState.luck !== 'all' && s.luck !== idxState.luck) return false;
+    if(!q) return true;
+    return String(s.id) === q ||
+      ('第' + cn(s.id) + '签').indexOf(q) >= 0 ||
+      s.name.indexOf(q) >= 0 ||
+      s.poem.indexOf(q) >= 0 ||
+      s.ganzhi.indexOf(q) >= 0 ||
+      s.luck.indexOf(q) >= 0 ||
+      s.shengyi.indexOf(q) >= 0 ||
+      s.gushi.indexOf(q) >= 0 ||
+      s.zhanyan.indexOf(q) >= 0 ||
+      s.shiyi.indexOf(q) >= 0;
+  });
+
+  var ul = $('#idxList');
+  if(!list.length){
+    ul.innerHTML = '<li class="empty">没有找到相应的签，换个字试试。</li>';
+    return;
+  }
+  ul.innerHTML = list.map(function(s){
+    return '<li><button type="button" class="idx-item" data-id="' + s.id + '">' +
+      '<span class="idx-no">第' + cn(s.id) + '签</span>' +
+      '<span class="idx-gz">' + s.ganzhi + '</span>' +
+      '<span class="idx-main"><span class="idx-name">' + esc(s.name) + '</span><span class="idx-poem">' + esc(s.poem) + '</span></span>' +
+      '<span class="seal l-' + (LUCK_CLASS[s.luck] || 'flat') + '">' + s.luck + '</span>' +
+      '</button></li>';
+  }).join('');
+}
+$('#idxSearch').addEventListener('input', function(){
+  idxState.q = this.value;
+  renderIndex();
+});
+$('#idxList').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.idx-item') : null;
+  if(!b) return;
+  var rec = byId[+b.dataset.id];
+  if(!rec) return;
+  state.cat = null;
+  state.activeCat = null;
+  state.q = '';
+  state.name = '';
+  state.t = Date.now();
+  state.mode = 'read';
+  renderResult(rec, 'read');
+  show('result');
+});
+
+/* ---------- 导出签图 ---------- */
+var KAI = '"KaiTi","STKaiti","Kaiti SC","BiauKai","Noto Serif CJK SC",serif';
+var SONG = '"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif';
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function catOf(id){ var c = null; CATS.forEach(function(x){ if(x.id === id) c = x; }); return c; }
+function currentMeta(){
+  var cat = catOf(state.activeCat);
+  var same = state.activeCat === state.cat;
+  return {
+    catId: (cat && cat.id !== 'qita') ? cat.id : '',
+    catLabel: (cat && cat.id !== 'qita') ? cat.label : '',
+    question: (same && state.q) ? state.q : '',
+    who: state.name || '',
+    t: state.t || Date.now()
+  };
+}
+function drawRoundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+function drawSpaced(ctx, text, cx, y, spacing){
+  var chars = String(text).split(''), widths = [], total = 0, i;
+  for(i = 0; i < chars.length; i++){
+    widths.push(ctx.measureText(chars[i]).width);
+    total += widths[i] + (i < chars.length - 1 ? spacing : 0);
+  }
+  var x = cx - total / 2;
+  for(i = 0; i < chars.length; i++){ ctx.fillText(chars[i], x + widths[i] / 2, y); x += widths[i] + spacing; }
+  return total;
+}
+function wrapLines(ctx, text, maxW){
+  var lines = [], cur = '', i, ch;
+  for(i = 0; i < text.length; i++){
+    ch = text.charAt(i);
+    if(ch === '\n'){ if(cur) lines.push(cur); cur = ''; continue; }
+    if(cur && ctx.measureText(cur + ch).width > maxW){ lines.push(cur); cur = ch; }
+    else cur += ch;
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function buildSignCanvas(rec, meta){
+  var W = 720, H = 1080, S = 2;
+  var cv = document.createElement('canvas');
+  cv.width = W * S; cv.height = H * S;
+  var ctx = cv.getContext('2d');
+  ctx.scale(S, S);
+  ctx.textBaseline = 'middle';
+
+  var bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#fcf6e6'); bg.addColorStop(1, '#f1e4c4');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#b08b4f'; ctx.lineWidth = 2; ctx.strokeRect(26, 26, W - 52, H - 52);
+  ctx.strokeStyle = 'rgba(165,135,90,.55)'; ctx.lineWidth = 1; ctx.strokeRect(36, 36, W - 72, H - 72);
+
+  var cx = W / 2;
+
+  // 眉头
+  ctx.fillStyle = '#8a7f6a'; ctx.font = '20px ' + KAI; ctx.textAlign = 'center';
+  drawSpaced(ctx, '泉州通淮关岳庙 · 关圣夫子灵签', cx, 80, 4);
+
+  // 第X签 + 吉格朱印
+  ctx.font = '700 46px ' + KAI;
+  var title = '第' + cn(rec.id) + '签';
+  var tw = ctx.measureText(title).width;
+  var sealW = 86, sealH = 46, gap = 14, left = cx - (tw + gap + sealW) / 2;
+  ctx.fillStyle = '#29261f'; ctx.textAlign = 'left';
+  ctx.fillText(title, left, 150);
+  var lc = LUCK_CLASS[rec.luck] || 'flat';
+  ctx.fillStyle = (lc === 'bad' || lc === 'low') ? '#5e584f' : '#a8392a';
+  drawRoundRect(ctx, left + tw + gap, 150 - sealH / 2, sealW, sealH, 3); ctx.fill();
+  ctx.fillStyle = '#fdf1dd'; ctx.font = '700 24px ' + KAI; ctx.textAlign = 'center';
+  ctx.fillText(rec.luck, left + tw + gap + sealW / 2, 151);
+
+  // 干支
+  ctx.fillStyle = '#8a7f6a'; ctx.font = '18px ' + SONG;
+  drawSpaced(ctx, rec.ganzhi, cx, 198, 10);
+  ctx.strokeStyle = '#d9caa8'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx - 220, 224); ctx.lineTo(cx + 220, 224); ctx.stroke();
+
+  // 签诗（竖排四列，自右而左）
+  var lines = rec.poem.split('，').map(function(l){ return l.replace(/[。．.；;，,]$/, ''); });
+  var xs = [cx + 168, cx + 56, cx - 56, cx - 168];
+  ctx.fillStyle = '#221f19'; ctx.font = '46px ' + KAI; ctx.textAlign = 'center';
+  lines.slice(0, 4).forEach(function(line, i){
+    for(var j = 0; j < line.length; j++) ctx.fillText(line.charAt(j), xs[i], 268 + j * 47);
+  });
+
+  // 签题
+  ctx.fillStyle = '#29261f'; ctx.font = '600 28px ' + KAI;
+  ctx.fillText('「' + rec.name + '」', cx, 628);
+  ctx.strokeStyle = '#d9caa8'; ctx.lineWidth = 1;
+  if(ctx.setLineDash) ctx.setLineDash([3, 5]);
+  ctx.beginPath(); ctx.moveTo(cx - 220, 662); ctx.lineTo(cx + 220, 662); ctx.stroke();
+  if(ctx.setLineDash) ctx.setLineDash([]);
+
+  // 所问 / 求签人 / 时间 / 圣意
+  var y = 696, rows = [], maxW = 520, lh = 33;
+  if(meta.catLabel || meta.question){
+    rows.push('所问：' + (meta.catLabel || '') + (meta.question ? '　「' + meta.question + '」' : ''));
+  }
+  if(meta.who) rows.push('求签人：' + meta.who);
+  var d = new Date(meta.t || Date.now());
+  rows.push('时间：' + d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日　' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()));
+  var cat = meta.catId ? catOf(meta.catId) : null;
+  if(cat){
+    var hits = splitSy(rec).filter(function(p){ return isHit(p, cat); });
+    if(hits.length) rows.push('圣意：' + hits.slice(0, 4).join('、'));
+  }
+  ctx.font = '21px ' + SONG; ctx.textAlign = 'left'; ctx.fillStyle = '#3a352b';
+  rows.forEach(function(row){
+    wrapLines(ctx, row, maxW).forEach(function(ln){ ctx.fillText(ln, cx - maxW / 2, y); y += lh; });
+    y += 4;
+  });
+
+  // 页脚
+  ctx.fillStyle = '#8a7f6a'; ctx.font = '15px ' + SONG; ctx.textAlign = 'center';
+  drawSpaced(ctx, '民俗文化体验 · 签为提醒，不是定数', cx - 26, 1012, 2);
+
+  // 朱印
+  ctx.save();
+  ctx.translate(W - 92, H - 98); ctx.rotate(-0.1);
+  ctx.strokeStyle = 'rgba(168,57,42,.8)'; ctx.lineWidth = 2.5;
+  drawRoundRect(ctx, -31, -31, 62, 62, 4); ctx.stroke();
+  ctx.fillStyle = 'rgba(168,57,42,.88)'; ctx.font = '600 21px ' + KAI; ctx.textAlign = 'center';
+  ctx.fillText('關', -13, -12); ctx.fillText('帝', 13, -12);
+  ctx.fillText('靈', -13, 14); ctx.fillText('籤', 13, 14);
+  ctx.restore();
+
+  return cv;
+}
+function exportSign(rec, meta){
+  try{
+    var cv = buildSignCanvas(rec, meta || {});
+    var fname = '关帝灵签_第' + rec.id + '签_' + rec.name + '.png';
+    function save(url, revoke){
+      var a = document.createElement('a');
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click(); a.remove();
+      if(revoke) setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    }
+    if(cv.toBlob){
+      cv.toBlob(function(blob){
+        if(blob){ save(URL.createObjectURL(blob), true); } else { save(cv.toDataURL('image/png')); }
+        toast('签图已导出');
+      }, 'image/png');
+    } else {
+      save(cv.toDataURL('image/png'));
+      toast('签图已导出');
+    }
+  }catch(e){
+    toast('导出失败，可改用「复制签文」');
+  }
+}
+
+/* ---------- 签录 ---------- */
+function renderHistory(){
+  var h = loadHist();
+  var wrap = $('#hsWrap');
+  if(!h.length){
+    wrap.innerHTML = '<p class="empty">还没有签录。去求一签，得签后会记在这里。</p>';
+    $('#hsActions').hidden = true;
+    return;
+  }
+  $('#hsActions').hidden = false;
+  wrap.innerHTML = '<ul class="hs-list">' + h.map(function(e, i){
+    var rec = byId[e.id];
+    var cat = catOf(e.cat);
+    var lc = rec ? (LUCK_CLASS[rec.luck] || 'flat') : 'flat';
+    return '<li class="hs-item"><button type="button" class="hs-main" data-i="' + i + '">' +
+      '<span class="hs-t"><b>第' + cn(e.id) + '签</b>　' + (rec ? esc(rec.luck) + '　' + esc(rec.name) : '') + '</span>' +
+      '<span class="hs-meta">' + fmtTime(new Date(e.t)) + '　问：' + (cat ? cat.label : '—') + (e.q ? '「' + esc(e.q) + '」' : '') + (e.name ? '　' + esc(e.name) : '') + '</span>' +
+      '</button><span class="hs-ops"><span class="seal l-' + lc + '">' + (rec ? esc(rec.luck) : '') + '</span>' +
+      '<button type="button" class="hs-exp" data-i="' + i + '" aria-label="导出第' + cn(e.id) + '签签图">导出签</button></span></li>';
+  }).join('') + '</ul>';
+}
+$('#hsWrap').addEventListener('click', function(e){
+  var t = e.target;
+  var exp = t.closest ? t.closest('.hs-exp') : null;
+  if(exp){
+    var list = loadHist();
+    var item = list[+exp.dataset.i];
+    if(!item) return;
+    var r0 = byId[item.id];
+    if(!r0) return;
+    var c0 = catOf(item.cat);
+    exportSign(r0, {
+      catId: (c0 && c0.id !== 'qita') ? c0.id : '',
+      catLabel: (c0 && c0.id !== 'qita') ? c0.label : '',
+      question: item.q || '',
+      who: item.name || '',
+      t: item.t
+    });
+    return;
+  }
+  var b = t.closest ? t.closest('.hs-main') : null;
+  if(!b) return;
+  var h = loadHist();
+  var entry = h[+b.dataset.i];
+  if(!entry) return;
+  var rec = byId[entry.id];
+  if(!rec) return;
+  state.mode = 'read';
+  state.cat = entry.cat || null;
+  state.activeCat = entry.cat || null;
+  state.q = entry.q || '';
+  state.name = entry.name || '';
+  state.t = entry.t || Date.now();
+  renderResult(rec, 'read');
+  show('result');
+});
+$('#btnExport').addEventListener('click', function(){
+  var rec = byId[state.viewId];
+  if(!rec) return;
+  exportSign(rec, currentMeta());
+});
+$('#btnClear').addEventListener('click', function(){
+  var n = loadHist().length;
+  if(!n){ toast('签录已是空的'); return; }
+  if(!window.confirm('确定清空本机全部 ' + n + ' 条签录？清空后不可恢复（已导出的签图不受影响）。')) return;
+  try { localStorage.removeItem(LS); } catch(e){}
+  renderHistory();
+  toast('签录已清空');
+});
+
+/* ---------- 导航 / toast ---------- */
+$$('.nav button').forEach(function(b){
+  b.addEventListener('click', function(){ show(b.dataset.nav); });
+});
+$('#brandHome').addEventListener('click', function(){ show('home'); });
+
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+/* ---------- 初始化 ---------- */
+window.__gd = { show: show, renderResult: renderResult, byId: byId, state: state, exportSign: exportSign, buildSignCanvas: buildSignCanvas, currentMeta: currentMeta };
+show('home');
+})();
+</script>
+</body>
+</html>

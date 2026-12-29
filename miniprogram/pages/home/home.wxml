@@ -1,0 +1,133 @@
+<view class="page">
+
+  <block wx:if="{{step === 0}}">
+    <!-- 起心 -->
+    <view class="hero">
+      <view class="hero-mark"><text>靈</text><text>籤</text></view>
+      <text class="hero-title">關帝靈籤</text>
+      <text class="hero-sub">民俗文献 · 一百签</text>
+      <text class="hero-lede">静心自问，一事一签。签为古人劝善之语：是提醒，不是定数。</text>
+    </view>
+
+    <view class="card">
+      <view class="step-title"><text class="step-no">一</text><text>问事 · 你要问何事</text></view>
+      <text class="hint">把心里那一件事想清楚，再点选一类。问得越具体，解签时越有所依。</text>
+
+      <view class="chips {{shakeCats ? 'shake-x' : ''}}">
+        <view
+          wx:for="{{cats}}"
+          wx:key="id"
+          class="chip {{cat === item.id ? 'chip-on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onPickCat"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">一句话自述（可不填）</text>
+        <input
+          class="ipt"
+          value="{{q}}"
+          maxlength="40"
+          placeholder="例如：明年换工作能成吗"
+          placeholder-class="ph"
+          confirm-type="done"
+          bindinput="onQInput"
+        />
+      </view>
+
+      <view class="field">
+        <text class="field-label">如何称呼（可不填）</text>
+        <input
+          class="ipt"
+          value="{{name}}"
+          maxlength="12"
+          placeholder="例如：阿泉"
+          placeholder-class="ph"
+          confirm-type="done"
+          bindinput="onNameInput"
+        />
+      </view>
+
+      <view class="rule-note">一事一签 · 一日一签 · 不疑不诘。身病问医，讼事问律，心结问可信之人；签是提醒，不是定数。</view>
+
+      <view class="actions">
+        <view class="btn btn-primary" hover-class="btn-hover" bindtap="onStart">静心 · 往掷筊</view>
+      </view>
+
+      <view class="today-hint" wx:if="{{todayText}}">今日已求过一签：<text class="today-hint-b">{{todayText}}</text>。古人重一事一签、一日一签；若事未决，可换个问法再参；若已得签意，且行且证。</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{step === 1}}">
+    <!-- 问允 -->
+    <view class="view-head">
+      <view class="crumb">第一步 · 问允</view>
+      <text class="view-title">掷筊 · 问允</text>
+      <text class="view-sub">按旧俗先静心默想所问之事，再掷杯——<text class="view-sub-b">一阴一阳为圣杯</text>，即依例可以抽签。此处只作民俗礼节的演示。</text>
+    </view>
+
+    <view class="cup-stage">
+      <view class="cup {{cupA.kind}} {{askTossing ? 'cup-tossing' : ''}}"><text class="cup-tag">{{cupA.tag}}</text></view>
+      <view class="cup {{cupB.kind}} {{askTossing ? 'cup-tossing-2' : ''}}"><text class="cup-tag">{{cupB.tag}}</text></view>
+    </view>
+
+    <view class="cup-legend">
+      <text class="cup-legend-item">圣杯 · 一阴一阳 · 可抽</text>
+      <text class="cup-legend-item">笑杯 · 两阳 · 未明</text>
+      <text class="cup-legend-item">阴杯 · 两阴 · 暂缓</text>
+    </view>
+
+    <view class="status">
+      <text class="status-big" wx:if="{{askStatus.big}}">{{askStatus.big}}</text>
+      <text class="status-sub">{{askStatus.sub}}</text>
+    </view>
+
+    <view class="actions">
+      <view class="btn btn-primary" hover-class="btn-hover" bindtap="onTossAsk">{{askBtnText}}</view>
+      <view class="btn btn-primary" hover-class="btn-hover" wx:if="{{showToDraw}}" bindtap="onToDraw">去摇签筒</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{step === 2}}">
+    <!-- 摇签 -->
+    <view class="view-head">
+      <view class="crumb">第二步 · 摇签</view>
+      <text class="view-title">摇签筒 · 取一支</text>
+      <text class="view-sub">默想所问那一件事，摇动签筒，直到一支签跳出。签上干支号码，便是签号。</text>
+    </view>
+
+    <view class="tube-stage">
+      <view class="tube {{tubeShaking ? 'tube-shaking' : ''}} {{tubePopped ? 'tube-popped' : ''}}">
+        <view class="tube-sticks">
+          <view
+            wx:for="{{sticks}}"
+            wx:key="id"
+            class="stick {{item.cls}}"
+            style="left: {{item.left}}rpx; height: {{item.h}}rpx; transform: rotate({{item.r}}deg); --r: {{item.r}}deg;"
+          ></view>
+        </view>
+        <view class="stick-jumper"><text class="jnum">{{jumperText}}</text></view>
+        <view class="tube-body"><text class="tube-label">關帝靈籤</text></view>
+      </view>
+    </view>
+
+    <view class="cup-stage cup-stage-mini" wx:if="{{showConfirmCups}}">
+      <view class="cup {{ccA.kind}} {{confirmTossing ? 'cup-tossing' : ''}}"><text class="cup-tag">{{ccA.tag}}</text></view>
+      <view class="cup {{ccB.kind}} {{confirmTossing ? 'cup-tossing-2' : ''}}"><text class="cup-tag">{{ccB.tag}}</text></view>
+    </view>
+
+    <view class="status">
+      <text class="status-big" wx:if="{{drawStatus.big}}">{{drawStatus.big}}</text>
+      <text class="status-sub">{{drawStatus.sub}}</text>
+    </view>
+
+    <view class="actions">
+      <view class="btn btn-primary" hover-class="btn-hover" bindtap="onShake">{{shakeText}}</view>
+      <view class="btn btn-primary" hover-class="btn-hover" wx:if="{{showConfirmBtn}}" bindtap="onConfirm">再掷一杯 · 确认此签</view>
+      <view class="btn btn-primary" hover-class="btn-hover" wx:if="{{showRead}}" bindtap="onRead">取签诗 · 看解签</view>
+    </view>
+  </block>
+
+  <view class="foot">关帝灵签 · 一百签　|　民俗文献体验 · 非宗教活动 · 非医疗、法律、投资或心理建议</view>
+</view>

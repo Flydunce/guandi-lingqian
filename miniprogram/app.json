@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/result/result",
+    "pages/index/index",
+    "pages/history/history",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarTitleText": "关帝灵签民俗文献",
+    "navigationBarBackgroundColor": "#f3ead6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3ead6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8a7f6a",
+    "selectedColor": "#a8392a",
+    "backgroundColor": "#f8f1e0",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "求签"
+      },
+      {
+        "pagePath": "pages/index/index",
+        "text": "百签谱"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "签录"
+      },
+      {
+        "pagePath": "pages/about/about",
+        "text": "凡例"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

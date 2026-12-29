@@ -1,0 +1,4 @@
+/* 凡例页：样式主要复用 app.wxss */
+.about {
+  padding-bottom: 44rpx;
+}

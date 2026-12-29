@@ -1,0 +1,23 @@
+{
+  "description": "关帝灵签 · 求签解签（泉州通淮关岳庙一百签）",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true
+  },
+  "compileType": "miniprogram",
+  "appid": "wx435cfc92b537ef31",
+  "projectname": "guandi-lingqian",
+  "miniprogramRoot": "./"
+}

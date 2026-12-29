@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="view-head">
+    <view class="crumb">签谱</view>
+    <text class="view-title">百签谱</text>
+    <text class="view-sub">一百支签，按号以备。可按吉格筛选，或输入签号、签题、干支、诗句中的字来查。</text>
+  </view>
+
+  <view class="search-box">
+    <text class="search-ico">查</text>
+    <input
+      class="search-ipt"
+      value="{{q}}"
+      placeholder="搜签号 / 签题 / 干支 / 诗句 / 典故"
+      placeholder-class="ph"
+      confirm-type="search"
+      bindinput="onSearch"
+    />
+  </view>
+
+  <view class="chips filter">
+    <view
+      wx:for="{{chips}}"
+      wx:key="key"
+      class="chip {{luck === item.key ? 'chip-on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onFilter"
+    >{{item.label}}<text class="chip-num">{{item.count}}</text></view>
+  </view>
+
+  <view class="idx-list" wx:if="{{list.length}}">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="idx-item"
+      hover-class="idx-hover"
+      data-id="{{item.id}}"
+      bindtap="onOpen"
+    >
+      <text class="idx-no">{{item.no}}</text>
+      <text class="idx-gz">{{item.gz}}</text>
+      <view class="idx-main"><text class="idx-name">{{item.name}}</text></view>
+      <text class="seal l-{{item.luckClass}}">{{item.luck}}</text>
+    </view>
+  </view>
+  <text class="empty" wx:else>没有找到相应的签，换个字试试。</text>
+
+  <view class="foot">关帝灵签 · 一百签　|　民俗文献体验 · 非宗教活动 · 非医疗、法律、投资或心理建议</view>
+</view>

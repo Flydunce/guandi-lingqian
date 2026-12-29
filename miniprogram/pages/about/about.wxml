@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="view-head">
+    <view class="crumb">凡例</view>
+    <text class="view-title">求签与读签之法</text>
+  </view>
+
+  <view class="card about">
+    <view class="about-h3 about-h3-first">
+      <view class="about-dia"></view>
+      <text>一、问签旧例（民俗记录）</text>
+    </view>
+    <view class="about-li" wx:for="{{rules}}" wx:key="k">
+      <text class="about-li-no">{{item.k}}.</text>
+      <text><text class="about-b">{{item.b}}</text>{{item.t}}</text>
+    </view>
+    <text class="about-p">{{ruleNote}}</text>
+
+    <view class="about-h3">
+      <view class="about-dia"></view>
+      <text>二、读签次第（解签之法）</text>
+    </view>
+    <view class="about-li" wx:for="{{steps}}" wx:key="k">
+      <text class="about-li-no">{{item.k}}.</text>
+      <text><text class="about-b">{{item.b}}</text>{{item.t}}</text>
+    </view>
+    <text class="about-p">{{stepNote}}</text>
+
+    <view class="about-h3">
+      <view class="about-dia"></view>
+      <text>三、底本与异文</text>
+    </view>
+    <text class="about-p" wx:for="{{baseParas}}" wx:key="k">{{item.t}}</text>
+
+    <view class="about-h3">
+      <view class="about-dia"></view>
+      <text>四、说明与声明</text>
+    </view>
+    <text class="about-p" wx:for="{{honestParas}}" wx:key="k">{{item.t}}</text>
+
+    <text class="fine">{{fine}}</text>
+  </view>
+
+  <view class="foot">关帝灵签 · 一百签　|　民俗文献体验 · 非宗教活动 · 非医疗、法律、投资或心理建议</view>
+</view>

@@ -1,0 +1,159 @@
+<view class="page">
+
+  <view class="view-head">
+    <view class="crumb">第三步 · 取签诗</view>
+    <text class="view-title">签票与解签</text>
+  </view>
+
+  <!-- 签票 -->
+  <view class="ticket" wx:if="{{rec}}">
+    <view class="ticket-top">
+      <text class="t-no">{{ticketNo}}</text>
+      <text class="t-gz">{{rec.ganzhi}}</text>
+      <text class="seal l-{{luckClass}}">{{rec.luck}}</text>
+    </view>
+    <view class="t-poem">
+      <view class="t-poem-in">
+        <text
+          wx:for="{{poemLines}}"
+          wx:key="k"
+          class="t-line {{item.last ? 't-line-last' : ''}}"
+        >{{item.t}}</text>
+      </view>
+    </view>
+    <view class="t-name">签题<text class="t-name-b">{{rec.name}}</text></view>
+    <view class="t-foot">底本 · 泉州通淮关岳庙《关圣灵签》</view>
+    <view class="t-stamp"><text>關帝</text><text>靈籤</text></view>
+  </view>
+
+  <!-- 换一种问法 -->
+  <view class="ask-cats">
+    <view class="cap">换一种问法 · 同一支签</view>
+    <view class="chips chips-small">
+      <view
+        wx:for="{{cats}}"
+        wx:key="id"
+        class="chip {{activeCat === item.id ? 'chip-on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onPickResCat"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 总断 -->
+  <view class="card verdict">
+    <view class="v-luck">
+      <text class="seal l-{{verdict.luckClass}}">{{verdict.luck}}</text>
+      <text class="v-txt">{{verdict.tone}}</text>
+    </view>
+    <view class="v-ask" wx:if="{{verdict.askText}}"><text class="v-b">你所问：</text><text>{{verdict.askText}}</text></view>
+    <view class="v-phrase" wx:if="{{verdict.phraseLead}}"><text class="v-b">{{verdict.phraseLead}}</text><text>{{verdict.phraseBody}}</text></view>
+    <view class="v-legend">{{verdict.legend}}</view>
+  </view>
+
+  <!-- 圣意 -->
+  <view class="acc {{open.shengyi ? 'acc-open' : ''}}">
+    <view class="acc-hd" data-key="shengyi" bindtap="onToggleAcc">
+      <view class="acc-arrow"></view>
+      <text class="acc-t">圣意</text>
+      <text class="acc-en">分项断语</text>
+    </view>
+    <view class="acc-bd" wx:if="{{open.shengyi}}">
+      <view class="sy-list">
+        <view wx:for="{{syItems}}" wx:key="k" class="sy {{item.hit ? 'sy-hit' : ''}}">
+          <view class="sy-dot" wx:if="{{item.hit}}"></view>
+          <text>{{item.text}}</text>
+        </view>
+      </view>
+      <text class="mini-note">朱点为与你所选问事相应之句。同一支签，问不同事，重在不同句上；断语有吉有戒，要合起来读。</text>
+    </view>
+  </view>
+
+  <!-- 解曰 -->
+  <view class="acc {{open.jieyue ? 'acc-open' : ''}}">
+    <view class="acc-hd" data-key="jieyue" bindtap="onToggleAcc">
+      <view class="acc-arrow"></view>
+      <text class="acc-t">解曰</text>
+      <text class="acc-en">总断</text>
+    </view>
+    <view class="acc-bd" wx:if="{{open.jieyue}}">
+      <text wx:for="{{jieyueParas}}" wx:key="k" class="acc-p">{{item.t}}</text>
+    </view>
+  </view>
+
+  <!-- 占验 -->
+  <view class="acc {{open.zhanyan ? 'acc-open' : ''}}">
+    <view class="acc-hd" data-key="zhanyan" bindtap="onToggleAcc">
+      <view class="acc-arrow"></view>
+      <text class="acc-t">占验</text>
+      <text class="acc-en">前人占例</text>
+    </view>
+    <view class="acc-bd" wx:if="{{open.zhanyan}}">
+      <text wx:for="{{zhanyanParas}}" wx:key="k" class="acc-p">{{item.t}}</text>
+      <text class="mini-note">占验是前人用此签时的旧记录，看它落在哪一句上，可作参照；旧例不必尽信，取其印证之意。</text>
+    </view>
+  </view>
+
+  <!-- 签题故事 -->
+  <view class="acc {{open.story ? 'acc-open' : ''}}">
+    <view class="acc-hd" data-key="story" bindtap="onToggleAcc">
+      <view class="acc-arrow"></view>
+      <text class="acc-t">签题故事</text>
+      <text class="acc-en">典故本事</text>
+    </view>
+    <view class="acc-bd" wx:if="{{open.story}}">
+      <text class="sign">{{story.name}}</text>
+      <text class="story-note" wx:if="{{story.lack}}">{{story.note}}</text>
+      <text wx:for="{{story.paras}}" wx:key="k" class="acc-p">{{item.t}}</text>
+      <text class="mini-note">{{story.footNote}}</text>
+    </view>
+  </view>
+
+  <!-- 释义 -->
+  <view class="acc {{open.shiyi ? 'acc-open' : ''}}">
+    <view class="acc-hd" data-key="shiyi" bindtap="onToggleAcc">
+      <view class="acc-arrow"></view>
+      <text class="acc-t">释义</text>
+      <text class="acc-en">逐句疏解</text>
+    </view>
+    <view class="acc-bd" wx:if="{{open.shiyi}}">
+      <text wx:for="{{shiyiParas}}" wx:key="k" class="acc-p">{{item.t}}</text>
+    </view>
+  </view>
+
+  <!-- 东坡解 · 碧仙注 -->
+  <view class="acc {{open.verse ? 'acc-open' : ''}}">
+    <view class="acc-hd" data-key="verse" bindtap="onToggleAcc">
+      <view class="acc-arrow"></view>
+      <text class="acc-t">东坡解 · 碧仙注</text>
+      <text class="acc-en">两首韵语参解</text>
+    </view>
+    <view class="acc-bd" wx:if="{{open.verse}}">
+      <view class="verse-block">
+        <text class="verse-b">东坡解</text>
+        <view class="verse">
+          <text wx:for="{{dongpoLines}}" wx:key="k" class="vline">{{item.t}}</text>
+        </view>
+      </view>
+      <view class="verse-block">
+        <text class="verse-b">碧仙注</text>
+        <view class="verse">
+          <text wx:for="{{bixianLines}}" wx:key="k" class="vline">{{item.t}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="actions">
+    <view class="btn btn-primary" hover-class="btn-hover" bindtap="onAgain">再求一签</view>
+    <view class="btn btn-ghost" hover-class="btn-hover" bindtap="onExport">导出签</view>
+    <view class="btn btn-ghost" hover-class="btn-hover" bindtap="onCopy">复制签文</view>
+    <view class="btn btn-ghost" hover-class="btn-hover" bindtap="onToIndex">百签谱</view>
+  </view>
+
+  <view class="foot">关帝灵签 · 一百签　|　民俗文献体验 · 非宗教活动 · 非医疗、法律、投资或心理建议　|　签录仅存本机</view>
+
+  <!-- 离屏签图画布 -->
+  <canvas type="2d" id="signCanvas" class="sign-canvas"></canvas>
+</view>

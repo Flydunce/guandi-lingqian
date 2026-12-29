@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="view-head">
+    <view class="crumb">签录</view>
+    <text class="view-title">我的签录</text>
+    <text class="view-sub">只存在这台设备的微信里，不会上传。旧签可回看，也可导出为签图；事过再读，常有所悟。</text>
+  </view>
+
+  <block wx:if="{{hasItems}}">
+    <view class="hs-item" wx:for="{{items}}" wx:key="i">
+        <view class="hs-main" hover-class="hs-main-hover" data-i="{{item.i}}" bindtap="onOpen">
+        <text class="hs-t"><text class="hs-t-no">{{item.no}}</text>{{item.extra}}</text>
+        <text class="hs-meta">{{item.meta}}</text>
+      </view>
+      <view class="hs-ops">
+        <text class="seal l-{{item.luckClass}}">{{item.luck}}</text>
+        <view class="hs-exp" hover-class="btn-hover" data-i="{{item.i}}" bindtap="onExport">导出签</view>
+      </view>
+    </view>
+
+    <view class="actions">
+      <view class="btn btn-ghost" hover-class="btn-hover" bindtap="onClear">清空签录</view>
+    </view>
+  </block>
+
+  <text class="empty" wx:else>还没有签录。去求一签，得签后会记在这里。</text>
+
+  <view class="foot">关帝灵签 · 一百签　|　民俗文献体验 · 签录仅存本机，不上传、不联网</view>
+
+  <!-- 离屏签图画布 -->
+  <canvas type="2d" id="signCanvas" class="sign-canvas"></canvas>
+</view>
